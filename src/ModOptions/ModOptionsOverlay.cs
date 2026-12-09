@@ -21,6 +21,8 @@ namespace ModOptions
         private static readonly Color ColRowEven = new Color(0.08f, 0.11f, 0.15f, 0.92f);
         private static readonly Color ColRowOdd = new Color(0.11f, 0.14f, 0.19f, 0.92f);
         private static readonly Color ColBtnMuted = new Color(0.15f, 0.19f, 0.25f, 1f);
+        private static readonly Color ColToggleOn = new Color(0.16f, 0.45f, 0.28f, 1f);
+        private static readonly Color ColToggleOff = new Color(0.24f, 0.19f, 0.20f, 1f);
         private static readonly Color ColTextMuted = new Color(0.72f, 0.78f, 0.84f, 1f);
         private const string DefaultTooltipHint = "Hover over an option to see what it does.";
 
@@ -35,7 +37,6 @@ namespace ModOptions
         private Transform _optionsContent;
         private ScrollRect _optionsScroll;
         private LocalizableText _modHeaderLocText;
-        private TextMeshProUGUI _modHeaderFallback;
         private TextMeshProUGUI _modDescText;
         private TextMeshProUGUI _tooltipText;
         private TextMeshProUGUI _statusText;
@@ -48,21 +49,14 @@ namespace ModOptions
         private ModOptionsManifest _selected;
         private readonly Dictionary<string, object> _pendingEdits = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
 
-        // Does NOT implement IScrollHandler so mouse-wheel events always bubble to ScrollRect.
+        // Does NOT implement IScrollHandler so mouse-wheel events bubble to ScrollRect.
         private sealed class HoverNotifier : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         {
             public Action OnEnter;
             public Action OnExit;
 
-            public void OnPointerEnter(PointerEventData eventData)
-            {
-                if (OnEnter != null) OnEnter();
-            }
-
-            public void OnPointerExit(PointerEventData eventData)
-            {
-                if (OnExit != null) OnExit();
-            }
+            public void OnPointerEnter(PointerEventData eventData) { if (OnEnter != null) OnEnter(); }
+            public void OnPointerExit(PointerEventData eventData) { if (OnExit != null) OnExit(); }
         }
 
         public static bool IsOpen
@@ -79,6 +73,7 @@ namespace ModOptions
         public static void Open()
         {
             EnsureInstance();
+            if (_instance == null || _instance._root == null) return;
             _instance._root.SetActive(true);
             _instance._root.transform.SetAsLastSibling();
             _instance.RefreshMods();
@@ -92,37 +87,34 @@ namespace ModOptions
 
         private void OnDestroy()
         {
-            if (_templateHolder != null)
-                Destroy(_templateHolder);
-            if (_instance == this)
-                _instance = null;
+            if (_templateHolder != null) Destroy(_templateHolder);
+            if (_instance == this) _instance = null;
         }
 
         private static void EnsureInstance()
         {
             if (_instance != null && _instance._root != null) return;
-            var host = new GameObject("ModOptionsOverlayHost");
-            DontDestroyOnLoad(host);
-            _instance = host.AddComponent<ModOptionsOverlay>();
+            if (_instance == null)
+            {
+                var host = new GameObject("ModOptionsOverlayHost");
+                DontDestroyOnLoad(host);
+                _instance = host.AddComponent<ModOptionsOverlay>();
+            }
             _instance.BuildUi();
         }
 
         private TMP_FontAsset GetHbsFont()
         {
             if (_hbsFont != null) return _hbsFont;
-            TMP_Text[] activeTexts = Resources.FindObjectsOfTypeAll<TMP_Text>();
-            for (int i = 0; i < activeTexts.Length; i++)
+            TMP_Text[] texts = Resources.FindObjectsOfTypeAll<TMP_Text>();
+            for (int i = 0; i < texts.Length; i++)
             {
-                TMP_FontAsset f = activeTexts[i] != null ? activeTexts[i].font : null;
-                if (f != null && activeTexts[i].gameObject.scene.IsValid())
-                {
-                    _hbsFont = f;
-                    return _hbsFont;
-                }
+                TMP_FontAsset f = texts[i] != null ? texts[i].font : null;
+                if (f != null && texts[i].gameObject.scene.IsValid())
+                    return _hbsFont = f;
             }
-            TMP_FontAsset[] allFonts = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
-            if (allFonts != null && allFonts.Length > 0)
-                _hbsFont = allFonts[0];
+            TMP_FontAsset[] all = Resources.FindObjectsOfTypeAll<TMP_FontAsset>();
+            if (all != null && all.Length > 0) _hbsFont = all[0];
             return _hbsFont;
         }
 
@@ -149,14 +141,21 @@ namespace ModOptions
             return null;
         }
 
-        private static GameObject InstantiateInactive(GameObject prefab, Transform targetParent, out GameObject holder)
+        private static GameObject CloneInactive(GameObject prefab, Transform parent)
         {
-            holder = new GameObject("ModOptionsInactiveInst");
+            var holder = new GameObject("ModOptionsInactiveInst");
             holder.SetActive(false);
-            GameObject inst = Instantiate(prefab, holder.transform, false);
-            inst.SetActive(false);
-            inst.transform.SetParent(targetParent, false);
-            return inst;
+            try
+            {
+                GameObject inst = Instantiate(prefab, holder.transform, false);
+                inst.SetActive(false);
+                inst.transform.SetParent(parent, false);
+                return inst;
+            }
+            finally
+            {
+                DestroyImmediate(holder);
+            }
         }
 
         private static void StripComponentsByName(GameObject target, string typeName, bool includeChildren)
@@ -169,13 +168,15 @@ namespace ModOptions
             }
         }
 
-        private GameObject CreateTemplateHolder()
+        private Transform GetTemplateHolder()
         {
-            if (_templateHolder != null) return _templateHolder;
-            _templateHolder = new GameObject("ModOptionsTemplates");
-            _templateHolder.transform.SetParent(transform, false);
-            _templateHolder.SetActive(false);
-            return _templateHolder;
+            if (_templateHolder == null)
+            {
+                _templateHolder = new GameObject("ModOptionsTemplates");
+                _templateHolder.transform.SetParent(transform, false);
+                _templateHolder.SetActive(false);
+            }
+            return _templateHolder.transform;
         }
 
         private void ExtractGameModuleTemplates()
@@ -183,13 +184,10 @@ namespace ModOptions
             GameObject gmPrefab = LoadHbsPrefab("uimodules/settingsmenus/uixPrfPanl_STG_gameModule", "UIModules/SettingsMenus/uixPrfPanl_STG_gameModule");
             if (gmPrefab == null) return;
 
-            GameObject tempHost = new GameObject("ModOptionsGmHost");
-            tempHost.SetActive(false);
-            GameObject gm = Instantiate(gmPrefab, tempHost.transform, false);
+            Transform holder = GetTemplateHolder();
+            GameObject gm = CloneInactive(gmPrefab, holder);
             try
             {
-                Transform holder = CreateTemplateHolder().transform;
-
                 Transform sbTr = FindDeep(gm.transform, "uixPrfIndc_SIM_scrollBar-Element-MANAGED");
                 if (sbTr != null)
                 {
@@ -217,7 +215,7 @@ namespace ModOptions
             }
             finally
             {
-                DestroyImmediate(tempHost);
+                DestroyImmediate(gm);
             }
         }
 
@@ -238,16 +236,17 @@ namespace ModOptions
             ExtractGameModuleTemplates();
 
             GameObject settingsPrefab = LoadHbsPrefab("uimodules/global/uixPrfPanl_settingsMenu", "UIModules/Global/uixPrfPanl_settingsMenu");
-            if (settingsPrefab != null && TryBuildHbsChrome(settingsPrefab))
-                return;
-
-            BuildFallbackChrome();
+            if (settingsPrefab == null || !BuildHbsChrome(settingsPrefab))
+            {
+                ModEntry.Log("Unable to build HBS settings shell.");
+                Destroy(_root);
+                _root = null;
+            }
         }
 
-        private bool TryBuildHbsChrome(GameObject settingsPrefab)
+        private bool BuildHbsChrome(GameObject settingsPrefab)
         {
-            GameObject tempHost;
-            GameObject shell = InstantiateInactive(settingsPrefab, _root.transform, out tempHost);
+            GameObject shell = CloneInactive(settingsPrefab, _root.transform);
             try
             {
                 shell.name = "HbsSettingsChrome";
@@ -256,29 +255,7 @@ namespace ModOptions
                 StripComponentsByName(shell, "DOTweenAnimation", false);
 
                 Transform rep = shell.transform.Find("Representation");
-                if (rep == null)
-                {
-                    DestroyImmediate(shell);
-                    return false;
-                }
-
-                SetChildActive(rep, "languageSelectDropdown", false);
-                SetChildActive(rep, "dateFormatSelectDropdown", false);
-                SetChildActive(rep, "PrivacyPolicyLink", false);
-
-                Transform bgOverlay = rep.Find("image_bgOverlay");
-                if (bgOverlay != null)
-                {
-                    var img = bgOverlay.GetComponent<Graphic>();
-                    if (img != null) img.raycastTarget = true;
-                }
-                else
-                {
-                    var blocker = rep.gameObject.AddComponent<Image>();
-                    blocker.color = new Color(0f, 0f, 0f, 0.65f);
-                }
-
-                Transform settingsPanel = rep.Find("OBJ_settingsPanel");
+                Transform settingsPanel = rep != null ? rep.Find("OBJ_settingsPanel") : null;
                 Transform leftPanel = settingsPanel != null ? FindDeep(settingsPanel, "OBJ_LeftPanel") : null;
                 Transform rightPanel = settingsPanel != null ? FindDeep(settingsPanel, "OBJ_RightPanel") : null;
                 Transform bottomBar = settingsPanel != null ? settingsPanel.Find("bottomBarButtons") : null;
@@ -289,98 +266,116 @@ namespace ModOptions
                     return false;
                 }
 
+                SetChildActive(rep, "languageSelectDropdown", false);
+                SetChildActive(rep, "dateFormatSelectDropdown", false);
+                SetChildActive(rep, "PrivacyPolicyLink", false);
+
+                Transform bgOverlay = rep.Find("image_bgOverlay");
+                Graphic bgGraphic = bgOverlay != null ? bgOverlay.GetComponent<Graphic>() : null;
+                if (bgGraphic != null)
+                {
+                    bgGraphic.raycastTarget = true;
+                }
+                else
+                {
+                    var blocker = rep.gameObject.AddComponent<Image>();
+                    blocker.color = new Color(0f, 0f, 0f, 0.65f);
+                }
+
                 Transform titleTr = topArea.Find("headerTitleText");
                 if (titleTr != null) SetHbsText(titleTr.gameObject, "MOD OPTIONS");
 
                 Transform closeBtnTr = FindDeep(topArea, "uixPrfBttn_SIM_backButton");
-                if (closeBtnTr != null)
+                HBSDOTweenButton closeBtn = closeBtnTr != null ? closeBtnTr.GetComponent<HBSDOTweenButton>() : null;
+                if (closeBtn != null)
                 {
-                    var closeBtn = closeBtnTr.GetComponent<HBSDOTweenButton>();
-                    if (closeBtn != null)
-                    {
-                        closeBtn.parentUIModule = null;
-                        closeBtn.OnClicked = new UnityEvent();
-                        closeBtn.OnClicked.AddListener(Close);
-                    }
+                    closeBtn.parentUIModule = null;
+                    closeBtn.OnClicked = new UnityEvent();
+                    closeBtn.OnClicked.AddListener(Close);
                 }
 
-                Transform leftHeaderTitle = FindDeep(leftPanel, "headerTitle");
-                if (leftHeaderTitle != null) SetHbsText(leftHeaderTitle.gameObject, "MODS");
-
-                Transform menuButtons = leftPanel.Find("menuButtons");
-                if (menuButtons != null)
-                {
-                    Transform tabSample = menuButtons.Find("uixPrfBttn_BASE_TabMedium-controls")
-                        ?? menuButtons.Find("uixPrfBttn_BASE_TabMedium-game");
-                    if (tabSample != null)
-                    {
-                        _modTabTemplate = tabSample.gameObject;
-                        _modTabTemplate.transform.SetParent(CreateTemplateHolder().transform, false);
-                        _modTabTemplate.SetActive(false);
-                        StripComponentsByName(_modTabTemplate, "HBSTooltip", true);
-                        var tabTog = _modTabTemplate.GetComponent<HBSDOTweenToggle>();
-                        if (tabTog != null)
-                        {
-                            tabTog.SetParent(null);
-                            tabTog.parentUIModule = null;
-                            tabTog.OnClicked = new UnityEvent();
-                        }
-                    }
-                    var radio = menuButtons.GetComponent<HBSRadioSet>();
-                    if (radio != null) DestroyImmediate(radio);
-                    menuButtons.gameObject.SetActive(false);
-                }
-
-                ScrollRect modListScroll;
-                _modListContent = CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f),
-                    new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(18f, 102f), new Vector2(-14f, -52f),
-                    out modListScroll);
-
-                Transform rightHeaderTitle = FindDeep(rightPanel, "headerTitle-ChangeWithSelection");
-                if (rightHeaderTitle != null)
-                    _modHeaderLocText = rightHeaderTitle.GetComponent<LocalizableText>();
-                SetChildActive(rightPanel, "style", false);
-
-                BuildRightPanelBody(rightPanel,
-                    descTopOffset: -50f,
-                    descBottomOffset: -96f,
-                    ruleY: -98f,
-                    scrollOffsetMin: new Vector2(16f, 126f),
-                    scrollOffsetMax: new Vector2(-16f, -102f),
-                    tipAnchorMinY: 56f,
-                    tipAnchorMaxY: 118f,
-                    sideMargin: 20f);
-
-                SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
-                WireBottomBarButtons(bottomBar);
-
-                _statusText = CreateTmpText("Status", bottomBar, "", 14, FontStyles.Normal, new Color(0.75f, 0.90f, 0.75f, 1f), TextAlignmentOptions.MidlineLeft);
-                _statusText.raycastTarget = false;
-                var statusLe = _statusText.gameObject.AddComponent<LayoutElement>();
-                statusLe.ignoreLayout = true;
-                RectTransform stRt = _statusText.GetComponent<RectTransform>();
-                stRt.anchorMin = new Vector2(0f, 0f);
-                stRt.anchorMax = new Vector2(0.56f, 1f);
-                stRt.offsetMin = new Vector2(20f, 0f);
-                stRt.offsetMax = Vector2.zero;
+                SetupLeftPanel(leftPanel);
+                SetupRightPanel(rightPanel);
+                SetupBottomBar(bottomBar);
 
                 shell.SetActive(true);
                 return true;
             }
             catch (Exception ex)
             {
-                ModEntry.Log("HBS settings shell clone failed, using fallback UI: " + ex.Message);
+                ModEntry.Log("HBS settings shell clone failed: " + ex.Message);
                 DestroyImmediate(shell);
                 return false;
             }
-            finally
-            {
-                if (tempHost != null) DestroyImmediate(tempHost);
-            }
         }
 
-        private void WireBottomBarButtons(Transform bottomBar)
+        private void SetupLeftPanel(Transform leftPanel)
         {
+            Transform leftHeaderTitle = FindDeep(leftPanel, "headerTitle");
+            if (leftHeaderTitle != null) SetHbsText(leftHeaderTitle.gameObject, "MODS");
+
+            Transform menuButtons = leftPanel.Find("menuButtons");
+            if (menuButtons != null)
+            {
+                Transform tabSample = menuButtons.Find("uixPrfBttn_BASE_TabMedium-controls")
+                    ?? menuButtons.Find("uixPrfBttn_BASE_TabMedium-game");
+                if (tabSample != null)
+                {
+                    _modTabTemplate = tabSample.gameObject;
+                    _modTabTemplate.transform.SetParent(GetTemplateHolder(), false);
+                    _modTabTemplate.SetActive(false);
+                    StripComponentsByName(_modTabTemplate, "HBSTooltip", true);
+                    var tabTog = _modTabTemplate.GetComponent<HBSDOTweenToggle>();
+                    if (tabTog != null)
+                    {
+                        tabTog.SetParent(null);
+                        tabTog.parentUIModule = null;
+                        tabTog.OnClicked = new UnityEvent();
+                    }
+                }
+                var radio = menuButtons.GetComponent<HBSRadioSet>();
+                if (radio != null) DestroyImmediate(radio);
+                menuButtons.gameObject.SetActive(false);
+            }
+
+            CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f), 18f, 102f, -14f, -52f, out _modListContent);
+        }
+
+        private void SetupRightPanel(Transform rightPanel)
+        {
+            Transform rightHeaderTitle = FindDeep(rightPanel, "headerTitle-ChangeWithSelection");
+            if (rightHeaderTitle != null)
+                _modHeaderLocText = rightHeaderTitle.GetComponent<LocalizableText>();
+            SetChildActive(rightPanel, "style", false);
+
+            _modDescText = CreateTmpText("ModDesc", rightPanel, "Select a mod to edit its options.", 14, FontStyles.Normal, ColTextMuted, TextAlignmentOptions.TopLeft);
+            _modDescText.raycastTarget = false;
+            SetRect(_modDescText.rectTransform, 0f, 1f, 1f, 1f, 20f, -96f, -20f, -50f);
+
+            GameObject descRule = CreatePanel("DescRule", rightPanel, ColBorder);
+            descRule.GetComponent<Image>().raycastTarget = false;
+            SetRect(descRule.GetComponent<RectTransform>(), 0f, 1f, 1f, 1f, 20f, -99f, -20f, -98f);
+
+            _optionsScroll = CreateScrollPanel("OptionsList", rightPanel, new Color(0f, 0f, 0f, 0.14f), 16f, 126f, -16f, -102f, out _optionsContent);
+
+            GameObject tipBorder = CreatePanel("TooltipBoxFrame", rightPanel, ColBorder);
+            SetRect(tipBorder.GetComponent<RectTransform>(), 0f, 0f, 1f, 0f, 20f, 56f, -20f, 118f);
+
+            GameObject tipBox = CreatePanel("TooltipBox", tipBorder.transform, ColPanelDark);
+            StretchFill(tipBox.GetComponent<RectTransform>(), 1f);
+
+            GameObject tipAccent = CreatePanel("TipAccent", tipBox.transform, ColAmber);
+            SetRect(tipAccent.GetComponent<RectTransform>(), 0f, 0f, 0f, 1f, 0f, 0f, 3f, 0f);
+
+            _tooltipText = CreateTmpText("TooltipText", tipBox.transform, DefaultTooltipHint, 14, FontStyles.Normal, ColTextMuted, TextAlignmentOptions.MidlineLeft);
+            _tooltipText.raycastTarget = false;
+            SetRect(_tooltipText.rectTransform, 0f, 0f, 1f, 1f, 14f, 4f, -12f, -4f);
+        }
+
+        private void SetupBottomBar(Transform bottomBar)
+        {
+            SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
+
             var actionBtns = new List<HBSDOTweenButton>();
             for (int i = 0; i < bottomBar.childCount; i++)
             {
@@ -390,10 +385,13 @@ namespace ModOptions
                 if (btn != null) actionBtns.Add(btn);
             }
 
-            if (actionBtns.Count >= 1)
-                ConfigureHbsActionButton(actionBtns[0], "REVERT", OnRevertClicked);
-            if (actionBtns.Count >= 2)
-                ConfigureHbsActionButton(actionBtns[1], "APPLY", OnApplyClicked);
+            if (actionBtns.Count >= 1) ConfigureHbsActionButton(actionBtns[0], "REVERT", OnRevertClicked);
+            if (actionBtns.Count >= 2) ConfigureHbsActionButton(actionBtns[1], "APPLY", OnApplyClicked);
+
+            _statusText = CreateTmpText("Status", bottomBar, "", 14, FontStyles.Normal, new Color(0.75f, 0.90f, 0.75f, 1f), TextAlignmentOptions.MidlineLeft);
+            _statusText.raycastTarget = false;
+            _statusText.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            SetRect(_statusText.rectTransform, 0f, 0f, 0.56f, 1f, 20f, 0f, 0f, 0f);
         }
 
         private static void ConfigureHbsActionButton(HBSDOTweenButton btn, string label, Action handler)
@@ -402,152 +400,6 @@ namespace ModOptions
             btn.OnClicked = new UnityEvent();
             btn.OnClicked.AddListener(() => handler());
             SetHbsText(btn.gameObject, label);
-        }
-
-        private void BuildFallbackChrome()
-        {
-            GameObject backdrop = CreatePanel("Backdrop", _root.transform, new Color(0.02f, 0.03f, 0.05f, 0.86f));
-            StretchFill(backdrop.GetComponent<RectTransform>());
-
-            GameObject frame = CreatePanel("Frame", backdrop.transform, ColBorder);
-            RectTransform frameRt = frame.GetComponent<RectTransform>();
-            frameRt.anchorMin = new Vector2(0.11f, 0.08f);
-            frameRt.anchorMax = new Vector2(0.89f, 0.92f);
-            frameRt.offsetMin = Vector2.zero;
-            frameRt.offsetMax = Vector2.zero;
-
-            GameObject window = CreatePanel("Window", frame.transform, new Color(0.07f, 0.09f, 0.12f, 0.99f));
-            StretchFill(window.GetComponent<RectTransform>(), 2f);
-
-            GameObject header = CreatePanel("Header", window.transform, new Color(0.10f, 0.13f, 0.17f, 1f));
-            RectTransform hdrRt = header.GetComponent<RectTransform>();
-            hdrRt.anchorMin = new Vector2(0f, 1f);
-            hdrRt.anchorMax = new Vector2(1f, 1f);
-            hdrRt.pivot = new Vector2(0.5f, 1f);
-            hdrRt.sizeDelta = new Vector2(0f, 56f);
-
-            GameObject hdrRule = CreatePanel("HeaderRule", header.transform, ColAmber);
-            RectTransform hRuleRt = hdrRule.GetComponent<RectTransform>();
-            hRuleRt.anchorMin = Vector2.zero;
-            hRuleRt.anchorMax = new Vector2(1f, 0f);
-            hRuleRt.pivot = new Vector2(0.5f, 0f);
-            hRuleRt.sizeDelta = new Vector2(0f, 2f);
-
-            _modHeaderFallback = CreateTmpText("Title", header.transform, "MOD OPTIONS", 22, FontStyles.Bold, Color.white, TextAlignmentOptions.MidlineLeft);
-            RectTransform titleRt = _modHeaderFallback.GetComponent<RectTransform>();
-            titleRt.anchorMin = Vector2.zero;
-            titleRt.anchorMax = new Vector2(0.82f, 1f);
-            titleRt.offsetMin = new Vector2(20f, 2f);
-            titleRt.offsetMax = Vector2.zero;
-
-            Button closeBtn = CreateButton("CloseButton", header.transform, "CLOSE", ColBtnMuted, Close);
-            AnchorRight(closeBtn.GetComponent<RectTransform>(), 115f, 34f, -16f);
-
-            GameObject leftFrame = CreatePanel("ModListFrame", window.transform, ColBorder);
-            RectTransform lfRt = leftFrame.GetComponent<RectTransform>();
-            lfRt.anchorMin = Vector2.zero;
-            lfRt.anchorMax = new Vector2(0.28f, 1f);
-            lfRt.offsetMin = new Vector2(14f, 68f);
-            lfRt.offsetMax = new Vector2(-6f, -66f);
-            ScrollRect modListScroll;
-            _modListContent = CreateScrollPanel("ModList", leftFrame.transform, ColPanelDark,
-                Vector2.zero, Vector2.one, new Vector2(1f, 1f), new Vector2(-1f, -1f), out modListScroll);
-
-            GameObject rightFrame = CreatePanel("RightFrame", window.transform, ColBorder);
-            RectTransform rfRt = rightFrame.GetComponent<RectTransform>();
-            rfRt.anchorMin = new Vector2(0.28f, 0f);
-            rfRt.anchorMax = Vector2.one;
-            rfRt.offsetMin = new Vector2(6f, 68f);
-            rfRt.offsetMax = new Vector2(-14f, -66f);
-
-            GameObject right = CreatePanel("RightPanel", rightFrame.transform, ColPanelDark);
-            StretchFill(right.GetComponent<RectTransform>(), 1f);
-
-            BuildRightPanelBody(right.transform,
-                descTopOffset: -8f,
-                descBottomOffset: -54f,
-                ruleY: -56f,
-                scrollOffsetMin: new Vector2(2f, 62f),
-                scrollOffsetMax: new Vector2(-2f, -60f),
-                tipAnchorMinY: 6f,
-                tipAnchorMaxY: 56f,
-                sideMargin: 12f);
-
-            GameObject footer = CreatePanel("Footer", window.transform, new Color(0.10f, 0.13f, 0.17f, 1f));
-            RectTransform ftrRt = footer.GetComponent<RectTransform>();
-            ftrRt.anchorMin = Vector2.zero;
-            ftrRt.anchorMax = new Vector2(1f, 0f);
-            ftrRt.pivot = new Vector2(0.5f, 0f);
-            ftrRt.sizeDelta = new Vector2(0f, 58f);
-
-            _statusText = CreateTmpText("Status", footer.transform, "", 14, FontStyles.Normal, new Color(0.75f, 0.90f, 0.75f, 1f), TextAlignmentOptions.MidlineLeft);
-            RectTransform stRt = _statusText.GetComponent<RectTransform>();
-            stRt.anchorMin = Vector2.zero;
-            stRt.anchorMax = new Vector2(0.68f, 1f);
-            stRt.offsetMin = new Vector2(20f, 0f);
-            stRt.offsetMax = Vector2.zero;
-
-            Button revertBtn = CreateButton("RevertButton", footer.transform, "REVERT", ColBtnMuted, OnRevertClicked);
-            AnchorRight(revertBtn.GetComponent<RectTransform>(), 120f, 36f, -150f);
-
-            Button applyBtn = CreateButton("ApplyButton", footer.transform, "APPLY", new Color(0.72f, 0.42f, 0.08f, 1f), OnApplyClicked);
-            AnchorRight(applyBtn.GetComponent<RectTransform>(), 120f, 36f, -16f);
-        }
-
-        private void BuildRightPanelBody(
-            Transform rightPanel,
-            float descTopOffset,
-            float descBottomOffset,
-            float ruleY,
-            Vector2 scrollOffsetMin,
-            Vector2 scrollOffsetMax,
-            float tipAnchorMinY,
-            float tipAnchorMaxY,
-            float sideMargin)
-        {
-            _modDescText = CreateTmpText("ModDesc", rightPanel, "Select a mod to edit its options.", 14, FontStyles.Normal, ColTextMuted, TextAlignmentOptions.TopLeft);
-            _modDescText.raycastTarget = false;
-            RectTransform descRt = _modDescText.GetComponent<RectTransform>();
-            descRt.anchorMin = new Vector2(0f, 1f);
-            descRt.anchorMax = new Vector2(1f, 1f);
-            descRt.offsetMin = new Vector2(sideMargin, descBottomOffset);
-            descRt.offsetMax = new Vector2(-sideMargin, descTopOffset);
-
-            GameObject descRule = CreatePanel("DescRule", rightPanel, ColBorder);
-            descRule.GetComponent<Image>().raycastTarget = false;
-            RectTransform dRuleRt = descRule.GetComponent<RectTransform>();
-            dRuleRt.anchorMin = new Vector2(0f, 1f);
-            dRuleRt.anchorMax = new Vector2(1f, 1f);
-            dRuleRt.pivot = new Vector2(0.5f, 1f);
-            dRuleRt.sizeDelta = new Vector2(-sideMargin * 2f, 1f);
-            dRuleRt.anchoredPosition = new Vector2(0f, ruleY);
-
-            _optionsContent = CreateScrollPanel("OptionsList", rightPanel, new Color(0f, 0f, 0f, 0.14f),
-                Vector2.zero, Vector2.one, scrollOffsetMin, scrollOffsetMax, out _optionsScroll);
-
-            GameObject tipBorder = CreatePanel("TooltipBoxFrame", rightPanel, ColBorder);
-            RectTransform tbRt = tipBorder.GetComponent<RectTransform>();
-            tbRt.anchorMin = Vector2.zero;
-            tbRt.anchorMax = new Vector2(1f, 0f);
-            tbRt.offsetMin = new Vector2(sideMargin, tipAnchorMinY);
-            tbRt.offsetMax = new Vector2(-sideMargin, tipAnchorMaxY);
-
-            GameObject tipBox = CreatePanel("TooltipBox", tipBorder.transform, ColPanelDark);
-            StretchFill(tipBox.GetComponent<RectTransform>(), 1f);
-
-            GameObject tipAccent = CreatePanel("TipAccent", tipBox.transform, ColAmber);
-            RectTransform taRt = tipAccent.GetComponent<RectTransform>();
-            taRt.anchorMin = Vector2.zero;
-            taRt.anchorMax = new Vector2(0f, 1f);
-            taRt.pivot = new Vector2(0f, 0.5f);
-            taRt.sizeDelta = new Vector2(3f, 0f);
-
-            _tooltipText = CreateTmpText("TooltipText", tipBox.transform, DefaultTooltipHint, 14, FontStyles.Normal, ColTextMuted, TextAlignmentOptions.MidlineLeft);
-            _tooltipText.raycastTarget = false;
-            RectTransform ttRt = _tooltipText.GetComponent<RectTransform>();
-            StretchFill(ttRt);
-            ttRt.offsetMin = new Vector2(14f, 4f);
-            ttRt.offsetMax = new Vector2(-12f, -4f);
         }
 
         private void RefreshMods()
@@ -568,7 +420,7 @@ namespace ModOptions
             if (_manifests.Count == 0)
             {
                 _selected = null;
-                SetSelectedHeader("MOD OPTIONS");
+                if (_modHeaderLocText != null) _modHeaderLocText.SetText("{0}", "MOD OPTIONS");
                 _modDescText.text = "No configurable mods found under " + (modsDir ?? "Mods") + ".";
                 ClearChildren(_optionsContent);
                 SetTooltipHint(null);
@@ -606,8 +458,7 @@ namespace ModOptions
                 }
                 else
                 {
-                    Button btn = CreateButton("Mod_" + m.ModId, _modListContent, caption,
-                        new Color(0.10f, 0.13f, 0.18f, 1f),
+                    Button btn = CreateButton("Mod_" + m.ModId, _modListContent, caption, ColBtnMuted,
                         () => SelectMod(m), TextAlignmentOptions.MidlineLeft, 14);
                     var le = btn.gameObject.AddComponent<LayoutElement>();
                     le.preferredHeight = 38f;
@@ -626,7 +477,7 @@ namespace ModOptions
                 if (i < _modTabToggles.Count && _modTabToggles[i] != null)
                     _modTabToggles[i].SetToggled(isSel);
                 else if (i < _modTabButtons.Count && _modTabButtons[i] != null)
-                    ApplyButtonColors(_modTabButtons[i], isSel ? new Color(0.17f, 0.23f, 0.31f, 1f) : new Color(0.10f, 0.13f, 0.18f, 1f));
+                    ApplyButtonColors(_modTabButtons[i], isSel ? new Color(0.17f, 0.23f, 0.31f, 1f) : ColBtnMuted);
             }
         }
 
@@ -635,7 +486,7 @@ namespace ModOptions
             _selected = manifest;
             _pendingEdits.Clear();
             ModOptionsStore.LoadValues(manifest);
-            SetSelectedHeader(manifest.ModName.ToUpperInvariant());
+            if (_modHeaderLocText != null) _modHeaderLocText.SetText("{0}", manifest.ModName.ToUpperInvariant());
             _modDescText.text = (string.IsNullOrWhiteSpace(manifest.Description) ? manifest.ModId : manifest.Description)
                 + "\n<color=#8FA0B3>Source: " + manifest.SettingsFile + " (" + manifest.SourceKind + ")</color>";
             UpdateModListSelection();
@@ -647,14 +498,6 @@ namespace ModOptions
             }
             SetTooltipHint(null);
             SetStatus("", false);
-        }
-
-        private void SetSelectedHeader(string text)
-        {
-            if (_modHeaderLocText != null)
-                _modHeaderLocText.SetText("{0}", text);
-            if (_modHeaderFallback != null)
-                _modHeaderFallback.text = "MOD OPTIONS  //  " + text;
         }
 
         private void RebuildOptionRows()
@@ -681,8 +524,7 @@ namespace ModOptions
 
         private void BuildOptionRow(OptionDescriptor opt, int index)
         {
-            Color rowColor = (index % 2 == 0) ? ColRowEven : ColRowOdd;
-            GameObject row = CreatePanel("Opt_" + opt.Key, _optionsContent, rowColor);
+            GameObject row = CreatePanel("Opt_" + opt.Key, _optionsContent, (index % 2 == 0) ? ColRowEven : ColRowOdd);
             var rowLe = row.AddComponent<LayoutElement>();
             rowLe.preferredHeight = 42f;
             rowLe.flexibleWidth = 1f;
@@ -696,19 +538,11 @@ namespace ModOptions
 
             TextMeshProUGUI label = CreateTmpText("Label", row.transform, opt.Label, 15, FontStyles.Normal, Color.white, TextAlignmentOptions.MidlineLeft);
             label.raycastTarget = false;
-            RectTransform lrt = label.GetComponent<RectTransform>();
-            lrt.anchorMin = Vector2.zero;
-            lrt.anchorMax = new Vector2(0.56f, 1f);
-            lrt.offsetMin = new Vector2(12f, 0f);
-            lrt.offsetMax = Vector2.zero;
+            SetRect(label.rectTransform, 0f, 0f, 0.56f, 1f, 12f, 0f, 0f, 0f);
 
             TextMeshProUGUI badgeText = CreateTmpText("Badge", row.transform, "<color=" + badgeHex + ">[" + badge + "]</color>", 12, FontStyles.Bold, Color.white, TextAlignmentOptions.Center);
             badgeText.raycastTarget = false;
-            RectTransform brt = badgeText.GetComponent<RectTransform>();
-            brt.anchorMin = new Vector2(0.57f, 0f);
-            brt.anchorMax = new Vector2(0.71f, 1f);
-            brt.offsetMin = Vector2.zero;
-            brt.offsetMax = Vector2.zero;
+            SetRect(badgeText.rectTransform, 0.57f, 0f, 0.71f, 1f);
 
             object curVal = GetPendingOrCurrent(opt);
 
@@ -721,9 +555,8 @@ namespace ModOptions
                 }
                 else
                 {
-                    Button toggleBtn = CreateButton("BoolBtn", row.transform, on ? "ON" : "OFF",
-                        on ? new Color(0.16f, 0.45f, 0.28f, 1f) : new Color(0.24f, 0.19f, 0.20f, 1f), null);
-                    StretchControlCell(toggleBtn.GetComponent<RectTransform>());
+                    Button toggleBtn = CreateButton("BoolBtn", row.transform, on ? "ON" : "OFF", on ? ColToggleOn : ColToggleOff, null);
+                    SetRect(toggleBtn.GetComponent<RectTransform>(), 0.73f, 0.14f, 0.98f, 0.86f);
                     TextMeshProUGUI btnTxt = toggleBtn.GetComponentInChildren<TextMeshProUGUI>();
                     toggleBtn.onClick.AddListener(() =>
                     {
@@ -731,7 +564,7 @@ namespace ModOptions
                         bool next = !(cur is bool && (bool)cur);
                         _pendingEdits[opt.Key] = next;
                         btnTxt.text = next ? "ON" : "OFF";
-                        ApplyButtonColors(toggleBtn, next ? new Color(0.16f, 0.45f, 0.28f, 1f) : new Color(0.24f, 0.19f, 0.20f, 1f));
+                        ApplyButtonColors(toggleBtn, next ? ColToggleOn : ColToggleOff);
                     });
                 }
             }
@@ -739,7 +572,7 @@ namespace ModOptions
             {
                 string s = Convert.ToString(curVal ?? opt.Choices[0], CultureInfo.InvariantCulture);
                 Button cycleBtn = CreateButton("EnumBtn", row.transform, s, ColBtnMuted, null);
-                StretchControlCell(cycleBtn.GetComponent<RectTransform>());
+                SetRect(cycleBtn.GetComponent<RectTransform>(), 0.73f, 0.14f, 0.98f, 0.86f);
                 TextMeshProUGUI btnTxt = cycleBtn.GetComponentInChildren<TextMeshProUGUI>();
                 cycleBtn.onClick.AddListener(() =>
                 {
@@ -753,7 +586,7 @@ namespace ModOptions
             else
             {
                 InputField input = CreateInputField("Input", row.transform, Convert.ToString(curVal ?? "", CultureInfo.InvariantCulture));
-                StretchControlCell(input.GetComponent<RectTransform>());
+                SetRect(input.GetComponent<RectTransform>(), 0.73f, 0.14f, 0.98f, 0.86f);
                 input.onValueChanged.AddListener(text => _pendingEdits[opt.Key] = text);
             }
         }
@@ -763,11 +596,7 @@ namespace ModOptions
             TextMeshProUGUI stateText = CreateTmpText("BoolState", row, initialOn ? "ENABLED" : "DISABLED",
                 12, FontStyles.Bold, initialOn ? ColAmber : ColTextMuted, TextAlignmentOptions.MidlineRight);
             stateText.raycastTarget = false;
-            RectTransform srt = stateText.GetComponent<RectTransform>();
-            srt.anchorMin = new Vector2(0.73f, 0f);
-            srt.anchorMax = new Vector2(0.91f, 1f);
-            srt.offsetMin = Vector2.zero;
-            srt.offsetMax = new Vector2(-6f, 0f);
+            SetRect(stateText.rectTransform, 0.73f, 0f, 0.91f, 1f, 0f, 0f, -6f, 0f);
 
             GameObject togGo = Instantiate(_hbsToggleTemplate, row, false);
             togGo.name = "BoolToggle";
@@ -868,33 +697,28 @@ namespace ModOptions
             _statusText.color = isError ? new Color(0.96f, 0.45f, 0.45f, 1f) : new Color(0.75f, 0.92f, 0.75f, 1f);
         }
 
-        private GameObject CreatePanel(string name, Transform parent, Color color)
+        private static GameObject CreatePanel(string name, Transform parent, Color color)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
-            var img = go.AddComponent<Image>();
-            img.color = color;
+            go.AddComponent<Image>().color = color;
             return go;
         }
 
-        private Transform CreateScrollPanel(
+        private ScrollRect CreateScrollPanel(
             string name,
             Transform parent,
             Color bgColor,
-            Vector2 anchorMin,
-            Vector2 anchorMax,
-            Vector2 offsetMin,
-            Vector2 offsetMax,
-            out ScrollRect scrollRect)
+            float left,
+            float bottom,
+            float right,
+            float top,
+            out Transform contentTransform)
         {
             GameObject scrollGo = CreatePanel(name, parent, bgColor);
-            RectTransform srt = scrollGo.GetComponent<RectTransform>();
-            srt.anchorMin = anchorMin;
-            srt.anchorMax = anchorMax;
-            srt.offsetMin = offsetMin;
-            srt.offsetMax = offsetMax;
+            SetRect(scrollGo.GetComponent<RectTransform>(), 0f, 0f, 1f, 1f, left, bottom, right, top);
 
-            scrollRect = scrollGo.AddComponent<ScrollRect>();
+            var scrollRect = scrollGo.AddComponent<ScrollRect>();
             scrollRect.horizontal = false;
             scrollRect.vertical = true;
             scrollRect.movementType = ScrollRect.MovementType.Clamped;
@@ -904,8 +728,7 @@ namespace ModOptions
 
             GameObject viewport = CreatePanel("Viewport", scrollGo.transform, new Color(0f, 0f, 0f, 0.01f));
             RectTransform vrt = viewport.GetComponent<RectTransform>();
-            StretchFill(vrt);
-            vrt.offsetMax = new Vector2(-14f, 0f);
+            SetRect(vrt, 0f, 0f, 1f, 1f, 0f, 0f, _hbsScrollbarTemplate != null ? -14f : 0f, 0f);
             viewport.AddComponent<RectMask2D>();
             scrollRect.viewport = vrt;
 
@@ -926,22 +749,11 @@ namespace ModOptions
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
 
-            var fitter = content.AddComponent<ContentSizeFitter>();
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            content.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            Scrollbar sb = CreateVerticalScrollbar(scrollGo.transform);
-            scrollRect.verticalScrollbar = sb;
-            scrollRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
-            scrollRect.verticalScrollbarSpacing = 2f;
-            scrollRect.content = crt;
-            return content.transform;
-        }
-
-        private Scrollbar CreateVerticalScrollbar(Transform parent)
-        {
             if (_hbsScrollbarTemplate != null)
             {
-                GameObject sbGo = Instantiate(_hbsScrollbarTemplate, parent, false);
+                GameObject sbGo = Instantiate(_hbsScrollbarTemplate, scrollGo.transform, false);
                 sbGo.name = "Scrollbar";
                 RectTransform rt = sbGo.GetComponent<RectTransform>();
                 rt.anchorMin = new Vector2(1f, 0f);
@@ -952,30 +764,14 @@ namespace ModOptions
                 var sb = sbGo.GetComponent<Scrollbar>();
                 sb.direction = Scrollbar.Direction.BottomToTop;
                 sbGo.SetActive(true);
-                return sb;
+                scrollRect.verticalScrollbar = sb;
+                scrollRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+                scrollRect.verticalScrollbarSpacing = 2f;
             }
 
-            GameObject track = CreatePanel("Scrollbar", parent, new Color(0.08f, 0.10f, 0.14f, 0.85f));
-            RectTransform trt = track.GetComponent<RectTransform>();
-            trt.anchorMin = new Vector2(1f, 0f);
-            trt.anchorMax = new Vector2(1f, 1f);
-            trt.pivot = new Vector2(1f, 0.5f);
-            trt.sizeDelta = new Vector2(8f, -12f);
-            trt.anchoredPosition = new Vector2(-3f, 0f);
-
-            GameObject area = new GameObject("SlidingArea");
-            area.transform.SetParent(track.transform, false);
-            StretchFill(area.AddComponent<RectTransform>());
-
-            GameObject handle = CreatePanel("Handle", area.transform, ColBorder);
-            RectTransform hrt = handle.GetComponent<RectTransform>();
-            StretchFill(hrt);
-
-            var fallbackSb = track.AddComponent<Scrollbar>();
-            fallbackSb.direction = Scrollbar.Direction.BottomToTop;
-            fallbackSb.handleRect = hrt;
-            fallbackSb.targetGraphic = handle.GetComponent<Image>();
-            return fallbackSb;
+            scrollRect.content = crt;
+            contentTransform = content.transform;
+            return scrollRect;
         }
 
         private TextMeshProUGUI CreateTmpText(string name, Transform parent, string text, int size, FontStyles style, Color color, TextAlignmentOptions align)
@@ -1007,10 +803,7 @@ namespace ModOptions
 
             TextMeshProUGUI t = CreateTmpText("Text", go.transform, label, fontSize, FontStyles.Bold, Color.white, align);
             t.raycastTarget = false;
-            RectTransform trt = t.GetComponent<RectTransform>();
-            StretchFill(trt);
-            trt.offsetMin = new Vector2(align == TextAlignmentOptions.MidlineLeft ? 12f : 4f, 0f);
-            trt.offsetMax = new Vector2(-4f, 0f);
+            SetRect(t.rectTransform, 0f, 0f, 1f, 1f, align == TextAlignmentOptions.MidlineLeft ? 12f : 4f, 0f, -4f, 0f);
             if (onClick != null) btn.onClick.AddListener(() => onClick());
             return btn;
         }
@@ -1043,10 +836,7 @@ namespace ModOptions
             t.color = Color.white;
             t.alignment = TextAnchor.MiddleLeft;
             t.supportRichText = false;
-            RectTransform trt = t.GetComponent<RectTransform>();
-            StretchFill(trt);
-            trt.offsetMin = new Vector2(8f, 2f);
-            trt.offsetMax = new Vector2(-8f, -2f);
+            SetRect(t.rectTransform, 0f, 0f, 1f, 1f, 8f, 2f, -8f, -2f);
 
             var input = go.AddComponent<InputField>();
             input.textComponent = t;
@@ -1087,29 +877,18 @@ namespace ModOptions
             else tmp.text = text ?? "";
         }
 
-        private static void AnchorRight(RectTransform rt, float w, float h, float x)
-        {
-            rt.anchorMin = new Vector2(1f, 0.5f);
-            rt.anchorMax = new Vector2(1f, 0.5f);
-            rt.pivot = new Vector2(1f, 0.5f);
-            rt.sizeDelta = new Vector2(w, h);
-            rt.anchoredPosition = new Vector2(x, 0f);
-        }
-
-        private static void StretchControlCell(RectTransform rt)
-        {
-            rt.anchorMin = new Vector2(0.73f, 0.14f);
-            rt.anchorMax = new Vector2(0.98f, 0.86f);
-            rt.offsetMin = Vector2.zero;
-            rt.offsetMax = Vector2.zero;
-        }
-
         private static void StretchFill(RectTransform rt, float inset = 0f)
         {
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.offsetMin = new Vector2(inset, inset);
-            rt.offsetMax = new Vector2(-inset, -inset);
+            SetRect(rt, 0f, 0f, 1f, 1f, inset, inset, -inset, -inset);
+        }
+
+        private static void SetRect(RectTransform rt, float minX, float minY, float maxX, float maxY,
+            float left = 0f, float bottom = 0f, float right = 0f, float top = 0f)
+        {
+            rt.anchorMin = new Vector2(minX, minY);
+            rt.anchorMax = new Vector2(maxX, maxY);
+            rt.offsetMin = new Vector2(left, bottom);
+            rt.offsetMax = new Vector2(right, top);
         }
 
         private static void ClearChildren(Transform parent)
