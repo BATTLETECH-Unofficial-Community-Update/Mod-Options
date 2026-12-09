@@ -39,10 +39,10 @@ namespace ModOptions
                     continue;
                 }
 
-                bool callbackInvoked = ModOptionsRegistry.NotifyChanged(manifest.ModId, opt.Key, val);
                 bool reflected = !string.IsNullOrEmpty(opt.ReflectType)
                     && !string.IsNullOrEmpty(opt.ReflectMember)
                     && TrySetMemberValue(opt.ReflectType, opt.ReflectMember, val);
+                bool callbackInvoked = ModOptionsRegistry.NotifyChanged(manifest.ModId, opt.Key, val);
 
                 if (callbackInvoked || reflected)
                 {
@@ -74,6 +74,7 @@ namespace ModOptions
                     target = GetMember(currentType, target, parts[i]);
                     if (target == null) return false;
                     currentType = target.GetType();
+                    if (currentType.IsValueType) return false;
                 }
 
                 return SetMember(currentType, target, parts[parts.Length - 1], rawValue);
@@ -98,63 +99,60 @@ namespace ModOptions
             return null;
         }
 
-        private static object GetMember(Type type, object instance, string name)
+        private static MemberInfo FindMember(Type type, bool isStatic, string name)
         {
-            var dict = instance as IDictionary;
-            if (dict != null)
-            {
-                object k = ConvertDictionaryKey(dict.GetType(), name);
-                return dict.Contains(k) ? dict[k] : null;
-            }
-
             BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly
-                | (instance == null ? BindingFlags.Static : BindingFlags.Instance);
+                | (isStatic ? BindingFlags.Static : BindingFlags.Instance);
             for (Type cur = type; cur != null; cur = cur.BaseType)
             {
                 FieldInfo fi = cur.GetField(name, flags);
-                if (fi != null) return fi.GetValue(instance);
+                if (fi != null) return fi;
                 PropertyInfo pi = cur.GetProperty(name, flags);
-                if (pi != null && pi.CanRead) return pi.GetValue(instance, null);
+                if (pi != null && pi.GetIndexParameters().Length == 0) return pi;
             }
+            return null;
+        }
+
+        private static object GetMember(Type type, object instance, string name)
+        {
+            if (instance is IDictionary dict)
+            {
+                Type[] kv = GetDictionaryTypes(dict.GetType());
+                object k = kv != null ? ConvertForTarget(name, kv[0]) : name;
+                return dict.Contains(k) ? dict[k] : null;
+            }
+
+            MemberInfo member = FindMember(type, instance == null, name);
+            if (member is FieldInfo fi) return fi.GetValue(instance);
+            if (member is PropertyInfo pi && pi.CanRead) return pi.GetValue(instance, null);
             return null;
         }
 
         private static bool SetMember(Type type, object instance, string name, object rawValue)
         {
-            var dict = instance as IDictionary;
-            if (dict != null)
+            if (instance is IDictionary dict)
             {
+                if (dict.IsReadOnly) return false;
                 Type[] kv = GetDictionaryTypes(dict.GetType());
-                object k = kv != null && kv[0] != typeof(object) ? ConvertForTarget(name, kv[0]) : name;
-                object v = kv != null && kv[1] != typeof(object) ? ConvertForTarget(rawValue, kv[1]) : rawValue;
+                object k = kv != null ? ConvertForTarget(name, kv[0]) : name;
+                object v = kv != null ? ConvertForTarget(rawValue, kv[1]) : rawValue;
                 dict[k] = v;
                 return true;
             }
 
-            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly
-                | (instance == null ? BindingFlags.Static : BindingFlags.Instance);
-            for (Type cur = type; cur != null; cur = cur.BaseType)
+            MemberInfo member = FindMember(type, instance == null, name);
+            if (member is FieldInfo fi)
             {
-                FieldInfo fi = cur.GetField(name, flags);
-                if (fi != null)
-                {
-                    fi.SetValue(instance, ConvertForTarget(rawValue, fi.FieldType));
-                    return true;
-                }
-                PropertyInfo pi = cur.GetProperty(name, flags);
-                if (pi != null && pi.CanWrite)
-                {
-                    pi.SetValue(instance, ConvertForTarget(rawValue, pi.PropertyType), null);
-                    return true;
-                }
+                if (fi.IsInitOnly || fi.IsLiteral) return false;
+                fi.SetValue(instance, ConvertForTarget(rawValue, fi.FieldType));
+                return true;
+            }
+            if (member is PropertyInfo pi && pi.CanWrite)
+            {
+                pi.SetValue(instance, ConvertForTarget(rawValue, pi.PropertyType), null);
+                return true;
             }
             return false;
-        }
-
-        private static object ConvertDictionaryKey(Type dictType, string key)
-        {
-            Type[] kv = GetDictionaryTypes(dictType);
-            return kv != null && kv[0] != typeof(object) ? ConvertForTarget(key, kv[0]) : key;
         }
 
         private static Type[] GetDictionaryTypes(Type dictType)

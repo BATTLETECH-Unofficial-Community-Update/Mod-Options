@@ -115,7 +115,7 @@ Supplying `"options"` replaces auto-discovery and any built-in profile for your 
 - **Option fields:**
   - `key`: Key name in `.json` (dotted path for nested objects, e.g. `"Difficulty.DamageMultiplier"`) or `[Section].Key` in `.ini`.
   - `label`: Human-readable label shown on the option row (defaults to a spaced version of `key`).
-  - `tooltip`: Description shown on hover in the UCU Launcher **Mod Options** tab.
+  - `tooltip`: Description shown on hover in both the in-game **Mod Options** screen and the UCU Launcher **Mod Options** tab.
   - `section`: Group heading for the option row (defaults to `"General"` or the dotted prefix).
   - `type`: `"bool"`, `"int"`, `"float"`, `"string"`, or `"enum"` (automatically `"enum"` when `"choices"` is provided).
   - `default`: Fallback default value if the key is missing from the settings file.
@@ -128,6 +128,34 @@ Supplying `"options"` replaces auto-discovery and any built-in profile for your 
       // Apply the updated value immediately in memory
   });
   ```
+
+### How Live & Next-Load Reloading Works
+
+By default, mod settings show as `[RESTART]`: Mod Options saves the updated value to disk and tells the player a restart is required. To apply changes without restarting the game, set `"applyMode"` to `"live"` or `"nextLoad"` and supply a reflection target, a runtime callback, or both.
+
+#### Execution order when the player clicks APPLY
+1. **Disk write first:** All changed settings are written to the mod's settings file (`settings.json`, `mod.json`, or `.ini`) regardless of `applyMode`.
+2. **Restart-only options:** Any option with `"applyMode": "restart"` (or omitted) is skipped for in-memory updates and counted in the restart notice.
+3. **In-memory update:** For `"live"` and `"nextLoad"` options:
+   - If `reflectType` and `reflectMember` are set, Mod Options writes the converted value directly into the mod's live settings object in memory.
+   - Next, any registered `ModOptionsRegistry.RegisterOnChanged` callbacks for that mod are invoked (so callbacks see the already-updated field values if both mechanisms are used).
+4. **Honest fallback on failure:** If neither reflection nor a callback succeeds at runtime (for example, a mod update renamed a field, the holder instance is currently `null` or a `struct`, or the target field is `readonly`), the value remains saved on disk, the error is logged to the ModTek log, and the status bar counts that setting as requiring a restart instead of falsely reporting it as applied.
+
+#### Choosing `live`, `nextLoad`, or `restart`
+- `"live"` — The mod reads this setting dynamically during gameplay, UI, or simulation (for example, UI colors, damage multipliers, or hotkey toggles). Changes take effect immediately.
+- `"nextLoad"` — The value is updated in memory immediately, and the mod reads it the next time you load a save, enter/leave a contract, or generate contracts/shops. No game restart is needed.
+- `"restart"` — The mod reads this value only once at startup (for example, inside `Init()`, Harmony `.Prepare()` patch gating, or one-time JSON/asset loading). Mod Options intentionally never re-runs mod `Init()` methods blindly, because doing so would duplicate Harmony patches or corrupt startup state.
+
+#### Zero-dependency reflection (`reflectType` + `reflectMember`)
+Using `reflectType` and `reflectMember` lets you support in-memory reloading purely through `modoptions.json` (or `"ModOptions"` in `mod.json`), with no compile-time reference to `ModOptions.dll`:
+
+- `reflectType`: Full .NET type name of the static root class holding your settings. Use `+` for nested classes (e.g. `"MyMod.Main+SettingsHolder"`).
+- `reflectMember`: Dotted path starting from a `static` field or property on `reflectType`, traversing reference-type fields, properties (including private and base-class members), and `IDictionary` / `IDictionary<TKey, TValue>` string/numeric/enum keys.
+  - Values (including `enum`s, nullable primitives, and `IDictionary<TKey, TValue>` keys/values) are automatically converted to the target member type using invariant culture.
+  - **Constraints:** Intermediate objects along the path must be reference types (`class`), not `struct`s (mutating a boxed struct copy would discard the change), and the leaf field or property must be writable (not `const`, `readonly`, or getter-only).
+
+#### Runtime C# callback (`ModOptionsRegistry.RegisterOnChanged`)
+Use `ModOptionsRegistry.RegisterOnChanged(modId, handler)` when changing a setting requires side effects—such as invalidating a cache, refreshing an open UI element, or updating a `struct` or computed property. You can use a callback on its own or alongside `reflectType`/`reflectMember` (reflection runs first, then the callback receives the `(key, value)` pair and can act on the updated state).
 
 ---
 
