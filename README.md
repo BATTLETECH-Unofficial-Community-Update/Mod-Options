@@ -133,13 +133,19 @@ Supplying `"options"` replaces auto-discovery and any built-in profile for your 
 
 ## Building from Source
 
-Pass a retail 1.9.1, UCU Unity 6, or UCU Unity 7 install (with ModTek in `Mods\ModTek`) via `-BattleTechDir`:
+Pass a retail 1.9.1, UCU Unity 6, or UCU Unity 7 install (with ModTek in `Mods/ModTek`) via `-BattleTechDir` on Windows or `--battletech-dir` on macOS/Linux:
 
 ```powershell
+# Windows (PowerShell)
 .\build.ps1 -BattleTechDir "F:\Games\BATTLETECH-UCU"
 ```
 
-This builds `ModOptions.dll` targeting `net472` (compatible with retail 1.9.1 Mono, Unity 6 Mono, and Unity 7 CoreCLR) and creates `dist\ModOptions-<version>.zip` along with its SHA-256 checksum.
+```bash
+# macOS / Linux (for macOS, pass the folder containing BattleTech.app or BattleTech.app itself)
+./build.sh --battletech-dir "/path/to/BATTLETECH"
+```
+
+This builds `ModOptions.dll` targeting `net472` (compatible with retail 1.9.1 Mono, Unity 6 Mono, and Unity 7 CoreCLR) and creates `dist/ModOptions-<version>.zip` along with its SHA-256 checksum.
 
 ## Tests
 

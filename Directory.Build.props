@@ -7,7 +7,11 @@
   <PropertyGroup>
     <BattleTechManaged Condition="'$(BattleTechManaged)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/BattleTech_Data/Managed/Assembly-CSharp.dll')">$(BattleTechDir)/BattleTech_Data/Managed</BattleTechManaged>
     <BattleTechManaged Condition="'$(BattleTechManaged)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/Managed/Assembly-CSharp.dll')">$(BattleTechDir)/Managed</BattleTechManaged>
-    <ModTekLib Condition="'$(ModTekLib)' == '' And '$(BattleTechDir)' != ''">$(BattleTechDir)/Mods/ModTek/lib</ModTekLib>
+    <BattleTechManaged Condition="'$(BattleTechManaged)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/BattleTech.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll')">$(BattleTechDir)/BattleTech.app/Contents/Resources/Data/Managed</BattleTechManaged>
+    <BattleTechManaged Condition="'$(BattleTechManaged)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/Contents/Resources/Data/Managed/Assembly-CSharp.dll')">$(BattleTechDir)/Contents/Resources/Data/Managed</BattleTechManaged>
+    <ModTekLib Condition="'$(ModTekLib)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/Mods/ModTek/lib')">$(BattleTechDir)/Mods/ModTek/lib</ModTekLib>
+    <ModTekLib Condition="'$(ModTekLib)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/BattleTech.app/Contents/Resources/Mods/ModTek/lib')">$(BattleTechDir)/BattleTech.app/Contents/Resources/Mods/ModTek/lib</ModTekLib>
+    <ModTekLib Condition="'$(ModTekLib)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/Contents/Resources/Mods/ModTek/lib')">$(BattleTechDir)/Contents/Resources/Mods/ModTek/lib</ModTekLib>
 
     <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(ModTekLib)/0Harmony.dll')">$(ModTekLib)/0Harmony.dll</HarmonyDll>
     <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(ModTekLib)/mono472/0Harmony.dll')">$(ModTekLib)/mono472/0Harmony.dll</HarmonyDll>
