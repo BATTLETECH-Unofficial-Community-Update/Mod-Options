@@ -1,18 +1,18 @@
 # Mod Options
 
-In-game **Mod Options** screen (reachable from the Escape menu) and shared configuration discovery library for *BATTLETECH: Unofficial Community Update (UCU)* on both **Unity 6** and **Unity 7**.
+In-game **Mod Options** screen (reachable from the Escape menu) and shared configuration discovery library for *BATTLETECH* (retail 1.9.1 with ModTek v4, as well as *BATTLETECH: Unofficial Community Update (UCU)* on both **Unity 6** and **Unity 7**).
 
 The same core logic (`src/ModOptions.Core/ModOptionsCore.cs`) also powers the **Mod Options** tab in the UCU Launcher.
 
 ## Building
 
-Pass a Unity 6 or Unity 7 UCU install (with ModTek in `Mods\ModTek`) via `-BattleTechDir`:
+Pass a retail 1.9.1, UCU Unity 6, or UCU Unity 7 install (with ModTek in `Mods\ModTek`) via `-BattleTechDir`:
 
 ```powershell
 .\build.ps1 -BattleTechDir "F:\Games\BATTLETECH-UCU"
 ```
 
-This builds `ModOptions.dll` targeting `net472` (compatible with both Unity 6 Mono and Unity 7 CoreCLR) and creates `dist\ModOptions-<version>.zip` along with its SHA-256 checksum.
+This builds `ModOptions.dll` targeting `net472` (compatible with retail 1.9.1 Mono, Unity 6 Mono, and Unity 7 CoreCLR) and creates `dist\ModOptions-<version>.zip` along with its SHA-256 checksum.
 
 ## Author Overrides & Ignoring Settings
 

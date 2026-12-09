@@ -60,12 +60,6 @@ namespace ModOptions
             _instance.BuildUi();
         }
 
-        private void Update()
-        {
-            if (_root != null && _root.activeSelf && Input.GetKeyDown(KeyCode.Escape))
-                Close();
-        }
-
         private Font GetFont()
         {
             if (_font != null) return _font;
