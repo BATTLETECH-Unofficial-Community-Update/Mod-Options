@@ -16,12 +16,39 @@ This builds `ModOptions.dll` targeting `net472` (compatible with both Unity 6 Mo
 
 ## Author Overrides & Ignoring Settings
 
-Mod authors can control how Mod Options exposes (or hides) their mod's settings in three ways:
+### Built-In Profile Database & Precedence
 
-1. **`modoptions.json`** inside the mod folder (or an inline `"ModOptions": { ... }` object inside `mod.json`):
+For existing mods that do not ship their own Mod Options metadata, Mod Options includes a local profile database under `ModOptions/profiles/<ModId>.json`. Each profile curates human-readable labels, tooltips, `applyMode` (`live` / `nextLoad` / `restart`), and hides internal data tables or debug flags (or sets `"ignoreAll": true` for infrastructure/data-only mods).
+
+**Precedence order (applied identically in-game and in the UCU Launcher):**
+
+1. **Mod author overrides** (`<modFolder>/modoptions.json`, `<modFolder>/mod.json` → `"ModOptions"`, or runtime `ModOptionsRegistry`) **always win** over the built-in profile database.
+2. **Built-in profile database** (`ModOptions/profiles/<ModId>.json`), with any author `"ignore"` keys still filtered out.
+3. **Auto-discovery fallback** from `settings.json` / `mod.json` `"Settings"` / `*.ini`, with any author `"ignore"` keys filtered out.
+
+### How Mod Authors Override or Opt Out
+
+Mod authors can override the built-in database or auto-discovery in three ways:
+
+1. **Hide your mod completely** (even if a built-in profile exists) — place `modoptions.json` in your mod folder or add `"ModOptions"` to `mod.json`:
    ```json
    {
-     "ignoreAll": false,
+     "ignoreAll": true
+   }
+   ```
+   Or at runtime in C#: `ModOptionsRegistry.IgnoreMod("MyMod");`
+
+2. **Hide specific keys** (applied on top of *both* built-in profiles and auto-discovery, supporting exact keys and `Prefix.*` wildcards):
+   ```json
+   {
+     "ignore": ["Debug", "Internal.*", "Fixes.ExperimentalFlag"]
+   }
+   ```
+   Or at runtime in C#: `ModOptionsRegistry.IgnoreKey("MyMod", "Internal.*");`
+
+3. **Replace the built-in profile with your own option list** — supply `"options"` in `modoptions.json` (or `mod.json` → `"ModOptions"`):
+   ```json
+   {
      "ignore": ["Debug", "Internal.*"],
      "settingsFile": "settings.json",
      "settingsFormat": "json",
@@ -39,13 +66,11 @@ Mod authors can control how Mod Options exposes (or hides) their mod's settings 
      ]
    }
    ```
-   - `"ignoreAll": true` hides the mod completely from both the in-game screen and the launcher tab.
-   - `"ignore": ["Key", "Section.*"]` suppresses specific keys (exact match or `Prefix.*` wildcard) from auto-discovery, profiles, and descriptors.
    - `"applyMode"` may be `"live"`, `"nextLoad"`, or `"restart"` (default for auto-discovered settings).
-2. **Runtime C# API** (in `ModOptions.ModOptionsRegistry`):
-   - `ModOptionsRegistry.IgnoreMod(modId)`
-   - `ModOptionsRegistry.IgnoreKey(modId, key)`
-   - `ModOptionsRegistry.RegisterOnChanged(modId, (key, value) => ...)`
+   - **Runtime live-reload callback (C# API):**
+     ```csharp
+     ModOptionsRegistry.RegisterOnChanged("MyMod", (key, value) => { /* apply live */ });
+     ```
 
 ## Tests
 
