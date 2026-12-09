@@ -1,0 +1,31 @@
+<Project>
+  <!--
+    Pass -p:BattleTechDir=<UCU install> (Unity 6 or Unity 7, with ModTek in Mods\ModTek),
+    or set -p:BattleTechManaged=<...> and -p:ModTekLib=<...> (or env vars of the same name).
+    No game or ModTek binary is part of this repository.
+  -->
+  <PropertyGroup>
+    <BattleTechManaged Condition="'$(BattleTechManaged)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/BattleTech_Data/Managed/Assembly-CSharp.dll')">$(BattleTechDir)/BattleTech_Data/Managed</BattleTechManaged>
+    <BattleTechManaged Condition="'$(BattleTechManaged)' == '' And '$(BattleTechDir)' != '' And Exists('$(BattleTechDir)/Managed/Assembly-CSharp.dll')">$(BattleTechDir)/Managed</BattleTechManaged>
+    <ModTekLib Condition="'$(ModTekLib)' == '' And '$(BattleTechDir)' != ''">$(BattleTechDir)/Mods/ModTek/lib</ModTekLib>
+
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(ModTekLib)/0Harmony.dll')">$(ModTekLib)/0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(ModTekLib)/mono472/0Harmony.dll')">$(ModTekLib)/mono472/0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(ModTekLib)/coreclr10/0Harmony.dll')">$(ModTekLib)/coreclr10/0Harmony.dll</HarmonyDll>
+
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <DebugType>none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+
+  <Target Name="CheckBattleTech" BeforeTargets="ResolveReferences" Condition="'$(SkipBattleTechCheck)' != 'true'">
+    <Error Condition="!Exists('$(BattleTechManaged)/Assembly-CSharp.dll')" Text="Assembly-CSharp.dll not found. Pass -p:BattleTechDir=&lt;UCU install&gt; or -p:BattleTechManaged=&lt;.../Managed&gt;." />
+    <Error Condition="!Exists('$(HarmonyDll)')" Text="ModTek's 0Harmony.dll not found under '$(ModTekLib)'. Pass -p:BattleTechDir=&lt;UCU install with ModTek&gt; or -p:ModTekLib=&lt;.../Mods/ModTek/lib&gt;." />
+  </Target>
+</Project>

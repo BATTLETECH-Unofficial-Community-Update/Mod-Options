@@ -1,0 +1,10 @@
+{
+  "Name": "ModOptions",
+  "Enabled": true,
+  "Version": "0.1.0",
+  "Author": "UCU",
+  "Description": "In-game Mod Options screen from the Escape menu for configuring ModTek mod settings on Unity 6 and Unity 7.",
+  "Website": "https://github.com/BATTLETECH-Unofficial-Community-Update/Mod-Options",
+  "DLL": "ModOptions.dll",
+  "DLLEntryPoint": "ModOptions.ModEntry.Init"
+}

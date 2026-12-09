@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <SkipBattleTechCheck>true</SkipBattleTechCheck>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\ModOptions.Core\ModOptionsCore.cs" Link="ModOptionsCore.cs" />
+  </ItemGroup>
+</Project>
