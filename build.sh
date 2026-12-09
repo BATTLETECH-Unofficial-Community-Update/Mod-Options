@@ -37,9 +37,10 @@ rm -rf "$DIST"
 OUT="$DIST/build/ModOptions"
 dotnet build "$ROOT/src/ModOptions/ModOptions.csproj" -c Release -o "$OUT" --no-incremental -nologo "${PROPS[@]}"
 
-STAGE="$DIST/stage/ModOptions/ModOptions"
+STAGE="$DIST/ModOptions"
 mkdir -p "$STAGE"
 cp "$OUT/ModOptions.dll" "$ROOT/ModOptions/mod.json" "$ROOT/ModOptions/README.md" "$ROOT/LICENSE" "$STAGE/"
+rm -rf "$DIST/build"
 if [ -d "$ROOT/profiles" ]; then cp -r "$ROOT/profiles" "$STAGE/"; fi
 
 if command -v python3 >/dev/null 2>&1; then
@@ -50,13 +51,13 @@ fi
 
 ZIP="$DIST/ModOptions-$VER.zip"
 if command -v zip >/dev/null 2>&1; then
-  (cd "$DIST/stage/ModOptions" && zip -qr "$ZIP" ModOptions)
+  (cd "$DIST" && zip -qr "$ZIP" ModOptions)
 elif command -v python3 >/dev/null 2>&1; then
   python3 -c "import os,sys,zipfile; root=sys.argv[1]; out=sys.argv[2]
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
   for dp,_,fs in os.walk(os.path.join(root,'ModOptions')):
     for fn in sorted(fs):
-      p=os.path.join(dp,fn); z.write(p, os.path.relpath(p, root).replace(os.sep,'/'))" "$DIST/stage/ModOptions" "$ZIP"
+      p=os.path.join(dp,fn); z.write(p, os.path.relpath(p, root).replace(os.sep,'/'))" "$DIST" "$ZIP"
 else
   echo "Error: need 'zip' or 'python3' to package $ZIP" >&2
   exit 1

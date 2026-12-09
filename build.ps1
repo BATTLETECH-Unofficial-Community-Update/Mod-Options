@@ -16,8 +16,9 @@ $out = Join-Path $dist 'build\ModOptions'
 dotnet build (Join-Path $root 'src\ModOptions\ModOptions.csproj') -c Release -o $out --no-incremental -nologo @props
 if ($LASTEXITCODE) { throw 'ModOptions did not build.' }
 
-$folder = New-Item -ItemType Directory -Force (Join-Path $dist 'stage\ModOptions\ModOptions')
+$folder = New-Item -ItemType Directory -Force (Join-Path $dist 'ModOptions')
 Copy-Item (Join-Path $out 'ModOptions.dll'), (Join-Path $root 'ModOptions\mod.json'), (Join-Path $root 'ModOptions\README.md'), (Join-Path $root 'LICENSE') $folder.FullName
+Remove-Item (Join-Path $dist 'build') -Recurse -Force
 $profiles = Join-Path $root 'profiles'
 if (Test-Path $profiles) { Copy-Item $profiles $folder.FullName -Recurse }
 
