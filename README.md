@@ -1,18 +1,18 @@
 # Mod Options
 
-In-game **Mod Options** screen (reachable from the Escape menu) and shared configuration discovery library for *BATTLETECH* (retail 1.9.1 with ModTek v4, as well as *BATTLETECH: Unofficial Community Update (UCU)* on both **Unity 6** and **Unity 7**).
+In-game **Mod Options** screen (reachable from the Escape menu) and shared configuration discovery library for *BATTLETECH* (retail 1.9.1 with ModTek v4, as well as *[BATTLETECH: Unofficial Community Update (UCU)](https://btucu.org)*.
 
-The same core logic (`src/ModOptions.Core/ModOptionsCore.cs`) also powers the **Mod Options** tab in the UCU Launcher.
+The same functionality (`src/ModOptions.Core/ModOptionsCore.cs`) also powers the **Mod Options** tab in the UCU Launcher.
 
 ## Installation (Players)
 
-### BattleTech UCU (Unity 6 & Unity 7)
+### BattleTech UCU
 1. Open `BattleTechUCUSetup.exe` (or the **Official mods...** window during install/update) and ensure **Mod Options** is checked.
 2. Launch the game and press **Esc** (in-game or on the Argo) → click **MOD OPTIONS**.
 3. You can also edit any mod's settings out of game on the **Mod Options** tab of the UCU Launcher.
 
 ### Standalone / Retail 1.9.1 (without UCU)
-Requires **ModTek v4** installed in `<BATTLETECH>\Mods\ModTek`.
+Requires **ModTek v4**+ installed in `<BATTLETECH>\Mods\ModTek`.
 1. Download `ModOptions-<version>.zip` from the [Releases](https://github.com/BATTLETECH-Unofficial-Community-Update/Mod-Options/releases) page.
 2. Extract the zip into `<BATTLETECH>\Mods\` so that `<BATTLETECH>\Mods\ModOptions\mod.json` and `ModOptions.dll` exist (and `profiles\` beside them).
 3. Start the game with ModTek enabled and press **Esc** → **MOD OPTIONS**.
