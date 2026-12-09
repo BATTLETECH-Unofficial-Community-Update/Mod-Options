@@ -9,7 +9,8 @@
       "section": "Patch",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Apply performance optimizations for standard vanilla game paths."
     },
     {
       "key": "Patch.LowVisibility",
@@ -17,7 +18,8 @@
       "section": "Patch",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Apply performance optimizations for LowVisibility sensor/LOS checks."
     }
   ]
 }

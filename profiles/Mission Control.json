@@ -18,7 +18,8 @@
       "section": "RandomSpawns",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Allow randomized spawns during Flashpoint contracts."
     },
     {
       "key": "HotDropProtection.Enable",
@@ -35,7 +36,8 @@
       "section": "HotDropProtection",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Grant Guarded (damage reduction) on hot drops."
     },
     {
       "key": "HotDropProtection.EvasionPipsOnHotDrop",
@@ -43,7 +45,8 @@
       "section": "HotDropProtection",
       "type": "int",
       "default": 6,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Number of evasion pips granted on hot drops."
     },
     {
       "key": "HotDropProtection.IncludeEnemies",
@@ -51,7 +54,8 @@
       "section": "HotDropProtection",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Apply hot drop protection to enemy units as well."
     },
     {
       "key": "AdditionalLances.Enable",
@@ -68,7 +72,8 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Allow extra lances during Flashpoint contracts."
     },
     {
       "key": "AdditionalLances.HideObjective",
@@ -76,7 +81,8 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Hide the extra enemy lance objective until detected."
     },
     {
       "key": "AdditionalLances.UseElites",
@@ -84,7 +90,8 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Allow elite lance compositions for extra lances."
     },
     {
       "key": "AdditionalLances.SkullValueMatters",
@@ -92,7 +99,8 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Scale extra lance spawn chance and strength with contract skulls."
     },
     {
       "key": "AdditionalLances.MatchAllyLanceCountToEnemy",
@@ -100,7 +108,8 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Spawn matching ally lances when enemy extra lances appear."
     },
     {
       "key": "AdditionalLances.DisableAllies",
@@ -108,7 +117,8 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Disable allied reinforcement extra lances."
     },
     {
       "key": "AdditionalLances.DisableEnemies",
@@ -116,7 +126,8 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Disable enemy reinforcement extra lances."
     },
     {
       "key": "ExtendedLances.Enable",
@@ -133,7 +144,8 @@
       "section": "ExtendedLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Automatically fill extended lance slots up to lance size."
     },
     {
       "key": "ExtendedBoundaries.Enable",
@@ -150,7 +162,8 @@
       "section": "ExtendedBoundaries",
       "type": "float",
       "default": 0.3,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Fraction to expand map boundaries (e.g. 0.3 = +30%)."
     },
     {
       "key": "DynamicWithdraw.Enable",

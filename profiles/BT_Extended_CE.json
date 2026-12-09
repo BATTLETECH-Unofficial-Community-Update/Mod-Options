@@ -144,7 +144,8 @@
       "section": "General",
       "type": "int",
       "default": 6000,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "C-bill penalty per ton over the contract tonnage leeway."
     },
     {
       "key": "DropCostOvertonnageEasyLeeway",
@@ -152,7 +153,8 @@
       "section": "General",
       "type": "int",
       "default": 50,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Extra free tonnage leeway on Easy difficulty."
     },
     {
       "key": "DropCostOvertonnageNormalLeeway",
@@ -160,7 +162,8 @@
       "section": "General",
       "type": "int",
       "default": 25,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Extra free tonnage leeway on Normal difficulty."
     },
     {
       "key": "DropCostOvertonnageHardLeeway",
@@ -168,7 +171,8 @@
       "section": "General",
       "type": "int",
       "default": 0,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Extra free tonnage leeway on Hard difficulty."
     },
     {
       "key": "UseDropCostPertonnage",
@@ -185,7 +189,8 @@
       "section": "General",
       "type": "int",
       "default": 550,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Flat C-bill drop cost per ton above the free tonnage threshold."
     },
     {
       "key": "DropCostPertonnageFreeTonnageAmount",
@@ -193,7 +198,8 @@
       "section": "General",
       "type": "int",
       "default": 80,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Free tonnage exempted from per-ton drop costs."
     },
     {
       "key": "XPCap",
@@ -210,7 +216,8 @@
       "section": "General",
       "type": "int",
       "default": 60000,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Maximum accumulated XP per pilot when XP Cap is enabled."
     }
   ]
 }

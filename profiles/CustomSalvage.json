@@ -99,7 +99,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Show floating salvage notifications in combat."
     }
   ]
 }

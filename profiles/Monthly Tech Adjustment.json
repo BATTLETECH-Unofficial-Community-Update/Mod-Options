@@ -18,7 +18,8 @@
       "section": "General",
       "type": "int",
       "default": 1000,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Scale factor applied to monthly MechTech adjustments."
     },
     {
       "key": "QuirksEnabled",
@@ -26,7 +27,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Include pilot quirks in monthly tech/morale adjustments."
     },
     {
       "key": "FontSize",
@@ -34,7 +36,8 @@
       "section": "General",
       "type": "int",
       "default": 14,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Font size for monthly adjustment summary text."
     }
   ]
 }

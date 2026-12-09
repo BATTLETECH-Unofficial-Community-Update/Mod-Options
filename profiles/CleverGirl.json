@@ -27,7 +27,8 @@
       "section": "Weights",
       "type": "float",
       "default": 2.0,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "AI penalty multiplier for moves that risk friendly fire."
     },
     {
       "key": "Weights.PunchbotDamageMulti",
@@ -35,7 +36,8 @@
       "section": "Weights",
       "type": "float",
       "default": 2.0,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "AI preference multiplier for melee attacks on melee-focused units."
     },
     {
       "key": "Weights.OneShotMinimumToHit",
@@ -43,7 +45,8 @@
       "section": "Weights",
       "type": "float",
       "default": 0.4,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Minimum hit chance before AI fires limited/one-shot weapons."
     },
     {
       "key": "PrioritizeArtilleryDamageRatio",
@@ -51,7 +54,8 @@
       "section": "General",
       "type": "float",
       "default": 0.3,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Expected damage ratio threshold for AI to prioritize artillery."
     }
   ]
 }

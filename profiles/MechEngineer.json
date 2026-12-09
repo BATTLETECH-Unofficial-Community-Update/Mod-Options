@@ -63,7 +63,8 @@
       "section": "MechLabSlots",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Hide the MechLab help overlay button."
     },
     {
       "key": "MechLabSlots.HideECMButton",
@@ -71,7 +72,8 @@
       "section": "MechLabSlots",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Hide the ECM quick-info button in MechLab."
     },
     {
       "key": "OverrideTonnage.UnderweightWarningThreshold",

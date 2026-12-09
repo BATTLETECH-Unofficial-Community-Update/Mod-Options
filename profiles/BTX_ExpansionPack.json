@@ -27,7 +27,8 @@
       "section": "Gameplay",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Override vanilla Double Heat Sink engine cooling value."
     },
     {
       "key": "Gameplay.DHSEngineCoolingMultiplier",
@@ -35,7 +36,8 @@
       "section": "Gameplay",
       "type": "float",
       "default": 1.5,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Multiplier applied to Double Heat Sink engine cooling."
     },
     {
       "key": "Gameplay.RemoveNonStandardAmmoBins",
@@ -43,7 +45,8 @@
       "section": "Gameplay",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Strip non-standard ammo bins when loading/saving stock definitions."
     },
     {
       "key": "Gameplay.GaussDealThroughArmorCrits",
@@ -69,7 +72,8 @@
       "section": "UI.Battle",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Display shortened names for vehicles in the combat HUD."
     },
     {
       "key": "UI.Battle.ShowStandardVehicleVariant",
@@ -77,7 +81,8 @@
       "section": "UI.Battle",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Show the standard variant tag on vehicle nameplates in combat."
     },
     {
       "key": "UI.ContractIntel.IntelShowTarget",
@@ -103,7 +108,8 @@
       "section": "UI.MechTooltips",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Use vanilla tooltip colors instead of expansion pack colors."
     }
   ]
 }

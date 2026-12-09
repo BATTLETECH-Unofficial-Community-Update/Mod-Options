@@ -36,7 +36,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Share cooldown across Priority Target and Priority Move orders."
     },
     {
       "key": "SharedPriorityOrderCooldownRounds",
@@ -44,7 +45,8 @@
       "section": "General",
       "type": "int",
       "default": 4,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Rounds for the shared Priority Order cooldown."
     },
     {
       "key": "PriorityTarget.CooldownRounds",
@@ -52,7 +54,8 @@
       "section": "PriorityTarget",
       "type": "int",
       "default": 4,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Cooldown in rounds for Priority Target."
     },
     {
       "key": "PriorityTarget.ResolveCost",
@@ -60,7 +63,8 @@
       "section": "PriorityTarget",
       "type": "int",
       "default": 0,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Resolve cost to activate Priority Target."
     },
     {
       "key": "PriorityMove.CooldownRounds",
@@ -68,7 +72,8 @@
       "section": "PriorityMove",
       "type": "int",
       "default": 4,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Cooldown in rounds for Priority Move."
     },
     {
       "key": "PriorityMove.ResolveCost",
@@ -76,7 +81,8 @@
       "section": "PriorityMove",
       "type": "int",
       "default": 0,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Resolve cost to activate Priority Move."
     },
     {
       "key": "Intimidation.CooldownRounds",
@@ -84,7 +90,8 @@
       "section": "Intimidation",
       "type": "int",
       "default": 4,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Cooldown in rounds for Intimidation."
     },
     {
       "key": "Intimidation.ResolveCost",
@@ -92,7 +99,8 @@
       "section": "Intimidation",
       "type": "int",
       "default": 20,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Resolve cost to activate Intimidation."
     },
     {
       "key": "Intimidation.AllowPlayerTargets",
@@ -100,7 +108,8 @@
       "section": "Intimidation",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Allow Intimidation to target player-controlled units."
     }
   ]
 }

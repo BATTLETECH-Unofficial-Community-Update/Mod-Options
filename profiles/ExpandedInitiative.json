@@ -9,7 +9,8 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 3,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Initiative phase number for Light turrets."
     },
     {
       "key": "TurretPhases.UnitMedium",
@@ -17,7 +18,8 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 5,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Initiative phase number for Medium turrets."
     },
     {
       "key": "TurretPhases.UnitHeavy",
@@ -25,7 +27,8 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 7,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Initiative phase number for Heavy turrets."
     },
     {
       "key": "TurretPhases.UnitNone",
@@ -33,7 +36,8 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 9,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Fallback initiative phase for unclassified turrets."
     }
   ]
 }

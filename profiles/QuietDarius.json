@@ -18,7 +18,8 @@
       "section": "General",
       "type": "int",
       "default": 2,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Minimum number of pilots with unspent XP before Darius warns you."
     },
     {
       "key": "pilotSkillLevelForWhichWarningNotNecessary",
@@ -26,7 +27,8 @@
       "section": "General",
       "type": "int",
       "default": 6,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Skill level above which Darius stops warning about unspent XP."
     }
   ]
 }

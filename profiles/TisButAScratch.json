@@ -81,7 +81,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Allow assigning injured/recovering pilots to active drops."
     }
   ]
 }

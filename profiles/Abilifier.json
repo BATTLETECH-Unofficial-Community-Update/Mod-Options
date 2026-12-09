@@ -54,7 +54,8 @@
       "section": "General",
       "type": "float",
       "default": 0.8,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Ability resolve cost multiplier when pilot morale is high."
     },
     {
       "key": "resolveCostLowMult",
@@ -62,7 +63,8 @@
       "section": "General",
       "type": "float",
       "default": 1.2,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Ability resolve cost multiplier when pilot morale is low."
     },
     {
       "key": "retrainerSettings.enableRetrainer",
@@ -79,7 +81,8 @@
       "section": "retrainerSettings",
       "type": "int",
       "default": 500000,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "C-bill cost to retrain a MechWarrior's skills."
     },
     {
       "key": "retrainerSettings.onceOnly",
@@ -87,7 +90,8 @@
       "section": "retrainerSettings",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Restrict each pilot to a single skill retrain."
     },
     {
       "key": "retrainerSettings.trainingModuleRequired",
@@ -95,7 +99,8 @@
       "section": "retrainerSettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Require Argo Training Module 2 before retraining pilots."
     }
   ]
 }

@@ -18,7 +18,8 @@
       "section": "SortBy",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Sort units in MechBay by C-bill value."
     },
     {
       "key": "SortBy.orderByNickname",
@@ -26,7 +27,8 @@
       "section": "SortBy",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Sort units in MechBay alphabetically by nickname."
     },
     {
       "key": "SortBy.orderByTonnage",
@@ -34,7 +36,8 @@
       "section": "SortBy",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Sort units in MechBay by chassis tonnage."
     },
     {
       "key": "PartialMovementOnlyWalkByDefault",
@@ -42,7 +45,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Restrict partial movement after firing to walking by default."
     },
     {
       "key": "AllowRotateWhileJumpByDefault",
@@ -50,7 +54,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Allow changing facing while planning jump movement."
     },
     {
       "key": "DeployManual",
@@ -76,7 +81,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Grant spawn protection when deploying manually."
     },
     {
       "key": "DeployAutoSpawnProtection",
@@ -84,7 +90,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Grant spawn protection when auto-deploying."
     },
     {
       "key": "IntelShowMiniMap",
@@ -92,7 +99,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Show tactical minimap preview in contract intel."
     },
     {
       "key": "IntelShowMood",
@@ -100,7 +108,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Show biome weather/mood in contract intel."
     },
     {
       "key": "ShowVehicleBays",

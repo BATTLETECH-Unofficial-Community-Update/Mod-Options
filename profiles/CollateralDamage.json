@@ -54,7 +54,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Disable automatic collateral damage tracking outside urban maps."
     }
   ]
 }

@@ -108,7 +108,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Use improved ballistic trajectory/firing visuals by default."
     }
   ]
 }

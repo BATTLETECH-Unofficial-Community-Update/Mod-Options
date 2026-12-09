@@ -18,7 +18,8 @@
       "section": "General",
       "type": "float",
       "default": 0.03,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Scroll speed for the timeline news ticker."
     },
     {
       "key": "ReadTimeFactor",
@@ -26,7 +27,8 @@
       "section": "General",
       "type": "float",
       "default": 0.4,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Reading duration multiplier for timeline entries."
     }
   ]
 }

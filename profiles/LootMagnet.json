@@ -27,7 +27,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Value mech parts by part price when rolling up salvage."
     },
     {
       "key": "FullUnitChassisTonnageMod.40",
@@ -35,7 +36,8 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 2,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Salvage rollup count for full units up to 40 tons."
     },
     {
       "key": "FullUnitChassisTonnageMod.60",
@@ -43,7 +45,8 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 4,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Salvage rollup count for full units 41 to 60 tons."
     },
     {
       "key": "FullUnitChassisTonnageMod.80",
@@ -51,7 +54,8 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 6,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Salvage rollup count for full units 61 to 80 tons."
     },
     {
       "key": "FullUnitChassisTonnageMod.101",
@@ -59,7 +63,8 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 8,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Salvage rollup count for full units 81 to 100+ tons."
     }
   ]
 }

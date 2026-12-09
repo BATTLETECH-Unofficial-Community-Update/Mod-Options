@@ -81,7 +81,8 @@
       "section": "affinitySettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Show affinity bonus descriptions on MechBay chassis tooltips."
     },
     {
       "key": "affinitySettings.showAllPilotAffinities",
@@ -89,7 +90,8 @@
       "section": "affinitySettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "List all chassis affinities on the pilot dossier."
     },
     {
       "key": "affinitySettings.topAffinitiesInTooltipCount",
@@ -97,7 +99,8 @@
       "section": "affinitySettings",
       "type": "int",
       "default": 3,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Number of top chassis affinities shown in pilot tooltips."
     },
     {
       "key": "affinitySettings.showQuirks",
@@ -105,7 +108,8 @@
       "section": "affinitySettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Display pilot quirk descriptions in UI tooltips."
     },
     {
       "key": "pilotUiSettings.enableAffinityColour",
@@ -113,7 +117,8 @@
       "section": "pilotUiSettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Color-code pilots by chassis affinity in lance selection."
     },
     {
       "key": "pilotUiSettings.orderByAffinity",
@@ -121,7 +126,8 @@
       "section": "pilotUiSettings",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Sort available pilots by highest affinity for the selected mech."
     }
   ]
 }

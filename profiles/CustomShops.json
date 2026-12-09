@@ -9,7 +9,8 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Prevent faction reputation discounts from reducing loan repayments."
     },
     {
       "key": "AllowMultiSell",

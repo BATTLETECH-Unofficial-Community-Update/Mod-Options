@@ -27,7 +27,8 @@
       "section": "points",
       "type": "int",
       "default": 1,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Difficulty rating change on contract victory."
     },
     {
       "key": "points.retreat",
@@ -35,7 +36,8 @@
       "section": "points",
       "type": "int",
       "default": -1,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Difficulty rating change on withdrawal/retreat."
     },
     {
       "key": "points.defeat",
@@ -43,7 +45,8 @@
       "section": "points",
       "type": "int",
       "default": -3,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Difficulty rating change on contract defeat."
     },
     {
       "key": "points.pilotInjured",
@@ -51,7 +54,8 @@
       "section": "points",
       "type": "int",
       "default": -1,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Difficulty rating change per injured pilot."
     },
     {
       "key": "points.pilotKilled",
@@ -59,7 +63,8 @@
       "section": "points",
       "type": "int",
       "default": -5,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Difficulty rating change per killed pilot."
     },
     {
       "key": "points.mechDestroyed",
@@ -67,7 +72,8 @@
       "section": "points",
       "type": "int",
       "default": -3,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Difficulty rating change per destroyed mech."
     }
   ]
 }

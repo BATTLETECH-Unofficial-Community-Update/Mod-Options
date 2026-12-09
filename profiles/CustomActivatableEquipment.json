@@ -9,7 +9,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Automatically manage activatable equipment based on heat level."
     },
     {
       "key": "StoodUpPilotingRoll",
@@ -17,7 +18,8 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Require a piloting check when standing up with active leg equipment."
     },
     {
       "key": "ToolTipWarningFailChance",

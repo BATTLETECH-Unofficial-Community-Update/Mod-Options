@@ -27,7 +27,8 @@
       "section": "General",
       "type": "float",
       "default": 20.0,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Minimum unit tonnage clamped for size-difference calculations."
     },
     {
       "key": "TonnageCapMax",
@@ -35,7 +36,8 @@
       "section": "General",
       "type": "float",
       "default": 100.0,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Maximum unit tonnage clamped for size-difference calculations."
     }
   ]
 }

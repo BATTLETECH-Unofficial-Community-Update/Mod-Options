@@ -54,7 +54,8 @@
       "section": "General",
       "type": "int",
       "default": 500,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Flat C-bills charged per drop ton when Use Cost By Tons is enabled."
     },
     {
       "key": "roundToNearist",
@@ -62,7 +63,8 @@
       "section": "General",
       "type": "int",
       "default": 10000,
-      "applyMode": "restart"
+      "applyMode": "restart",
+      "tooltip": "Round calculated drop costs to the nearest C-bill increment."
     }
   ]
 }
