@@ -43,6 +43,8 @@ namespace ModOptions
         private Font _fallbackFont;
 
         private List<ModOptionsManifest> _manifests = new List<ModOptionsManifest>();
+        private readonly List<HBSDOTweenToggle> _modTabToggles = new List<HBSDOTweenToggle>();
+        private readonly List<Button> _modTabButtons = new List<Button>();
         private ModOptionsManifest _selected;
         private readonly Dictionary<string, object> _pendingEdits = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
 
@@ -308,7 +310,8 @@ namespace ModOptions
                 Transform menuButtons = leftPanel.Find("menuButtons");
                 if (menuButtons != null)
                 {
-                    Transform tabSample = menuButtons.Find("uixPrfBttn_BASE_TabMedium-game");
+                    Transform tabSample = menuButtons.Find("uixPrfBttn_BASE_TabMedium-controls")
+                        ?? menuButtons.Find("uixPrfBttn_BASE_TabMedium-game");
                     if (tabSample != null)
                     {
                         _modTabTemplate = tabSample.gameObject;
@@ -557,6 +560,8 @@ namespace ModOptions
                 ModOptionsRegistry.IgnoredMods,
                 ModOptionsRegistry.GetIgnoredKeys);
 
+            _modTabToggles.Clear();
+            _modTabButtons.Clear();
             ClearChildren(_modListContent);
             _pendingEdits.Clear();
 
@@ -571,16 +576,15 @@ namespace ModOptions
                 return;
             }
 
+            BuildModListButtons();
             SelectMod(_manifests[0]);
         }
 
-        private void RebuildModListButtons()
+        private void BuildModListButtons()
         {
-            ClearChildren(_modListContent);
             for (int i = 0; i < _manifests.Count; i++)
             {
                 ModOptionsManifest m = _manifests[i];
-                bool isSel = m == _selected;
                 string caption = m.ModName + "  (" + m.Options.Count + ")";
                 if (_modTabTemplate != null)
                 {
@@ -597,17 +601,32 @@ namespace ModOptions
                         toggle.OnClicked.AddListener(() => SelectMod(m));
                     }
                     tabGo.SetActive(true);
-                    if (toggle != null) toggle.SetToggled(isSel);
+                    _modTabToggles.Add(toggle);
+                    _modTabButtons.Add(null);
                 }
                 else
                 {
                     Button btn = CreateButton("Mod_" + m.ModId, _modListContent, caption,
-                        isSel ? new Color(0.17f, 0.23f, 0.31f, 1f) : new Color(0.10f, 0.13f, 0.18f, 1f),
+                        new Color(0.10f, 0.13f, 0.18f, 1f),
                         () => SelectMod(m), TextAlignmentOptions.MidlineLeft, 14);
                     var le = btn.gameObject.AddComponent<LayoutElement>();
                     le.preferredHeight = 38f;
                     le.flexibleWidth = 1f;
+                    _modTabToggles.Add(null);
+                    _modTabButtons.Add(btn);
                 }
+            }
+        }
+
+        private void UpdateModListSelection()
+        {
+            for (int i = 0; i < _manifests.Count; i++)
+            {
+                bool isSel = _manifests[i] == _selected;
+                if (i < _modTabToggles.Count && _modTabToggles[i] != null)
+                    _modTabToggles[i].SetToggled(isSel);
+                else if (i < _modTabButtons.Count && _modTabButtons[i] != null)
+                    ApplyButtonColors(_modTabButtons[i], isSel ? new Color(0.17f, 0.23f, 0.31f, 1f) : new Color(0.10f, 0.13f, 0.18f, 1f));
             }
         }
 
@@ -619,7 +638,7 @@ namespace ModOptions
             SetSelectedHeader(manifest.ModName.ToUpperInvariant());
             _modDescText.text = (string.IsNullOrWhiteSpace(manifest.Description) ? manifest.ModId : manifest.Description)
                 + "\n<color=#8FA0B3>Source: " + manifest.SettingsFile + " (" + manifest.SourceKind + ")</color>";
-            RebuildModListButtons();
+            UpdateModListSelection();
             RebuildOptionRows();
             if (_optionsScroll != null)
             {
