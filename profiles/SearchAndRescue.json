@@ -1,0 +1,41 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "BasePilotRecoveryChance",
+      "label": "Base Pilot Recovery Chance",
+      "section": "General",
+      "type": "float",
+      "default": 0.7,
+      "applyMode": "restart",
+      "tooltip": "Base chance to recover ejected pilots."
+    },
+    {
+      "key": "FriendlyTerritoryRecoveryMult",
+      "label": "Friendly Territory Recovery Mult",
+      "section": "General",
+      "type": "float",
+      "default": 1.0,
+      "applyMode": "restart"
+    },
+    {
+      "key": "InjureOnEjectChance",
+      "label": "Injure On Eject Chance",
+      "section": "General",
+      "type": "int",
+      "default": 0,
+      "applyMode": "restart",
+      "tooltip": "Chance to injure pilot upon ejection."
+    },
+    {
+      "key": "InjureIgnoreBonusHealth",
+      "label": "Injure Ignore Bonus Health",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    }
+  ]
+}

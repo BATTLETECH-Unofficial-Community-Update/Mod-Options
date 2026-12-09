@@ -1,0 +1,34 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "MaxDecals",
+      "label": "Max Decals",
+      "section": "General",
+      "type": "int",
+      "default": 1000,
+      "applyMode": "restart",
+      "tooltip": "Maximum persistent battle decals on terrain."
+    },
+    {
+      "key": "SaveState",
+      "label": "Save State",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Persist decals in saves."
+    },
+    {
+      "key": "FootstepScale",
+      "label": "Footstep Scale",
+      "section": "General",
+      "type": "int",
+      "default": 1,
+      "applyMode": "restart",
+      "tooltip": "Scale of mech footstep decals."
+    }
+  ]
+}

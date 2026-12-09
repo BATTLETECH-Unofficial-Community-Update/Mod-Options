@@ -1,0 +1,61 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Features.BiomeBreaches",
+      "label": "Biome Breaches",
+      "section": "Features",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable tabletop hull-breach checks in vacuum/thin-atmo."
+    },
+    {
+      "key": "Features.PermanentEvasion",
+      "label": "Permanent Evasion",
+      "section": "Features",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Evasion pips are not stripped by incoming fire."
+    },
+    {
+      "key": "Melee.AllowMeleeFromSprint",
+      "label": "Allow Melee From Sprint",
+      "section": "Melee",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow Charge/melee attacks from sprint range."
+    },
+    {
+      "key": "Melee.DisableMeleeForVehicles",
+      "label": "Disable Melee For Vehicles",
+      "section": "Melee",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Prevent vehicles from performing melee attacks."
+    },
+    {
+      "key": "Piloting.ShowAllStabilityRolls",
+      "label": "Show All Stability Rolls",
+      "section": "Piloting",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Show all stability/piloting roll floaties."
+    },
+    {
+      "key": "ToHitSelfJumped",
+      "label": "To Hit Self Jumped",
+      "section": "General",
+      "type": "int",
+      "default": 2,
+      "applyMode": "restart",
+      "tooltip": "Self accuracy penalty when jumping."
+    }
+  ]
+}

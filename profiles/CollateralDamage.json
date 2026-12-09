@@ -1,0 +1,60 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "EmployerPlanetsOnly",
+      "label": "Employer Planets Only",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Only charge collateral damage on employer-owned worlds."
+    },
+    {
+      "key": "SupportOrAllyCosts",
+      "label": "Support Or Ally Costs",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Charge for damage caused by allies/support."
+    },
+    {
+      "key": "FlatRate",
+      "label": "Flat Rate",
+      "section": "General",
+      "type": "int",
+      "default": 10000,
+      "applyMode": "restart",
+      "tooltip": "Base C-bill collateral fine."
+    },
+    {
+      "key": "ContractPayFactor",
+      "label": "Contract Pay Factor",
+      "section": "General",
+      "type": "float",
+      "default": 0.2,
+      "applyMode": "restart",
+      "tooltip": "Collateral fine scaling with contract pay."
+    },
+    {
+      "key": "CollateralDamageObjectiveChance",
+      "label": "Collateral Damage Objective Chance",
+      "section": "General",
+      "type": "float",
+      "default": 1.0,
+      "applyMode": "restart",
+      "tooltip": "Chance for collateral bonus objectives."
+    },
+    {
+      "key": "DisableAutoUrbanOnly",
+      "label": "Disable Auto Urban Only",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    }
+  ]
+}

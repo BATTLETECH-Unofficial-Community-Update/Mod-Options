@@ -1,0 +1,16 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "ShowColorNameOnEachSwatch",
+      "label": "Show Color Names",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show color ID names on paint swatches."
+    }
+  ]
+}

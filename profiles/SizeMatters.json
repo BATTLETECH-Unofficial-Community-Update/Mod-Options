@@ -1,0 +1,41 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "ModifierCap",
+      "label": "Modifier Cap",
+      "section": "General",
+      "type": "int",
+      "default": 5,
+      "applyMode": "restart",
+      "tooltip": "Maximum size-difference accuracy modifier."
+    },
+    {
+      "key": "TonnageDivisor",
+      "label": "Tonnage Divisor",
+      "section": "General",
+      "type": "float",
+      "default": 15.0,
+      "applyMode": "restart",
+      "tooltip": "Tonnage difference per +/-1 accuracy modifier."
+    },
+    {
+      "key": "TonnageCapMin",
+      "label": "Tonnage Cap Min",
+      "section": "General",
+      "type": "float",
+      "default": 20.0,
+      "applyMode": "restart"
+    },
+    {
+      "key": "TonnageCapMax",
+      "label": "Tonnage Cap Max",
+      "section": "General",
+      "type": "float",
+      "default": 100.0,
+      "applyMode": "restart"
+    }
+  ]
+}

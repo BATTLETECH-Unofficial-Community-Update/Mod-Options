@@ -1,0 +1,165 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "RandomSpawns.Enable",
+      "label": "Random Spawns",
+      "section": "RandomSpawns",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Randomize player/opfor spawn locations on maps."
+    },
+    {
+      "key": "RandomSpawns.EnableForFlashpoints",
+      "label": "Random Spawns (Flashpoints)",
+      "section": "RandomSpawns",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "HotDropProtection.Enable",
+      "label": "Hot Drop Protection",
+      "section": "HotDropProtection",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Grant evasion/guard when spawning near enemies."
+    },
+    {
+      "key": "HotDropProtection.GuardOnHotDrop",
+      "label": "Guard on Hot Drop",
+      "section": "HotDropProtection",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "HotDropProtection.EvasionPipsOnHotDrop",
+      "label": "Hot Drop Evasion Pips",
+      "section": "HotDropProtection",
+      "type": "int",
+      "default": 6,
+      "applyMode": "restart"
+    },
+    {
+      "key": "HotDropProtection.IncludeEnemies",
+      "label": "Hot Drop Protection for Enemies",
+      "section": "HotDropProtection",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AdditionalLances.Enable",
+      "label": "Additional Lances",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow extra ally and enemy lances in contracts."
+    },
+    {
+      "key": "AdditionalLances.EnableForFlashpoints",
+      "label": "Additional Lances (Flashpoints)",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AdditionalLances.HideObjective",
+      "label": "Hide Extra Lance Objective",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AdditionalLances.UseElites",
+      "label": "Allow Elite Extra Lances",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AdditionalLances.SkullValueMatters",
+      "label": "Scale Extra Lances by Skulls",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AdditionalLances.MatchAllyLanceCountToEnemy",
+      "label": "Match Ally Lances to Enemy",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AdditionalLances.DisableAllies",
+      "label": "Disable Ally Extra Lances",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AdditionalLances.DisableEnemies",
+      "label": "Disable Enemy Extra Lances",
+      "section": "AdditionalLances",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "ExtendedLances.Enable",
+      "label": "Extended Lances",
+      "section": "ExtendedLances",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow lances larger than 4 units."
+    },
+    {
+      "key": "ExtendedLances.Autofill",
+      "label": "Autofill Extended Lances",
+      "section": "ExtendedLances",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "ExtendedBoundaries.Enable",
+      "label": "Extended Map Boundaries",
+      "section": "ExtendedBoundaries",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Expand playable map boundaries."
+    },
+    {
+      "key": "ExtendedBoundaries.IncreaseBoundarySizeByPercentage",
+      "label": "Boundary Expansion %",
+      "section": "ExtendedBoundaries",
+      "type": "float",
+      "default": 0.3,
+      "applyMode": "restart"
+    },
+    {
+      "key": "DynamicWithdraw.Enable",
+      "label": "Dynamic Withdraw",
+      "section": "DynamicWithdraw",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Create dynamic extraction zones."
+    }
+  ]
+}

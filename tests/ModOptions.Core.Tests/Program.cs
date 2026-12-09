@@ -19,6 +19,7 @@ namespace ModOptions.Core.Tests
                 TestAuthorIgnoreAllAndPerKey(tempRoot);
                 TestProfileWithAuthorIgnoreOverride(tempRoot);
                 TestOfficialModsSubfolderDiscovery(tempRoot);
+                TestMultiFilePreferenceAndStrictCoercion(tempRoot);
                 Console.WriteLine("All ModOptions.Core tests passed.");
                 return 0;
             }
@@ -153,6 +154,32 @@ namespace ModOptions.Core.Tests
 
             List<ModOptionsManifest> found = ModOptionsDiscovery.ScanMods(modsDir);
             Assert(found.Count == 1 && found[0].ModId == "FastPathing", "Expected FastPathing under UCU Official Mods, skipping ModOptions itself");
+        }
+
+        private static void TestMultiFilePreferenceAndStrictCoercion(string root)
+        {
+            string modsDir = Path.Combine(root, "case6", "Mods");
+            string profilesDir = Path.Combine(root, "case6", "profiles");
+            string modDir = Path.Combine(modsDir, "AbilifierLike");
+            string casingMod = Path.Combine(modsDir, "CaseMod");
+            Directory.CreateDirectory(modDir);
+            Directory.CreateDirectory(profilesDir);
+            Directory.CreateDirectory(casingMod);
+
+            // Secondary *Settings.json has 1 scalar, mod.json:Settings has 3 -> mod.json:Settings must win
+            File.WriteAllText(Path.Combine(modDir, "mod.json"), "{ \"Name\": \"AbilifierLike\", \"Settings\": { \"A\": true, \"B\": 2, \"C\": 3 } }");
+            File.WriteAllText(Path.Combine(modDir, "AbilityRealizerSettings.json"), "{ \"Dump\": false }");
+            File.WriteAllText(Path.Combine(casingMod, "mod.json"), "{ \"Name\": \"CaseMod\", \"Settings\": { \"X\": true } }");
+            File.WriteAllText(Path.Combine(profilesDir, "casemod.json"), "{ \"ignoreAll\": true }");
+
+            List<ModOptionsManifest> found = ModOptionsDiscovery.ScanMods(modsDir, profilesDir);
+            Assert(found.Count == 1 && found[0].ModId == "AbilifierLike", "Expected CaseMod ignored case-insensitively and AbilifierLike kept");
+            Assert(found[0].SettingsFile == "mod.json" && found[0].Options.Count == 3, "Expected mod.json:Settings to win over sparse secondary JSON");
+
+            object coerced;
+            string err;
+            Assert(!ModOptionsStore.TryCoerceValue("abc", OptionType.Int, out coerced, out err), "Invalid int must fail TryCoerceValue");
+            Assert(ModOptionsStore.TryCoerceValue(" 42 ", OptionType.Int, out coerced, out err) && (long)coerced == 42L, "Valid int must parse cleanly");
         }
     }
 }

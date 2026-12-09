@@ -1,0 +1,16 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "newCommanderVoice",
+      "label": "Commander Voice ID",
+      "section": "General",
+      "type": "string",
+      "default": "f_creep01",
+      "applyMode": "restart",
+      "tooltip": "Voice pack ID for custom commander."
+    }
+  ]
+}

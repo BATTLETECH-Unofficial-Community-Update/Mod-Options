@@ -25,7 +25,6 @@ namespace ModOptions
         private List<ModOptionsManifest> _manifests = new List<ModOptionsManifest>();
         private ModOptionsManifest _selected;
         private readonly Dictionary<string, object> _pendingEdits = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
-        private readonly List<Button> _modButtons = new List<Button>();
 
         public static bool IsOpen
         {
@@ -190,11 +189,10 @@ namespace ModOptions
             _manifests = ModOptionsDiscovery.ScanMods(
                 modsDir,
                 profilesDir,
-                ModOptionsRegistry.SnapshotIgnoredMods(),
-                ModOptionsRegistry.SnapshotIgnoredKeys);
+                ModOptionsRegistry.IgnoredMods,
+                ModOptionsRegistry.GetIgnoredKeys);
 
             ClearChildren(_modListContent);
-            _modButtons.Clear();
             _pendingEdits.Clear();
 
             if (_manifests.Count == 0)
@@ -213,7 +211,6 @@ namespace ModOptions
                 var le = btn.gameObject.AddComponent<LayoutElement>();
                 le.preferredHeight = 40f;
                 le.flexibleWidth = 1f;
-                _modButtons.Add(btn);
             }
 
             SelectMod(_manifests[0]);
@@ -276,7 +273,7 @@ namespace ModOptions
             brt.offsetMin = Vector2.zero;
             brt.offsetMax = Vector2.zero;
 
-            object curVal = _pendingEdits.ContainsKey(opt.Key) ? _pendingEdits[opt.Key] : opt.Value;
+            object curVal = GetPendingOrCurrent(opt);
 
             if (opt.Type == OptionType.Bool)
             {
@@ -291,7 +288,8 @@ namespace ModOptions
                 Image btnImg = toggleBtn.GetComponent<Image>();
                 toggleBtn.onClick.AddListener(() =>
                 {
-                    bool next = !( (_pendingEdits.ContainsKey(opt.Key) ? _pendingEdits[opt.Key] : opt.Value) is bool && (bool)(_pendingEdits.ContainsKey(opt.Key) ? _pendingEdits[opt.Key] : opt.Value) );
+                    object cur = GetPendingOrCurrent(opt);
+                    bool next = !(cur is bool && (bool)cur);
                     _pendingEdits[opt.Key] = next;
                     btnTxt.text = next ? "ON" : "OFF";
                     btnImg.color = next ? new Color(0.20f, 0.52f, 0.34f, 1f) : new Color(0.32f, 0.26f, 0.26f, 1f);
@@ -309,7 +307,7 @@ namespace ModOptions
                 Text btnTxt = cycleBtn.GetComponentInChildren<Text>();
                 cycleBtn.onClick.AddListener(() =>
                 {
-                    string cur = Convert.ToString(_pendingEdits.ContainsKey(opt.Key) ? _pendingEdits[opt.Key] : opt.Value, CultureInfo.InvariantCulture);
+                    string cur = Convert.ToString(GetPendingOrCurrent(opt), CultureInfo.InvariantCulture);
                     int idx = Array.FindIndex(opt.Choices, c => string.Equals(c, cur, StringComparison.OrdinalIgnoreCase));
                     string next = opt.Choices[(idx + 1) % opt.Choices.Length];
                     _pendingEdits[opt.Key] = next;
@@ -324,11 +322,14 @@ namespace ModOptions
                 irt.anchorMax = new Vector2(0.98f, 0.85f);
                 irt.offsetMin = Vector2.zero;
                 irt.offsetMax = Vector2.zero;
-                input.onEndEdit.AddListener(text =>
-                {
-                    _pendingEdits[opt.Key] = ModOptionsStore.CoerceValue(text, opt.Type, opt.Value);
-                });
+                input.onValueChanged.AddListener(text => _pendingEdits[opt.Key] = text);
             }
+        }
+
+        private object GetPendingOrCurrent(OptionDescriptor opt)
+        {
+            object pending;
+            return _pendingEdits.TryGetValue(opt.Key, out pending) ? pending : opt.Value;
         }
 
         private void OnApplyClicked()
@@ -341,7 +342,23 @@ namespace ModOptions
             }
             try
             {
-                LiveReloadApplier.ApplySummary summary = LiveReloadApplier.Apply(_selected, _pendingEdits);
+                var validated = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+                for (int i = 0; i < _selected.Options.Count; i++)
+                {
+                    OptionDescriptor opt = _selected.Options[i];
+                    object raw;
+                    if (!_pendingEdits.TryGetValue(opt.Key, out raw)) continue;
+                    object coerced;
+                    string err;
+                    if (!ModOptionsStore.TryCoerceValue(raw, opt.Type, out coerced, out err))
+                    {
+                        SetStatus(opt.Label + ": " + err, true);
+                        return;
+                    }
+                    validated[opt.Key] = coerced;
+                }
+
+                LiveReloadApplier.ApplySummary summary = LiveReloadApplier.Apply(_selected, validated);
                 _pendingEdits.Clear();
                 string msg = "Saved " + summary.SavedCount + " setting(s).";
                 if (summary.LiveAppliedCount > 0) msg += " Applied live: " + summary.LiveAppliedCount + ".";

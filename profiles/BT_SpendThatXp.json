@@ -1,0 +1,34 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Level1Color",
+      "label": "Level 1 Color",
+      "section": "General",
+      "type": "string",
+      "default": "#8AF257",
+      "applyMode": "restart",
+      "tooltip": "Hex color for tier-1 available XP."
+    },
+    {
+      "key": "Level2Color",
+      "label": "Level 2 Color",
+      "section": "General",
+      "type": "string",
+      "default": "#FFFF00",
+      "applyMode": "restart",
+      "tooltip": "Hex color for tier-2 available XP."
+    },
+    {
+      "key": "Level3Color",
+      "label": "Level 3 Color",
+      "section": "General",
+      "type": "string",
+      "default": "#FFA3A3",
+      "applyMode": "restart",
+      "tooltip": "Hex color for tier-3 available XP."
+    }
+  ]
+}

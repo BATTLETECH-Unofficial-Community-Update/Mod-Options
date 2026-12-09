@@ -1,0 +1,65 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Holdback.Enabled",
+      "label": "Enabled",
+      "section": "Holdback",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable employer salvage holdback disputes."
+    },
+    {
+      "key": "CompensationMaxRollupQuantity",
+      "label": "Compensation Max Rollup Quantity",
+      "section": "General",
+      "type": "int",
+      "default": 8,
+      "applyMode": "restart",
+      "tooltip": "Max items rolled into a single salvage bundle."
+    },
+    {
+      "key": "RollupPartsInsideMechUsePartCost",
+      "label": "Rollup Parts Inside Mech Use Part Cost",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "FullUnitChassisTonnageMod.40",
+      "label": "Rollup Weight <=40t",
+      "section": "FullUnitChassisTonnageMod",
+      "type": "int",
+      "default": 2,
+      "applyMode": "restart"
+    },
+    {
+      "key": "FullUnitChassisTonnageMod.60",
+      "label": "Rollup Weight <=60t",
+      "section": "FullUnitChassisTonnageMod",
+      "type": "int",
+      "default": 4,
+      "applyMode": "restart"
+    },
+    {
+      "key": "FullUnitChassisTonnageMod.80",
+      "label": "Rollup Weight <=80t",
+      "section": "FullUnitChassisTonnageMod",
+      "type": "int",
+      "default": 6,
+      "applyMode": "restart"
+    },
+    {
+      "key": "FullUnitChassisTonnageMod.101",
+      "label": "Rollup Weight <=100t",
+      "section": "FullUnitChassisTonnageMod",
+      "type": "int",
+      "default": 8,
+      "applyMode": "restart"
+    }
+  ]
+}

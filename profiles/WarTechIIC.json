@@ -1,0 +1,43 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "dailyAttackChance",
+      "label": "Daily Attack Chance",
+      "section": "General",
+      "type": "float",
+      "default": 0.15,
+      "applyMode": "restart",
+      "tooltip": "Daily chance of major faction attacks."
+    },
+    {
+      "key": "dailyRaidChance",
+      "label": "Daily Raid Chance",
+      "section": "General",
+      "type": "float",
+      "default": 0.15,
+      "applyMode": "restart",
+      "tooltip": "Daily chance of faction raids."
+    },
+    {
+      "key": "limitTargetsToFactionEnemies",
+      "label": "Limit Targets To Faction Enemies",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Restrict attacks to canonical enemy factions."
+    },
+    {
+      "key": "raidStrengthMultiplier",
+      "label": "Raid Strength Multiplier",
+      "section": "General",
+      "type": "float",
+      "default": 0.75,
+      "applyMode": "restart",
+      "tooltip": "Strength multiplier for raid forces."
+    }
+  ]
+}

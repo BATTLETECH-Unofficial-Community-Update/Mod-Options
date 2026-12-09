@@ -1,0 +1,73 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "minPoints",
+      "label": "Min Points",
+      "section": "General",
+      "type": "int",
+      "default": -5,
+      "applyMode": "restart",
+      "tooltip": "Minimum difficulty rating floor."
+    },
+    {
+      "key": "maxPoints",
+      "label": "Max Points",
+      "section": "General",
+      "type": "int",
+      "default": 20,
+      "applyMode": "restart",
+      "tooltip": "Maximum difficulty rating ceiling."
+    },
+    {
+      "key": "points.victory",
+      "label": "Victory",
+      "section": "points",
+      "type": "int",
+      "default": 1,
+      "applyMode": "restart"
+    },
+    {
+      "key": "points.retreat",
+      "label": "Retreat",
+      "section": "points",
+      "type": "int",
+      "default": -1,
+      "applyMode": "restart"
+    },
+    {
+      "key": "points.defeat",
+      "label": "Defeat",
+      "section": "points",
+      "type": "int",
+      "default": -3,
+      "applyMode": "restart"
+    },
+    {
+      "key": "points.pilotInjured",
+      "label": "Pilot Injured",
+      "section": "points",
+      "type": "int",
+      "default": -1,
+      "applyMode": "restart"
+    },
+    {
+      "key": "points.pilotKilled",
+      "label": "Pilot Killed",
+      "section": "points",
+      "type": "int",
+      "default": -5,
+      "applyMode": "restart"
+    },
+    {
+      "key": "points.mechDestroyed",
+      "label": "Mech Destroyed",
+      "section": "points",
+      "type": "int",
+      "default": -3,
+      "applyMode": "restart"
+    }
+  ]
+}

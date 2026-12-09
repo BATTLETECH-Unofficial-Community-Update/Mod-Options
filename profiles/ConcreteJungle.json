@@ -1,0 +1,70 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Ambush.MaxPerMap",
+      "label": "Max Per Map",
+      "section": "Ambush",
+      "type": "int",
+      "default": 2,
+      "applyMode": "restart",
+      "tooltip": "Maximum urban ambushes per mission."
+    },
+    {
+      "key": "Ambush.BaseChance",
+      "label": "Base Chance",
+      "section": "Ambush",
+      "type": "float",
+      "default": 0.45,
+      "applyMode": "restart",
+      "tooltip": "Base ambush trigger probability."
+    },
+    {
+      "key": "Devastation.Enabled",
+      "label": "Enabled",
+      "section": "Devastation",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Pre-damage urban maps before combat."
+    },
+    {
+      "key": "ExplosionAmbush.Enabled",
+      "label": "Enabled",
+      "section": "ExplosionAmbush",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable IED explosion ambushes."
+    },
+    {
+      "key": "InfantryAmbush.Enabled",
+      "label": "Enabled",
+      "section": "InfantryAmbush",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable infantry building ambushes."
+    },
+    {
+      "key": "MechAmbush.Enabled",
+      "label": "Enabled",
+      "section": "MechAmbush",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable mech urban ambushes."
+    },
+    {
+      "key": "VehicleAmbush.Enabled",
+      "label": "Enabled",
+      "section": "VehicleAmbush",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable vehicle urban ambushes."
+    }
+  ]
+}

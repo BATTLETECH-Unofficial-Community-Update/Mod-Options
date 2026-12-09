@@ -1,0 +1,97 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "FatigueTimeStart",
+      "label": "Fatigue Time Start",
+      "section": "General",
+      "type": "int",
+      "default": 6,
+      "applyMode": "restart",
+      "tooltip": "Base fatigue days after a drop."
+    },
+    {
+      "key": "FatigueMinimum",
+      "label": "Fatigue Minimum",
+      "section": "General",
+      "type": "int",
+      "default": 1,
+      "applyMode": "restart",
+      "tooltip": "Minimum fatigue days."
+    },
+    {
+      "key": "MaximumFatigueTime",
+      "label": "Maximum Fatigue Time",
+      "section": "General",
+      "type": "int",
+      "default": 14,
+      "applyMode": "restart",
+      "tooltip": "Maximum fatigue days."
+    },
+    {
+      "key": "InjuriesHurt",
+      "label": "Injuries Hurt",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Injuries add extra fatigue."
+    },
+    {
+      "key": "QuirksEnabled",
+      "label": "Quirks Enabled",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply pilot quirks (e.g. Athletic) to fatigue."
+    },
+    {
+      "key": "FatigueReducesResolve",
+      "label": "Fatigue Reduces Resolve",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Fatigued pilots lower starting resolve."
+    },
+    {
+      "key": "FatigueReducesSkills",
+      "label": "Fatigue Reduces Skills",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Fatigued pilots suffer skill penalties."
+    },
+    {
+      "key": "FatigueCausesLowSpirits",
+      "label": "Fatigue Causes Low Spirits",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Dropping fatigued pilots can cause Low Spirits."
+    },
+    {
+      "key": "LightInjuriesOn",
+      "label": "Light Injuries On",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable light injuries."
+    },
+    {
+      "key": "ArgoUpgradeReduction",
+      "label": "Argo Upgrade Reduction",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Argo medical/rec upgrades reduce fatigue."
+    }
+  ]
+}

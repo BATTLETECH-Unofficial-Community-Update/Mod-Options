@@ -1,0 +1,105 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "RecoveryType",
+      "label": "Recovery Type",
+      "section": "General",
+      "type": "string",
+      "default": "PartDestroyed",
+      "applyMode": "restart",
+      "tooltip": "Mech recovery calculation mode."
+    },
+    {
+      "key": "LostMechAction",
+      "label": "Lost Mech Action",
+      "section": "General",
+      "type": "string",
+      "default": "ReturnItemsToPlayer",
+      "applyMode": "restart",
+      "tooltip": "What happens to parts/equipment of unrecovered player mechs."
+    },
+    {
+      "key": "SalvageTurrets",
+      "label": "Salvage Turrets",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow salvaging turret components."
+    },
+    {
+      "key": "FullEnemyUnitSalvage",
+      "label": "Full Enemy Unit Salvage",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow whole enemy units to appear in salvage."
+    },
+    {
+      "key": "MaxFullUnitsInSalvage",
+      "label": "Max Full Units In Salvage",
+      "section": "General",
+      "type": "int",
+      "default": 1,
+      "applyMode": "restart",
+      "tooltip": "Maximum full units offered in salvage."
+    },
+    {
+      "key": "AssemblyVariants",
+      "label": "Assembly Variants",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow assembling variants from compatible parts."
+    },
+    {
+      "key": "MinPartsToAssembly",
+      "label": "Min Parts To Assembly",
+      "section": "General",
+      "type": "float",
+      "default": 0.5,
+      "applyMode": "restart",
+      "tooltip": "Minimum fraction of matching chassis parts required."
+    },
+    {
+      "key": "RepairMechLimbs",
+      "label": "Repair Mech Limbs",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Automatically repair limbs on newly assembled mechs."
+    },
+    {
+      "key": "RepairMechComponents",
+      "label": "Repair Mech Components",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Automatically repair components on newly assembled mechs."
+    },
+    {
+      "key": "AllowScrapToParts",
+      "label": "Allow Scrap To Parts",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow scrapping whole stored mechs into salvage parts."
+    },
+    {
+      "key": "ShowSalvageFloaties",
+      "label": "Show Salvage Floaties",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    }
+  ]
+}

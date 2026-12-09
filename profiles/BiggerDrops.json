@@ -1,0 +1,70 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "respectFourDropLimit",
+      "label": "Respect Four Drop Limit",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enforce the 4-mech limit on story/flashpoint missions."
+    },
+    {
+      "key": "additinalMechSlots",
+      "label": "Additional Mech Slots",
+      "section": "General",
+      "type": "int",
+      "default": 0,
+      "applyMode": "restart",
+      "tooltip": "Base extra mech slots before Argo upgrades."
+    },
+    {
+      "key": "additinalPlayerMechSlots",
+      "label": "Additional Player Mech Slots",
+      "section": "General",
+      "type": "int",
+      "default": 5,
+      "applyMode": "restart",
+      "tooltip": "Total player-controllable extra slots."
+    },
+    {
+      "key": "defaultMaxTonnage",
+      "label": "Default Max Tonnage",
+      "section": "General",
+      "type": "int",
+      "default": 400,
+      "applyMode": "restart",
+      "tooltip": "Default drop tonnage limit."
+    },
+    {
+      "key": "allowUpgrades",
+      "label": "Allow Upgrades",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable Argo Command & Control drop upgrades."
+    },
+    {
+      "key": "showAdditionalArgoUpgrades",
+      "label": "Show Additional Argo Upgrades",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Display additional Argo upgrade tiers."
+    },
+    {
+      "key": "CuInitialVehicles",
+      "label": "Initial Vehicle Slots",
+      "section": "General",
+      "type": "int",
+      "default": 2,
+      "applyMode": "restart",
+      "tooltip": "Starting vehicle drop slots (CustomUnits)."
+    }
+  ]
+}

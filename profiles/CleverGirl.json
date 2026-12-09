@@ -1,0 +1,57 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "UseCBTBEMelee",
+      "label": "Use CBTBE Melee",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow AI to evaluate CBTBE melee attacks."
+    },
+    {
+      "key": "AttemptReducingOverheatSolutions",
+      "label": "Attempt Reducing Overheat Solutions",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Encourage AI to trim weapons when overheating."
+    },
+    {
+      "key": "Weights.FriendlyDamageMulti",
+      "label": "Friendly Damage Multi",
+      "section": "Weights",
+      "type": "float",
+      "default": 2.0,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Weights.PunchbotDamageMulti",
+      "label": "Punchbot Damage Multi",
+      "section": "Weights",
+      "type": "float",
+      "default": 2.0,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Weights.OneShotMinimumToHit",
+      "label": "One Shot Minimum To Hit",
+      "section": "Weights",
+      "type": "float",
+      "default": 0.4,
+      "applyMode": "restart"
+    },
+    {
+      "key": "PrioritizeArtilleryDamageRatio",
+      "label": "Prioritize Artillery Damage Ratio",
+      "section": "General",
+      "type": "float",
+      "default": 0.3,
+      "applyMode": "restart"
+    }
+  ]
+}

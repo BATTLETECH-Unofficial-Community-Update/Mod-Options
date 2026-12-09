@@ -1,0 +1,34 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Enabled",
+      "label": "Enable FastPathing",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Master toggle for FastPathing movement-grid caches and worker threads."
+    },
+    {
+      "key": "WorkerThreads",
+      "label": "Worker Threads",
+      "section": "General",
+      "type": "int",
+      "default": -1,
+      "applyMode": "restart",
+      "tooltip": "Background worker thread count (-1 = automatic)."
+    },
+    {
+      "key": "KeepGridOnReselect",
+      "label": "Keep Grid on Reselect",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "nextLoad",
+      "tooltip": "Reuse computed movement grid when reselecting a unit."
+    }
+  ]
+}

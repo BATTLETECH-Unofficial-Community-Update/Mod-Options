@@ -1,0 +1,295 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Fixes.AlternateMechNamingStyle",
+      "label": "Alternate Mech Naming Style",
+      "section": "Fixes",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Use alternate mech naming format in MechBay/UI."
+    },
+    {
+      "key": "Fixes.BuildingDamageColorChange",
+      "label": "Building Damage Color Change",
+      "section": "Fixes",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Color building damage indicators."
+    },
+    {
+      "key": "Fixes.BraceOnMeleeWithJuggernaut",
+      "label": "Brace On Melee With Juggernaut",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Trigger Brace when meleeing with Juggernaut."
+    },
+    {
+      "key": "Fixes.BreachingShotIgnoresAllDR",
+      "label": "Breaching Shot Ignores All DR",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Breaching Shot ignores all damage reduction."
+    },
+    {
+      "key": "Fixes.BulkPurchasing",
+      "label": "Bulk Purchasing",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable Shift/Ctrl bulk purchasing in stores."
+    },
+    {
+      "key": "Fixes.BulkScrapping",
+      "label": "Bulk Scrapping",
+      "section": "Fixes",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable bulk mech/item scrapping."
+    },
+    {
+      "key": "Fixes.CombatLog",
+      "label": "Combat Log",
+      "section": "Fixes",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable extended combat log panel."
+    },
+    {
+      "key": "Fixes.CalledShotTweaks",
+      "label": "Called Shot Tweaks",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply IRTweaks called-shot accuracy and headshot tweaks."
+    },
+    {
+      "key": "Fixes.DamageReductionInCombatHud",
+      "label": "Damage Reduction In Combat Hud",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show damage reduction values in the combat HUD."
+    },
+    {
+      "key": "Fixes.DisableCombatSaves",
+      "label": "Disable Combat Saves",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Disable mid-combat manual saves (recommended off only with UCU experimental combat saves)."
+    },
+    {
+      "key": "Fixes.DisableCombatRestarts",
+      "label": "Disable Combat Restarts",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Disable mid-combat mission restart button."
+    },
+    {
+      "key": "Fixes.DisableLowFundsNotification",
+      "label": "Disable Low Funds Notification",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Suppress low-funds Argo reminder popup."
+    },
+    {
+      "key": "Fixes.FlexibleSensorLock",
+      "label": "Flexible Sensor Lock",
+      "section": "Fixes",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Sensor Lock preserves movement/remaining actions per config."
+    },
+    {
+      "key": "Fixes.MaxArmorMaxesArmor",
+      "label": "Max Armor Maxes Armor",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Max Armor button maximizes total armor rather than rounding down."
+    },
+    {
+      "key": "Fixes.MechbayLayout",
+      "label": "Mechbay Layout",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable compact IRTweaks MechBay layout."
+    },
+    {
+      "key": "Fixes.MechbayLayoutDisableStore",
+      "label": "Mechbay Layout Disable Store",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Hide store tab inside MechBay."
+    },
+    {
+      "key": "Fixes.MechbayAdvancedStripping",
+      "label": "Mechbay Advanced Stripping",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow stripping armor/equipment shortcuts in MechBay."
+    },
+    {
+      "key": "Fixes.PainTolerance",
+      "label": "Pain Tolerance",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Guts reduces pilot injury chance from head/ammo/overheat hits."
+    },
+    {
+      "key": "Fixes.PreventHeadShots",
+      "label": "Prevent Head Shots",
+      "section": "Fixes",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Prevent stray headshots per mod rules."
+    },
+    {
+      "key": "Fixes.RandomStartByDifficulty",
+      "label": "Random Start By Difficulty",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Randomize starting mechs according to difficulty."
+    },
+    {
+      "key": "Fixes.ScaleObjectiveBuildingStructure",
+      "label": "Scale Objective Building Structure",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Scale objective building HP with contract skull difficulty."
+    },
+    {
+      "key": "Fixes.ShowAllArgoUpgrades",
+      "label": "Show All Argo Upgrades",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show locked future Argo upgrades in Engineering."
+    },
+    {
+      "key": "Fixes.SkipDeleteSavePopup",
+      "label": "Skip Delete Save Popup",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Skip confirmation popup when deleting saves."
+    },
+    {
+      "key": "Fixes.SpawnProtection",
+      "label": "Spawn Protection",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply spawn protection evasion/guard on drop and reinforcements."
+    },
+    {
+      "key": "Fixes.StreamlinedMainMenu",
+      "label": "Streamlined Main Menu",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Hide unused multiplayer/paradox clutter on the Main Menu."
+    },
+    {
+      "key": "Fixes.TgtComputerTonnageDisplay",
+      "label": "Tgt Computer Tonnage Display",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Display targeting/tonnage info on HUD."
+    },
+    {
+      "key": "Fixes.WeaponTooltip",
+      "label": "Weapon Tooltip",
+      "section": "Fixes",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show enhanced weapon stats in tooltips."
+    },
+    {
+      "key": "Combat.CalledShot.DisableHeadshots",
+      "label": "Disable Headshots",
+      "section": "Combat.CalledShot",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Disallow targeted headshots in called-shot menu."
+    },
+    {
+      "key": "Combat.CalledShot.BaseModifier",
+      "label": "Base Modifier",
+      "section": "Combat.CalledShot",
+      "type": "int",
+      "default": -1,
+      "applyMode": "restart",
+      "tooltip": "Base called-shot accuracy modifier."
+    },
+    {
+      "key": "Combat.SpawnProtection.EvasionPips",
+      "label": "Evasion Pips",
+      "section": "Combat.SpawnProtection",
+      "type": "int",
+      "default": 8,
+      "applyMode": "restart",
+      "tooltip": "Number of spawn-protection evasion pips."
+    },
+    {
+      "key": "Store.QuantityOnShift",
+      "label": "Quantity On Shift",
+      "section": "Store",
+      "type": "int",
+      "default": 5,
+      "applyMode": "restart",
+      "tooltip": "Purchase quantity when holding Shift."
+    },
+    {
+      "key": "Store.QuantityOnControl",
+      "label": "Quantity On Control",
+      "section": "Store",
+      "type": "int",
+      "default": 20,
+      "applyMode": "restart",
+      "tooltip": "Purchase quantity when holding Ctrl."
+    }
+  ]
+}

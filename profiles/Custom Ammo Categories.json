@@ -1,0 +1,114 @@
+{
+  "settingsFile": "CustomAmmoCategoriesSettings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "AmmoCanBeExhausted",
+      "label": "Ammo Can Be Exhausted",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow ammunition bins to run empty."
+    },
+    {
+      "key": "RestoreEjectedWeapons",
+      "label": "Restore Ejected Weapons",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Recover ejected weapons after mission."
+    },
+    {
+      "key": "DontShowBurnedTrees",
+      "label": "Dont Show Burned Trees",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Skip burned-tree mesh replacement (performance/visual)."
+    },
+    {
+      "key": "DontShowScorchTerrain",
+      "label": "Dont Show Scorch Terrain",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Skip scorched-terrain decals."
+    },
+    {
+      "key": "AmmoCookoff.Enabled",
+      "label": "Ammo Cookoff Enabled",
+      "section": "AmmoCookoff",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow ammo cookoff on high heat."
+    },
+    {
+      "key": "ShowAttackGroundButton",
+      "label": "Show Attack Ground Button",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show Attack Ground button in combat HUD."
+    },
+    {
+      "key": "ShowWeaponOrderButtons",
+      "label": "Show Weapon Order Buttons",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show weapon reordering arrows in combat HUD."
+    },
+    {
+      "key": "AmmoNameInSidePanel",
+      "label": "Ammo Name In Side Panel",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Display loaded ammo name in weapon panel."
+    },
+    {
+      "key": "EnableMinimap",
+      "label": "Enable Minimap",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Show CAC tactical minimap."
+    },
+    {
+      "key": "MinimapShowObjectives",
+      "label": "Minimap Show Objectives",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Display objective markers on minimap."
+    },
+    {
+      "key": "ShowEvasiveAsNumber",
+      "label": "Show Evasive As Number",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show evasion pips numerically."
+    },
+    {
+      "key": "ImprovedBallisticByDefault",
+      "label": "Improved Ballistic By Default",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    }
+  ]
+}

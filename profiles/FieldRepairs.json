@@ -1,0 +1,25 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "EnableTBAS_Injuries",
+      "label": "Enable TBAS Injuries",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Integrate FieldRepairs with TisButAScratch."
+    },
+    {
+      "key": "DisableInjuriesForTroopers",
+      "label": "Disable Injuries For Troopers",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Skip field-repair injuries on Battle Armor troopers."
+    }
+  ]
+}

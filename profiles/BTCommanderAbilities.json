@@ -1,0 +1,16 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "All",
+      "label": "Commander Learns All Abilities",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow your commander to learn every ability."
+    }
+  ]
+}

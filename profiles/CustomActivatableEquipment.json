@@ -1,0 +1,41 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "StartupByHeatControl",
+      "label": "Startup By Heat Control",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "StoodUpPilotingRoll",
+      "label": "Stood Up Piloting Roll",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "ToolTipWarningFailChance",
+      "label": "Tool Tip Warning Fail Chance",
+      "section": "General",
+      "type": "float",
+      "default": 0.2,
+      "applyMode": "restart",
+      "tooltip": "Failure chance threshold for warning color."
+    },
+    {
+      "key": "ToolTipAlertFailChance",
+      "label": "Tool Tip Alert Fail Chance",
+      "section": "General",
+      "type": "float",
+      "default": 0.4,
+      "applyMode": "restart",
+      "tooltip": "Failure chance threshold for alert color."
+    }
+  ]
+}

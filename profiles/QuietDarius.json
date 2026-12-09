@@ -1,0 +1,32 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "warnAboutTrainablePilots",
+      "label": "Warn About Trainable Pilots",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Warn when pilots have unspent XP."
+    },
+    {
+      "key": "minimumPilotsNeedingTrainingForWarning",
+      "label": "Minimum Pilots Needing Training For Warning",
+      "section": "General",
+      "type": "int",
+      "default": 2,
+      "applyMode": "restart"
+    },
+    {
+      "key": "pilotSkillLevelForWhichWarningNotNecessary",
+      "label": "Pilot Skill Level For Which Warning Not Necessary",
+      "section": "General",
+      "type": "int",
+      "default": 6,
+      "applyMode": "restart"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "SpeedMultiplierSetting",
+      "label": "Combat Speed Multiplier",
+      "section": "General",
+      "type": "float",
+      "default": 1.5,
+      "applyMode": "restart",
+      "tooltip": "Speed multiplier for all combat units (1.0 = vanilla)."
+    }
+  ]
+}

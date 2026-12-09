@@ -1,0 +1,87 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "JobsPerBoard",
+      "label": "Jobs Per Board",
+      "section": "General",
+      "type": "int",
+      "default": 5,
+      "applyMode": "restart",
+      "tooltip": "Number of Cantina jobs generated per planet."
+    },
+    {
+      "key": "MaxActiveJobs",
+      "label": "Max Active Jobs",
+      "section": "General",
+      "type": "int",
+      "default": 4,
+      "applyMode": "restart",
+      "tooltip": "Maximum simultaneous active Cantina jobs."
+    },
+    {
+      "key": "NotifyOnProgress",
+      "label": "Notify On Progress",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show notifications on job progress."
+    },
+    {
+      "key": "NotifyOnReady",
+      "label": "Notify On Ready",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Notify when a Cantina job is ready to turn in."
+    },
+    {
+      "key": "CantinaHotkey",
+      "label": "Cantina Hotkey",
+      "section": "General",
+      "type": "string",
+      "default": "F7",
+      "applyMode": "restart",
+      "tooltip": "Keyboard shortcut to open Cantina board."
+    },
+    {
+      "key": "InterceptStoreButton",
+      "label": "Intercept Store Button",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "CombatFloaties",
+      "label": "Combat Floaties",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Show progress floaties in combat."
+    },
+    {
+      "key": "SalvageHighlight",
+      "label": "Salvage Highlight",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Highlight salvage items needed for active Cantina jobs."
+    },
+    {
+      "key": "MechLabHighlight",
+      "label": "Mech Lab Highlight",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Highlight MechLab items needed for active Cantina jobs."
+    }
+  ]
+}

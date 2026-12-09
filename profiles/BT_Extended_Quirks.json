@@ -1,0 +1,69 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "ShowBEXTRoleEffectsInMechLab",
+      "label": "Show BEXT Role Effects In Mech Lab",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show BEX:T role bonuses in MechLab."
+    },
+    {
+      "key": "ClansDifficultToMaint",
+      "label": "Clans Difficult To Maint",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply extra maintenance difficulty to Clan mechs."
+    },
+    {
+      "key": "ClansNonStandard",
+      "label": "Clans Non Standard",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply non-standard parts cost modifier to Clan mechs."
+    },
+    {
+      "key": "YourModHasWalkHeat",
+      "label": "Your Mod Has Walk Heat",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Account for movement heat in quirks/UI."
+    },
+    {
+      "key": "RepairScalingOverSixtyT",
+      "label": "Repair Scaling Over Sixty T",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Scale repair time for mechs over 60 tons."
+    },
+    {
+      "key": "ExtraTonnageRepairScaling",
+      "label": "Extra Tonnage Repair Scaling",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "RepairDivisor",
+      "label": "Repair Divisor",
+      "section": "General",
+      "type": "float",
+      "default": 6.0,
+      "applyMode": "restart",
+      "tooltip": "Divisor for tonnage-based repair time scaling."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "settingsFile": "Settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "TagManager.SkirmishOptionsShow",
+      "label": "Show Skirmish Filter Panel",
+      "section": "TagManager",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Show filter panel before entering Skirmish MechBay."
+    },
+    {
+      "key": "TagManager.SkirmishOverloadWarningCount",
+      "label": "Skirmish Overload Warning Count",
+      "section": "TagManager",
+      "type": "int",
+      "default": 10000,
+      "applyMode": "restart",
+      "tooltip": "Warn when loading more than this many mechs."
+    }
+  ]
+}

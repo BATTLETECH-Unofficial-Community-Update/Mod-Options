@@ -1,0 +1,43 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "CheckWeaponCount",
+      "label": "Check Weapon Count",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enforce maximum weapon count limit."
+    },
+    {
+      "key": "MaxWeaponCount",
+      "label": "Max Weapon Count",
+      "section": "General",
+      "type": "int",
+      "default": 40,
+      "applyMode": "restart",
+      "tooltip": "Maximum weapons per mech."
+    },
+    {
+      "key": "NoLootCTDestroyed",
+      "label": "No Loot CT Destroyed",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Deny salvage when Center Torso is destroyed."
+    },
+    {
+      "key": "SalvageUnrecoveredMech",
+      "label": "Salvage Unrecovered Mech",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow salvaging destroyed player mechs."
+    }
+  ]
+}

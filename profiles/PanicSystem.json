@@ -1,0 +1,151 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "CombatLog",
+      "label": "Combat Log",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Log panic checks to the combat log."
+    },
+    {
+      "key": "LimitManualEjection",
+      "label": "Limit Manual Ejection",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Restrict manual ejection when pilot is calm."
+    },
+    {
+      "key": "EnableEjectPhrases",
+      "label": "Enable Eject Phrases",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show pilot ejection barks."
+    },
+    {
+      "key": "EjectPhraseChance",
+      "label": "Eject Phrase Chance",
+      "section": "General",
+      "type": "int",
+      "default": 100,
+      "applyMode": "restart",
+      "tooltip": "Percentage chance to display an ejection phrase."
+    },
+    {
+      "key": "FloatieSpam",
+      "label": "Floatie Spam",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Show detailed panic roll floaties."
+    },
+    {
+      "key": "ColorizeFloaties",
+      "label": "Colorize Floaties",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Colorize panic status floaties."
+    },
+    {
+      "key": "CountAsKills",
+      "label": "Count As Kills",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Count panicked ejections as kills."
+    },
+    {
+      "key": "PlayersCanPanic",
+      "label": "Players Can Panic",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow player pilots to panic and eject."
+    },
+    {
+      "key": "EnemiesCanPanic",
+      "label": "Enemies Can Panic",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow enemy pilots to panic and eject."
+    },
+    {
+      "key": "VehiclesCanPanic",
+      "label": "Vehicles Can Panic",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow vehicle crews to panic."
+    },
+    {
+      "key": "ConsiderEjectingWithNoWeaps",
+      "label": "Consider Ejecting With No Weaps",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Increase panic when all weapons are destroyed."
+    },
+    {
+      "key": "LosingLimbAlwaysPanics",
+      "label": "Losing Limb Always Panics",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Always trigger panic roll when losing a limb."
+    },
+    {
+      "key": "QuirksEnabled",
+      "label": "Quirks Enabled",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply pilot/mech quirk modifiers to panic."
+    },
+    {
+      "key": "OneChangePerTurn",
+      "label": "One Change Per Turn",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Limit panic level changes to once per turn."
+    },
+    {
+      "key": "BaseEjectionResist",
+      "label": "Base Ejection Resist",
+      "section": "General",
+      "type": "int",
+      "default": 75,
+      "applyMode": "restart",
+      "tooltip": "Base resistance against auto-ejection."
+    },
+    {
+      "key": "MaxEjectChance",
+      "label": "Max Eject Chance",
+      "section": "General",
+      "type": "int",
+      "default": 100,
+      "applyMode": "restart",
+      "tooltip": "Maximum auto-ejection chance (%)."
+    }
+  ]
+}

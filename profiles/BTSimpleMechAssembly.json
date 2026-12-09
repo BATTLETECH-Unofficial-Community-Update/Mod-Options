@@ -1,0 +1,77 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "AssembledMechsNeedReadying",
+      "label": "Assembled Mechs Need Readying",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Assembled mechs start stripped/needing readying."
+    },
+    {
+      "key": "CrossAssemblySpeedMatch",
+      "label": "Cross Assembly Speed Match",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Require matching engine rating/speed for variant assembly."
+    },
+    {
+      "key": "CrossAssemblyTonnsMatch",
+      "label": "Cross Assembly Tonns Match",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Require matching tonnage for variant assembly."
+    },
+    {
+      "key": "AutoQueryAssembly",
+      "label": "Auto Query Assembly",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Prompt to assemble when enough parts are owned."
+    },
+    {
+      "key": "SalvageAndAssembleVehicles",
+      "label": "Salvage And Assemble Vehicles",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable vehicle part salvage and assembly."
+    },
+    {
+      "key": "ShowAllVariantsInPopup",
+      "label": "Show All Variants In Popup",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AllowNonMainVariants",
+      "label": "Allow Non Main Variants",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "StructurePointBasedSalvageActive",
+      "label": "Structure Point Based Salvage Active",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Scale salvageable parts by remaining structure."
+    }
+  ]
+}

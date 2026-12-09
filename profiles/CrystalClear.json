@@ -1,0 +1,329 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "AmbientOcclusion",
+      "label": "Ambient Occlusion",
+      "tooltip": "Realistic shadowing effect. Highly recommended.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Bloom",
+      "label": "Bloom",
+      "tooltip": "Creates a glow around light sources. Can appear overblown.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "ChromaticAberration",
+      "label": "Chromatic Aberration",
+      "tooltip": "Unsure if used. Looks like color fringing on screen edges.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "ColorGrading",
+      "label": "Color Grading",
+      "tooltip": "Unsure if used. Affects overall color tone.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "DepthOfField",
+      "label": "Depth Of Field",
+      "tooltip": "Blurs objects based on distance to simulate camera focus.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Dithering",
+      "label": "Dithering",
+      "tooltip": "Reduces color clarity; disabled for a clearer image.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "applyMode": "restart"
+    },
+    {
+      "key": "DustStorms",
+      "label": "Dust Storms",
+      "tooltip": "Weather effect. Adds blowing dust.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "EyeAdaptation",
+      "label": "Eye Adaptation",
+      "tooltip": "Simulates how pupils adjust to changing light levels.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Fog",
+      "label": "Fog",
+      "tooltip": "Weather effect. Makes the environment foggy.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Fxaa",
+      "label": "Fxaa",
+      "tooltip": "Almost-free anti-aliasing.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Grain",
+      "label": "Grain",
+      "tooltip": "Adds visual noise; disabled for a cleaner image.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Grunge",
+      "label": "Grunge",
+      "tooltip": "Adds a dirty visual effect to the UI; disabled for a cleaner look.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "applyMode": "restart"
+    },
+    {
+      "key": "HDR",
+      "label": "HDR",
+      "tooltip": "High Dynamic Range. The renderer is designed to use this.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Mist",
+      "label": "Mist",
+      "tooltip": "Weather effect. Adds a misty atmosphere.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "MotionBlur",
+      "label": "Motion Blur",
+      "tooltip": "Blurs objects in motion; disabled for a clearer image.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Pollen",
+      "label": "Pollen",
+      "tooltip": "Weather effect. Adds floating pollen.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Rain",
+      "label": "Rain",
+      "tooltip": "Weather effect. Makes the environment rainy.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Scanlines",
+      "label": "Scanlines",
+      "tooltip": "Retro visual effect for the UI; disabled.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Shadows",
+      "label": "Shadows",
+      "tooltip": "Can be toggled on or off completely.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Taa",
+      "label": "Taa",
+      "tooltip": "Temporal Anti-Aliasing. Good fidelity.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "TurnBanner",
+      "label": "Turn Banner",
+      "tooltip": "Disabling this can significantly speed up combat.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "applyMode": "restart"
+    },
+    {
+      "key": "UIBloom",
+      "label": "UI Bloom",
+      "tooltip": "Adds a glowing effect to UI elements. The image looks dull without it.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "NOTSET",
+      "applyMode": "restart"
+    },
+    {
+      "key": "Vignette",
+      "label": "Vignette",
+      "tooltip": "Darkens the corners  of the scene; disabled.",
+      "section": "Visuals & Effects",
+      "type": "enum",
+      "choices": [
+        "NOTSET",
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "applyMode": "restart"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "enableDropCosts",
+      "label": "Enable Drop Costs",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable C-bill drop maintenance costs."
+    },
+    {
+      "key": "enableAmmoCosts",
+      "label": "Enable Ammo Costs",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Charge C-bills for expended ammunition."
+    },
+    {
+      "key": "enableHeatCosts",
+      "label": "Enable Heat Costs",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Charge C-bills for heat wear."
+    },
+    {
+      "key": "costFactor",
+      "label": "Cost Factor",
+      "section": "General",
+      "type": "float",
+      "default": 0.002,
+      "applyMode": "restart",
+      "tooltip": "Multiplier for mech C-bill value drop costs."
+    },
+    {
+      "key": "useCostByTons",
+      "label": "Use Cost By Tons",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Charge flat C-bills per ton instead of value factor."
+    },
+    {
+      "key": "dropCostPerTon",
+      "label": "Drop Cost Per Ton",
+      "section": "General",
+      "type": "int",
+      "default": 500,
+      "applyMode": "restart"
+    },
+    {
+      "key": "roundToNearist",
+      "label": "Round To Nearest",
+      "section": "General",
+      "type": "int",
+      "default": 10000,
+      "applyMode": "restart"
+    }
+  ]
+}

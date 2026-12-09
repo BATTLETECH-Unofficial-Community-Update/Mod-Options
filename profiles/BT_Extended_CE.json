@@ -1,0 +1,216 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "WeightedToHitRolls",
+      "label": "Weighted To Hit Rolls",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Use vanilla asymmetric hit-roll weighting instead of true linear rolls."
+    },
+    {
+      "key": "PlayerHasStreakBreaker",
+      "label": "Player Has Streak Breaker",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable player miss-streak breaker."
+    },
+    {
+      "key": "CombatSavesDontWorkEnableAnyway",
+      "label": "Allow Combat Saves",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable mid-combat saves despite BEX warning."
+    },
+    {
+      "key": "UseBulwarkRework",
+      "label": "Use Bulwark Rework",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply BEX:T Bulwark rework."
+    },
+    {
+      "key": "UseEvasiveRework",
+      "label": "Use Evasive Rework",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply BEX:T Evasion rework."
+    },
+    {
+      "key": "TabletopArmorRulesSimulation",
+      "label": "Tabletop Armor Rules Simulation",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply tabletop armor/structure scaling in simulation."
+    },
+    {
+      "key": "TabletopWeapons",
+      "label": "Tabletop Weapons",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply tabletop weapon range/damage rules."
+    },
+    {
+      "key": "UsingRunMovementRules",
+      "label": "Using Run Movement Rules",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply running accuracy penalty per hex."
+    },
+    {
+      "key": "RoleBonusesMechs",
+      "label": "Role Bonuses Mechs",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable mech role bonuses."
+    },
+    {
+      "key": "RoleBonusesVehicles",
+      "label": "Role Bonuses Vehicles",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable vehicle role bonuses."
+    },
+    {
+      "key": "UseHeatToHitRules",
+      "label": "Use Heat To Hit Rules",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Apply heat accuracy penalties."
+    },
+    {
+      "key": "UseHeatMovementRules",
+      "label": "Use Heat Movement Rules",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Apply heat movement speed penalties."
+    },
+    {
+      "key": "NewOverheatingMechanics",
+      "label": "New Overheating Mechanics",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable BEX:T overheating/shutdown/ammo checks."
+    },
+    {
+      "key": "ExternalHeatPerActivationCap",
+      "label": "External Heat Per Activation Cap",
+      "section": "General",
+      "type": "int",
+      "default": 45,
+      "applyMode": "restart",
+      "tooltip": "Maximum external heat gained per activation."
+    },
+    {
+      "key": "UseDropCostOvertonnage",
+      "label": "Use Drop Cost Overtonnage",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Charge C-bill penalties for exceeding drop tonnage leeway."
+    },
+    {
+      "key": "DropCostOvertonnageCbillsPerTon",
+      "label": "Drop Cost Overtonnage Cbills Per Ton",
+      "section": "General",
+      "type": "int",
+      "default": 6000,
+      "applyMode": "restart"
+    },
+    {
+      "key": "DropCostOvertonnageEasyLeeway",
+      "label": "Drop Cost Overtonnage Easy Leeway",
+      "section": "General",
+      "type": "int",
+      "default": 50,
+      "applyMode": "restart"
+    },
+    {
+      "key": "DropCostOvertonnageNormalLeeway",
+      "label": "Drop Cost Overtonnage Normal Leeway",
+      "section": "General",
+      "type": "int",
+      "default": 25,
+      "applyMode": "restart"
+    },
+    {
+      "key": "DropCostOvertonnageHardLeeway",
+      "label": "Drop Cost Overtonnage Hard Leeway",
+      "section": "General",
+      "type": "int",
+      "default": 0,
+      "applyMode": "restart"
+    },
+    {
+      "key": "UseDropCostPertonnage",
+      "label": "Use Drop Cost Pertonnage",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Charge C-bills per ton dropped above free tonnage."
+    },
+    {
+      "key": "DropCostPertonnageCbillsPerTon",
+      "label": "Drop Cost Pertonnage Cbills Per Ton",
+      "section": "General",
+      "type": "int",
+      "default": 550,
+      "applyMode": "restart"
+    },
+    {
+      "key": "DropCostPertonnageFreeTonnageAmount",
+      "label": "Drop Cost Pertonnage Free Tonnage Amount",
+      "section": "General",
+      "type": "int",
+      "default": 80,
+      "applyMode": "restart"
+    },
+    {
+      "key": "XPCap",
+      "label": "XP Cap",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Cap maximum pilot XP."
+    },
+    {
+      "key": "XPMax",
+      "label": "XP Max",
+      "section": "General",
+      "type": "int",
+      "default": 60000,
+      "applyMode": "restart"
+    }
+  ]
+}

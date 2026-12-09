@@ -1,0 +1,39 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "TurretPhases.UnitLight",
+      "label": "Unit Light",
+      "section": "TurretPhases",
+      "type": "int",
+      "default": 3,
+      "applyMode": "restart"
+    },
+    {
+      "key": "TurretPhases.UnitMedium",
+      "label": "Unit Medium",
+      "section": "TurretPhases",
+      "type": "int",
+      "default": 5,
+      "applyMode": "restart"
+    },
+    {
+      "key": "TurretPhases.UnitHeavy",
+      "label": "Unit Heavy",
+      "section": "TurretPhases",
+      "type": "int",
+      "default": 7,
+      "applyMode": "restart"
+    },
+    {
+      "key": "TurretPhases.UnitNone",
+      "label": "Unit None",
+      "section": "TurretPhases",
+      "type": "int",
+      "default": 9,
+      "applyMode": "restart"
+    }
+  ]
+}

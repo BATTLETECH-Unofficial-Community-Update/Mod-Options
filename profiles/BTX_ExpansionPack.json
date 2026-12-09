@@ -1,0 +1,109 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Gameplay.EnableVehiclePartialRefit",
+      "label": "Enable Vehicle Partial Refit",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow partial vehicle refits in MechBay."
+    },
+    {
+      "key": "Gameplay.AllowVehiclesInMechDuels",
+      "label": "Allow Vehicles In Mech Duels",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow vehicles in Solaris/duel contracts."
+    },
+    {
+      "key": "Gameplay.OverrideDHSEngineCooling",
+      "label": "Override DHS Engine Cooling",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Gameplay.DHSEngineCoolingMultiplier",
+      "label": "DHS Engine Cooling Multiplier",
+      "section": "Gameplay",
+      "type": "float",
+      "default": 1.5,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Gameplay.RemoveNonStandardAmmoBins",
+      "label": "Remove Non Standard Ammo Bins",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Gameplay.GaussDealThroughArmorCrits",
+      "label": "Gauss Deal Through Armor Crits",
+      "section": "Gameplay",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Gauss rifles can deal through-armor criticals."
+    },
+    {
+      "key": "Performance.DestroyBuildingsInUrbanBattles",
+      "label": "Destroy Buildings In Urban Battles",
+      "section": "Performance",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Pre-damage urban buildings for performance/destructibility."
+    },
+    {
+      "key": "UI.Battle.UseShortenedVehicleNames",
+      "label": "Use Shortened Vehicle Names",
+      "section": "UI.Battle",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "UI.Battle.ShowStandardVehicleVariant",
+      "label": "Show Standard Vehicle Variant",
+      "section": "UI.Battle",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "UI.ContractIntel.IntelShowTarget",
+      "label": "Intel Show Target",
+      "section": "UI.ContractIntel",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show target intel on contract screen."
+    },
+    {
+      "key": "UI.ContractIntel.IntelShowVariant",
+      "label": "Intel Show Variant",
+      "section": "UI.ContractIntel",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show unit variants on contract screen."
+    },
+    {
+      "key": "UI.MechTooltips.UseDefaultColors",
+      "label": "Use Default Colors",
+      "section": "UI.MechTooltips",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    }
+  ]
+}

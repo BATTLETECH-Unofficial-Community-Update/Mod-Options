@@ -1,0 +1,127 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "enablePilotAffinity",
+      "label": "Enable Pilot Affinity",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable pilot chassis/variant affinity bonuses."
+    },
+    {
+      "key": "enablePilotSelect",
+      "label": "Enable Pilot Select",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable starting pilot selection customization."
+    },
+    {
+      "key": "enablePilotQuirks",
+      "label": "Enable Pilot Quirks",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable pilot background quirks."
+    },
+    {
+      "key": "enableMonthlyMoraleReset",
+      "label": "Enable Monthly Morale Reset",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Reset morale monthly."
+    },
+    {
+      "key": "enableStablePiloting",
+      "label": "Enable Stable Piloting",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enable piloting stability scaling."
+    },
+    {
+      "key": "affinitySettings.missionsBeforeDecay",
+      "label": "Missions Before Decay",
+      "section": "affinitySettings",
+      "type": "int",
+      "default": 3,
+      "applyMode": "restart",
+      "tooltip": "Missions without piloting a chassis before affinity decays."
+    },
+    {
+      "key": "affinitySettings.removeAffinityAfter",
+      "label": "Remove Affinity After",
+      "section": "affinitySettings",
+      "type": "int",
+      "default": 13,
+      "applyMode": "restart",
+      "tooltip": "Threshold for removing stale affinity."
+    },
+    {
+      "key": "affinitySettings.maxAffinityPoints",
+      "label": "Max Affinity Points",
+      "section": "affinitySettings",
+      "type": "int",
+      "default": 18,
+      "applyMode": "restart",
+      "tooltip": "Maximum affinity points earned per chassis."
+    },
+    {
+      "key": "affinitySettings.showDescriptionsOnChassis",
+      "label": "Show Descriptions On Chassis",
+      "section": "affinitySettings",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "affinitySettings.showAllPilotAffinities",
+      "label": "Show All Pilot Affinities",
+      "section": "affinitySettings",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "affinitySettings.topAffinitiesInTooltipCount",
+      "label": "Top Affinities In Tooltip Count",
+      "section": "affinitySettings",
+      "type": "int",
+      "default": 3,
+      "applyMode": "restart"
+    },
+    {
+      "key": "affinitySettings.showQuirks",
+      "label": "Show Quirks",
+      "section": "affinitySettings",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "pilotUiSettings.enableAffinityColour",
+      "label": "Enable Affinity Colour",
+      "section": "pilotUiSettings",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "pilotUiSettings.orderByAffinity",
+      "label": "Order By Affinity",
+      "section": "pilotUiSettings",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    }
+  ]
+}

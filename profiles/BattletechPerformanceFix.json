@@ -1,0 +1,61 @@
+{
+  "settingsFile": "Settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "features.ShopTabLagFix",
+      "label": "Shop Tab Lag Fix",
+      "section": "features",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Reduce UI stutter when switching store tabs."
+    },
+    {
+      "key": "features.ContractLagFix",
+      "label": "Contract Lag Fix",
+      "section": "features",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Speed up contract generation and listing."
+    },
+    {
+      "key": "features.MechLabFixFeature",
+      "label": "MechLab Fix",
+      "section": "features",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Reduce MechLab lag and stutter."
+    },
+    {
+      "key": "features.NoSalvageSoftlock",
+      "label": "No Salvage Softlock",
+      "section": "features",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Prevent softlocks on empty salvage screens."
+    },
+    {
+      "key": "features.DisableDeployAudio",
+      "label": "Disable Deploy Audio",
+      "section": "features",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Mute pre-mission briefing audio."
+    },
+    {
+      "key": "features.DisableSimAnimations",
+      "label": "Disable Argo Room Animations",
+      "section": "features",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Skip camera transition animations between Argo rooms."
+    }
+  ]
+}

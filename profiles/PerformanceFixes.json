@@ -1,0 +1,23 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "Patch.Vanilla",
+      "label": "Enable Vanilla Perf Patches",
+      "section": "Patch",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Patch.LowVisibility",
+      "label": "Enable LowVisibility Perf Patches",
+      "section": "Patch",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    }
+  ]
+}

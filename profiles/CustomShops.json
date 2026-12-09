@@ -1,0 +1,33 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "NoDiscountOnLoan",
+      "label": "No Discount On Loan",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AllowMultiSell",
+      "label": "Allow Multi Sell",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable bulk selling in stores."
+    },
+    {
+      "key": "AllowMultiBuy",
+      "label": "Allow Multi Buy",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable bulk buying in stores."
+    }
+  ]
+}

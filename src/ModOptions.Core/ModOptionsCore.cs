@@ -8,21 +8,9 @@ using System.Text;
 
 namespace ModOptions.Core
 {
-    public enum ApplyMode
-    {
-        Live = 0,
-        NextLoad = 1,
-        Restart = 2
-    }
+    public enum ApplyMode { Live = 0, NextLoad = 1, Restart = 2 }
 
-    public enum OptionType
-    {
-        Bool = 0,
-        Int = 1,
-        Float = 2,
-        String = 3,
-        Enum = 4
-    }
+    public enum OptionType { Bool = 0, Int = 1, Float = 2, String = 3, Enum = 4 }
 
     public sealed class OptionDescriptor
     {
@@ -33,34 +21,10 @@ namespace ModOptions.Core
         public OptionType Type { get; set; }
         public object DefaultValue { get; set; }
         public object Value { get; set; }
-        public double? Min { get; set; }
-        public double? Max { get; set; }
-        public double? Step { get; set; }
         public string[] Choices { get; set; }
         public ApplyMode ApplyMode { get; set; }
         public string ReflectType { get; set; }
         public string ReflectMember { get; set; }
-
-        public OptionDescriptor Clone()
-        {
-            return new OptionDescriptor
-            {
-                Key = Key,
-                Label = Label,
-                Tooltip = Tooltip,
-                Section = Section,
-                Type = Type,
-                DefaultValue = DefaultValue,
-                Value = Value,
-                Min = Min,
-                Max = Max,
-                Step = Step,
-                Choices = Choices == null ? null : (string[])Choices.Clone(),
-                ApplyMode = ApplyMode,
-                ReflectType = ReflectType,
-                ReflectMember = ReflectMember
-            };
-        }
     }
 
     public sealed class ModOptionsManifest
@@ -73,8 +37,8 @@ namespace ModOptions.Core
         public string SettingsFormat { get; set; } // "mod.json", "json", "ini"
         public string JsonRootPath { get; set; }   // e.g. "Settings" for mod.json
         public bool IgnoreAll { get; set; }
-        public HashSet<string> IgnoreKeys { get; set; }
-        public List<OptionDescriptor> Options { get; set; }
+        public HashSet<string> IgnoreKeys { get; private set; }
+        public List<OptionDescriptor> Options { get; private set; }
         public string SourceKind { get; set; }     // "author", "profile", "auto"
 
         public ModOptionsManifest()
@@ -94,41 +58,27 @@ namespace ModOptions.Core
         }
     }
 
-    /// <summary>Order-preserving JSON object backed by key/value pairs and a case-sensitive/insensitive lookup.</summary>
+    /// <summary>Order-preserving JSON object backed by a single key/value list.</summary>
     public sealed class JsonObject : IEnumerable<KeyValuePair<string, object>>
     {
         private readonly List<KeyValuePair<string, object>> _entries = new List<KeyValuePair<string, object>>();
-        private readonly Dictionary<string, int> _index = new Dictionary<string, int>(StringComparer.Ordinal);
-        private readonly Dictionary<string, int> _indexIgnoreCase = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
         public int Count { get { return _entries.Count; } }
 
-        public object this[string key]
+        private int IndexOf(string key)
         {
-            get
-            {
-                object val;
-                if (TryGetValue(key, out val))
-                    return val;
-                throw new KeyNotFoundException(key);
-            }
-            set { Set(key, value); }
-        }
-
-        public bool ContainsKey(string key)
-        {
-            if (key == null) return false;
-            return _index.ContainsKey(key) || _indexIgnoreCase.ContainsKey(key);
+            if (key == null) return -1;
+            for (int i = 0; i < _entries.Count; i++)
+                if (string.Equals(_entries[i].Key, key, StringComparison.Ordinal)) return i;
+            for (int i = 0; i < _entries.Count; i++)
+                if (string.Equals(_entries[i].Key, key, StringComparison.OrdinalIgnoreCase)) return i;
+            return -1;
         }
 
         public bool TryGetValue(string key, out object value)
         {
-            int idx;
-            if (key != null && (_index.TryGetValue(key, out idx) || _indexIgnoreCase.TryGetValue(key, out idx)))
-            {
-                value = _entries[idx].Value;
-                return true;
-            }
+            int idx = IndexOf(key);
+            if (idx >= 0) { value = _entries[idx].Value; return true; }
             value = null;
             return false;
         }
@@ -136,25 +86,17 @@ namespace ModOptions.Core
         public void Set(string key, object value)
         {
             if (key == null) throw new ArgumentNullException("key");
-            int idx;
-            if (_index.TryGetValue(key, out idx) || _indexIgnoreCase.TryGetValue(key, out idx))
-            {
-                string existingKey = _entries[idx].Key;
-                _entries[idx] = new KeyValuePair<string, object>(existingKey, value);
-                return;
-            }
-            int newIdx = _entries.Count;
-            _entries.Add(new KeyValuePair<string, object>(key, value));
-            _index[key] = newIdx;
-            if (!_indexIgnoreCase.ContainsKey(key))
-                _indexIgnoreCase[key] = newIdx;
+            int idx = IndexOf(key);
+            if (idx >= 0)
+                _entries[idx] = new KeyValuePair<string, object>(_entries[idx].Key, value);
+            else
+                _entries.Add(new KeyValuePair<string, object>(key, value));
         }
 
         public string GetString(string key, string fallback = null)
         {
             object v;
-            if (!TryGetValue(key, out v) || v == null) return fallback;
-            return Convert.ToString(v, CultureInfo.InvariantCulture);
+            return TryGetValue(key, out v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture) : fallback;
         }
 
         public bool GetBool(string key, bool fallback = false)
@@ -163,23 +105,7 @@ namespace ModOptions.Core
             if (!TryGetValue(key, out v) || v == null) return fallback;
             if (v is bool) return (bool)v;
             bool parsed;
-            if (bool.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture), out parsed))
-                return parsed;
-            return fallback;
-        }
-
-        public double? GetNullableDouble(string key)
-        {
-            object v;
-            if (!TryGetValue(key, out v) || v == null) return null;
-            if (v is long) return (double)(long)v;
-            if (v is int) return (double)(int)v;
-            if (v is double) return (double)v;
-            if (v is float) return (double)(float)v;
-            double d;
-            if (double.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out d))
-                return d;
-            return null;
+            return bool.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture), out parsed) ? parsed : fallback;
         }
 
         public JsonObject GetObject(string key)
@@ -194,15 +120,8 @@ namespace ModOptions.Core
             return TryGetValue(key, out v) ? v as List<object> : null;
         }
 
-        public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
-        {
-            return _entries.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return _entries.GetEnumerator();
-        }
+        public IEnumerator<KeyValuePair<string, object>> GetEnumerator() { return _entries.GetEnumerator(); }
+        IEnumerator IEnumerable.GetEnumerator() { return _entries.GetEnumerator(); }
     }
 
     /// <summary>Zero-dependency JSON parser/writer supporting UTF-8 BOM, // and /* */ comments, and trailing commas.</summary>
@@ -210,17 +129,11 @@ namespace ModOptions.Core
     {
         public static object Parse(string text)
         {
-            if (string.IsNullOrEmpty(text))
-                return null;
-            if (text[0] == '\uFEFF')
-                text = text.Substring(1);
+            if (string.IsNullOrEmpty(text)) return null;
+            if (text[0] == '\uFEFF') text = text.Substring(1);
             int pos = 0;
             SkipTrivia(text, ref pos);
-            if (pos >= text.Length)
-                return null;
-            object result = ParseValue(text, ref pos);
-            SkipTrivia(text, ref pos);
-            return result;
+            return pos >= text.Length ? null : ParseValue(text, ref pos);
         }
 
         public static string Serialize(object value)
@@ -236,19 +149,10 @@ namespace ModOptions.Core
             while (pos < s.Length)
             {
                 char c = s[pos];
-                if (c == ' ' || c == '\t' || c == '\r' || c == '\n')
-                {
-                    pos++;
-                    continue;
-                }
+                if (c == ' ' || c == '\t' || c == '\r' || c == '\n') { pos++; continue; }
                 if (c == '/' && pos + 1 < s.Length)
                 {
-                    if (s[pos + 1] == '/')
-                    {
-                        pos += 2;
-                        while (pos < s.Length && s[pos] != '\n') pos++;
-                        continue;
-                    }
+                    if (s[pos + 1] == '/') { pos += 2; while (pos < s.Length && s[pos] != '\n') pos++; continue; }
                     if (s[pos + 1] == '*')
                     {
                         pos += 2;
@@ -290,7 +194,7 @@ namespace ModOptions.Core
         private static JsonObject ParseObject(string s, ref int pos)
         {
             var obj = new JsonObject();
-            pos++; // '{'
+            pos++;
             while (true)
             {
                 SkipTrivia(s, ref pos);
@@ -298,56 +202,41 @@ namespace ModOptions.Core
                 if (s[pos] == '}') { pos++; return obj; }
                 string key = ParseString(s, ref pos);
                 SkipTrivia(s, ref pos);
-                if (pos >= s.Length || s[pos] != ':') throw new FormatException("Expected ':' after key '" + key + "' at " + pos + ".");
+                if (pos >= s.Length || s[pos] != ':') throw new FormatException("Expected ':' after key '" + key + "'.");
                 pos++;
-                object val = ParseValue(s, ref pos);
-                obj.Set(key, val);
-                SkipTrivia(s, ref pos);
-                if (pos < s.Length && s[pos] == ',')
-                {
-                    pos++;
-                    SkipTrivia(s, ref pos);
-                    if (pos < s.Length && s[pos] == '}') { pos++; return obj; }
-                }
-                else if (pos < s.Length && s[pos] == '}')
-                {
-                    pos++;
-                    return obj;
-                }
-                else
-                {
-                    throw new FormatException("Expected ',' or '}' at position " + pos + ".");
-                }
+                obj.Set(key, ParseValue(s, ref pos));
+                if (!ConsumeSeparatorOrEnd(s, ref pos, '}')) continue;
+                return obj;
             }
         }
 
         private static List<object> ParseArray(string s, ref int pos)
         {
             var list = new List<object>();
-            pos++; // '['
+            pos++;
             while (true)
             {
                 SkipTrivia(s, ref pos);
                 if (pos >= s.Length) throw new FormatException("Unterminated JSON array.");
                 if (s[pos] == ']') { pos++; return list; }
                 list.Add(ParseValue(s, ref pos));
-                SkipTrivia(s, ref pos);
-                if (pos < s.Length && s[pos] == ',')
-                {
-                    pos++;
-                    SkipTrivia(s, ref pos);
-                    if (pos < s.Length && s[pos] == ']') { pos++; return list; }
-                }
-                else if (pos < s.Length && s[pos] == ']')
-                {
-                    pos++;
-                    return list;
-                }
-                else
-                {
-                    throw new FormatException("Expected ',' or ']' at position " + pos + ".");
-                }
+                if (!ConsumeSeparatorOrEnd(s, ref pos, ']')) continue;
+                return list;
             }
+        }
+
+        private static bool ConsumeSeparatorOrEnd(string s, ref int pos, char endChar)
+        {
+            SkipTrivia(s, ref pos);
+            if (pos < s.Length && s[pos] == ',')
+            {
+                pos++;
+                SkipTrivia(s, ref pos);
+                if (pos < s.Length && s[pos] == endChar) { pos++; return true; }
+                return false;
+            }
+            if (pos < s.Length && s[pos] == endChar) { pos++; return true; }
+            throw new FormatException("Expected ',' or '" + endChar + "' at position " + pos + ".");
         }
 
         private static string ParseString(string s, ref int pos)
@@ -359,34 +248,25 @@ namespace ModOptions.Core
             {
                 char c = s[pos++];
                 if (c == '"') return sb.ToString();
-                if (c == '\\')
+                if (c != '\\') { sb.Append(c); continue; }
+                if (pos >= s.Length) throw new FormatException("Unterminated escape in string.");
+                char esc = s[pos++];
+                switch (esc)
                 {
-                    if (pos >= s.Length) throw new FormatException("Unterminated escape in string.");
-                    char esc = s[pos++];
-                    switch (esc)
-                    {
-                        case '"': sb.Append('"'); break;
-                        case '\\': sb.Append('\\'); break;
-                        case '/': sb.Append('/'); break;
-                        case 'b': sb.Append('\b'); break;
-                        case 'f': sb.Append('\f'); break;
-                        case 'n': sb.Append('\n'); break;
-                        case 'r': sb.Append('\r'); break;
-                        case 't': sb.Append('\t'); break;
-                        case 'u':
-                            if (pos + 4 > s.Length) throw new FormatException("Incomplete unicode escape.");
-                            string hex = s.Substring(pos, 4);
-                            pos += 4;
-                            sb.Append((char)int.Parse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture));
-                            break;
-                        default:
-                            sb.Append(esc);
-                            break;
-                    }
-                }
-                else
-                {
-                    sb.Append(c);
+                    case '"': sb.Append('"'); break;
+                    case '\\': sb.Append('\\'); break;
+                    case '/': sb.Append('/'); break;
+                    case 'b': sb.Append('\b'); break;
+                    case 'f': sb.Append('\f'); break;
+                    case 'n': sb.Append('\n'); break;
+                    case 'r': sb.Append('\r'); break;
+                    case 't': sb.Append('\t'); break;
+                    case 'u':
+                        if (pos + 4 > s.Length) throw new FormatException("Incomplete unicode escape.");
+                        sb.Append((char)int.Parse(s.Substring(pos, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture));
+                        pos += 4;
+                        break;
+                    default: sb.Append(esc); break;
                 }
             }
             throw new FormatException("Unterminated JSON string.");
@@ -398,12 +278,7 @@ namespace ModOptions.Core
             if (s[pos] == '-') pos++;
             while (pos < s.Length && char.IsDigit(s[pos])) pos++;
             bool isFloat = false;
-            if (pos < s.Length && s[pos] == '.')
-            {
-                isFloat = true;
-                pos++;
-                while (pos < s.Length && char.IsDigit(s[pos])) pos++;
-            }
+            if (pos < s.Length && s[pos] == '.') { isFloat = true; pos++; while (pos < s.Length && char.IsDigit(s[pos])) pos++; }
             if (pos < s.Length && (s[pos] == 'e' || s[pos] == 'E'))
             {
                 isFloat = true;
@@ -412,15 +287,10 @@ namespace ModOptions.Core
                 while (pos < s.Length && char.IsDigit(s[pos])) pos++;
             }
             string raw = s.Substring(start, pos - start);
-            if (!isFloat)
-            {
-                long l;
-                if (long.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out l))
-                    return l;
-            }
+            long l;
+            if (!isFloat && long.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out l)) return l;
             double d;
-            if (double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out d))
-                return d;
+            if (double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out d)) return d;
             throw new FormatException("Invalid JSON number '" + raw + "'.");
         }
 
@@ -434,10 +304,9 @@ namespace ModOptions.Core
             {
                 double d = Convert.ToDouble(value, CultureInfo.InvariantCulture);
                 if (double.IsNaN(d) || double.IsInfinity(d)) { sb.Append("0"); return; }
-                string formatted = d.ToString("G15", CultureInfo.InvariantCulture);
-                if (formatted.IndexOf('.') < 0 && formatted.IndexOf('E') < 0 && formatted.IndexOf('e') < 0)
-                    formatted += ".0";
-                sb.Append(formatted);
+                string fmt = d.ToString("G15", CultureInfo.InvariantCulture);
+                if (fmt.IndexOf('.') < 0 && fmt.IndexOf('E') < 0 && fmt.IndexOf('e') < 0) fmt += ".0";
+                sb.Append(fmt);
                 return;
             }
             var obj = value as JsonObject;
@@ -448,51 +317,35 @@ namespace ModOptions.Core
                 int i = 0;
                 foreach (var kv in obj)
                 {
-                    AppendIndent(sb, indent + 1);
+                    sb.Append(' ', (indent + 1) * 2);
                     WriteString(sb, kv.Key);
                     sb.Append(": ");
                     WriteValue(sb, kv.Value, indent + 1);
                     if (++i < obj.Count) sb.Append(',');
                     sb.AppendLine();
                 }
-                AppendIndent(sb, indent);
-                sb.Append('}');
+                sb.Append(' ', indent * 2).Append('}');
                 return;
             }
             var list = value as IList;
             if (list != null)
             {
                 if (list.Count == 0) { sb.Append("[]"); return; }
-                bool compact = list.Count <= 6 && AllSimpleScalars(list);
+                bool compact = list.Count <= 6 && list.Cast<object>().All(v => !(v is JsonObject) && !(v is IList));
                 sb.Append('[');
                 if (!compact) sb.AppendLine();
                 for (int i = 0; i < list.Count; i++)
                 {
-                    if (!compact) AppendIndent(sb, indent + 1);
+                    if (!compact) sb.Append(' ', (indent + 1) * 2);
                     WriteValue(sb, list[i], indent + 1);
                     if (i + 1 < list.Count) sb.Append(compact ? ", " : ",");
                     if (!compact) sb.AppendLine();
                 }
-                if (!compact) AppendIndent(sb, indent);
+                if (!compact) sb.Append(' ', indent * 2);
                 sb.Append(']');
                 return;
             }
             WriteString(sb, Convert.ToString(value, CultureInfo.InvariantCulture));
-        }
-
-        private static bool AllSimpleScalars(IList list)
-        {
-            for (int i = 0; i < list.Count; i++)
-            {
-                object v = list[i];
-                if (v is JsonObject || v is IList) return false;
-            }
-            return true;
-        }
-
-        private static void AppendIndent(StringBuilder sb, int level)
-        {
-            for (int i = 0; i < level; i++) sb.Append("  ");
         }
 
         private static void WriteString(StringBuilder sb, string s)
@@ -511,10 +364,8 @@ namespace ModOptions.Core
                     case '\r': sb.Append("\\r"); break;
                     case '\t': sb.Append("\\t"); break;
                     default:
-                        if (c < ' ')
-                            sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
-                        else
-                            sb.Append(c);
+                        if (c < ' ') sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                        else sb.Append(c);
                         break;
                 }
             }
@@ -533,19 +384,13 @@ namespace ModOptions.Core
             string[] lines = content.Replace("\r\n", "\n").Split('\n');
             for (int i = 0; i < lines.Length; i++)
             {
-                string trimmed = lines[i].Trim();
-                if (trimmed.Length == 0 || trimmed[0] == ';' || trimmed[0] == '#') continue;
-                if (trimmed[0] == '[' && trimmed[trimmed.Length - 1] == ']')
-                {
-                    section = trimmed.Substring(1, trimmed.Length - 2).Trim();
-                    continue;
-                }
-                int eq = trimmed.IndexOf('=');
+                string t = lines[i].Trim();
+                if (t.Length == 0 || t[0] == ';' || t[0] == '#') continue;
+                if (t[0] == '[' && t[t.Length - 1] == ']') { section = t.Substring(1, t.Length - 2).Trim(); continue; }
+                int eq = t.IndexOf('=');
                 if (eq <= 0) continue;
-                string key = trimmed.Substring(0, eq).Trim();
-                string val = trimmed.Substring(eq + 1).Trim();
-                string fullKey = section.Length > 0 ? section + "." + key : key;
-                result[fullKey] = val;
+                string fullKey = (section.Length > 0 ? section + "." : "") + t.Substring(0, eq).Trim();
+                result[fullKey] = t.Substring(eq + 1).Trim();
             }
             return result;
         }
@@ -556,60 +401,41 @@ namespace ModOptions.Core
             var lines = string.IsNullOrEmpty(content)
                 ? new List<string>()
                 : new List<string>(content.Replace("\r\n", "\n").Split('\n'));
-            if (lines.Count > 0 && lines[lines.Count - 1] == "")
-                lines.RemoveAt(lines.Count - 1);
+            if (lines.Count > 0 && lines[lines.Count - 1] == "") lines.RemoveAt(lines.Count - 1);
 
             var remaining = new Dictionary<string, string>(updates, StringComparer.OrdinalIgnoreCase);
             string section = "";
             for (int i = 0; i < lines.Count; i++)
             {
-                string raw = lines[i];
-                string trimmed = raw.Trim();
-                if (trimmed.Length == 0 || trimmed[0] == ';' || trimmed[0] == '#') continue;
-                if (trimmed[0] == '[' && trimmed[trimmed.Length - 1] == ']')
-                {
-                    section = trimmed.Substring(1, trimmed.Length - 2).Trim();
-                    continue;
-                }
+                string raw = lines[i], t = raw.Trim();
+                if (t.Length == 0 || t[0] == ';' || t[0] == '#') continue;
+                if (t[0] == '[' && t[t.Length - 1] == ']') { section = t.Substring(1, t.Length - 2).Trim(); continue; }
                 int eq = raw.IndexOf('=');
                 if (eq <= 0) continue;
                 string keyPart = raw.Substring(0, eq);
-                string key = keyPart.Trim();
-                string fullKey = section.Length > 0 ? section + "." + key : key;
+                string fullKey = (section.Length > 0 ? section + "." : "") + keyPart.Trim();
                 string newVal;
                 if (remaining.TryGetValue(fullKey, out newVal))
                 {
-                    bool spaceAround = eq > 0 && keyPart[keyPart.Length - 1] == ' ';
-                    lines[i] = keyPart + (spaceAround ? "= " : "=") + (newVal ?? "");
+                    lines[i] = keyPart + (keyPart.EndsWith(" ", StringComparison.Ordinal) ? "= " : "=") + (newVal ?? "");
                     remaining.Remove(fullKey);
                 }
             }
 
-            if (remaining.Count > 0)
+            foreach (var secGroup in remaining.GroupBy(kv =>
             {
-                var bySection = new Dictionary<string, List<KeyValuePair<string, string>>>(StringComparer.OrdinalIgnoreCase);
-                foreach (var kv in remaining)
+                int dot = kv.Key.LastIndexOf('.');
+                return dot > 0 ? kv.Key.Substring(0, dot) : "";
+            }, StringComparer.OrdinalIgnoreCase))
+            {
+                if (secGroup.Key.Length > 0) lines.Add("[" + secGroup.Key + "]");
+                foreach (var kv in secGroup)
                 {
                     int dot = kv.Key.LastIndexOf('.');
-                    string sec = dot > 0 ? kv.Key.Substring(0, dot) : "";
                     string k = dot > 0 ? kv.Key.Substring(dot + 1) : kv.Key;
-                    List<KeyValuePair<string, string>> list;
-                    if (!bySection.TryGetValue(sec, out list))
-                    {
-                        list = new List<KeyValuePair<string, string>>();
-                        bySection[sec] = list;
-                    }
-                    list.Add(new KeyValuePair<string, string>(k, kv.Value));
-                }
-                foreach (var secKv in bySection)
-                {
-                    if (secKv.Key.Length > 0)
-                        lines.Add("[" + secKv.Key + "]");
-                    foreach (var kv in secKv.Value)
-                        lines.Add(kv.Key + "=" + (kv.Value ?? ""));
+                    lines.Add(k + "=" + (kv.Value ?? ""));
                 }
             }
-
             return string.Join(eol, lines.ToArray()) + eol;
         }
     }
@@ -626,61 +452,37 @@ namespace ModOptions.Core
 
         private static readonly string[] StandaloneJsonNames =
         {
-            "settings.user.json",
-            "settings.json",
-            "Settings.json",
-            "config.json",
-            "options.json"
+            "settings.user.json", "settings.json", "Settings.json", "config.json", "options.json"
+        };
+
+        private static readonly string[] SkipJsonSuffixes =
+        {
+            ".help.json", ".last.json", ".legacy.json", ".loaded.json", ".backup.json"
         };
 
         private static readonly HashSet<string> SkipIniNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "desktop.ini",
-            "doorstop_config.ini"
+            "desktop.ini", "doorstop_config.ini"
         };
 
         public static List<ModOptionsManifest> ScanMods(string modsDir, string profilesDir = null, IEnumerable<string> runtimeIgnoredMods = null, Func<string, IEnumerable<string>> runtimeIgnoredKeys = null)
         {
             var results = new List<ModOptionsManifest>();
-            if (string.IsNullOrEmpty(modsDir) || !Directory.Exists(modsDir))
-                return results;
+            if (string.IsNullOrEmpty(modsDir) || !Directory.Exists(modsDir)) return results;
 
             var runtimeModSet = runtimeIgnoredMods != null
                 ? new HashSet<string>(runtimeIgnoredMods, StringComparer.OrdinalIgnoreCase)
                 : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             var candidateDirs = new List<string>();
-            string[] topDirs = Directory.GetDirectories(modsDir);
-            Array.Sort(topDirs, StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < topDirs.Length; i++)
-            {
-                string name = Path.GetFileName(topDirs[i]);
-                if (name.StartsWith(".", StringComparison.Ordinal) || SkipModFolders.Contains(name))
-                    continue;
-                candidateDirs.Add(topDirs[i]);
-            }
-
-            string officialDir = Path.Combine(modsDir, "UCU Official Mods");
-            if (Directory.Exists(officialDir))
-            {
-                string[] offDirs = Directory.GetDirectories(officialDir);
-                Array.Sort(offDirs, StringComparer.OrdinalIgnoreCase);
-                for (int i = 0; i < offDirs.Length; i++)
-                {
-                    string name = Path.GetFileName(offDirs[i]);
-                    if (name.StartsWith(".", StringComparison.Ordinal) || string.Equals(name, "ModOptions", StringComparison.OrdinalIgnoreCase))
-                        continue;
-                    candidateDirs.Add(offDirs[i]);
-                }
-            }
+            CollectSubdirs(modsDir, candidateDirs, SkipModFolders);
+            CollectSubdirs(Path.Combine(modsDir, "UCU Official Mods"), candidateDirs, SkipModFolders);
 
             var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             for (int i = 0; i < candidateDirs.Count; i++)
             {
                 ModOptionsManifest manifest = InspectModFolder(candidateDirs[i], profilesDir, runtimeModSet, runtimeIgnoredKeys);
-                if (manifest == null || manifest.IgnoreAll || manifest.Options.Count == 0)
-                    continue;
-                if (!seenIds.Add(manifest.ModId))
+                if (manifest == null || manifest.IgnoreAll || manifest.Options.Count == 0 || !seenIds.Add(manifest.ModId))
                     continue;
                 ModOptionsStore.LoadValues(manifest);
                 results.Add(manifest);
@@ -690,23 +492,30 @@ namespace ModOptions.Core
             return results;
         }
 
+        private static void CollectSubdirs(string parent, List<string> target, HashSet<string> skipNames)
+        {
+            if (!Directory.Exists(parent)) return;
+            string[] dirs = Directory.GetDirectories(parent);
+            Array.Sort(dirs, StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < dirs.Length; i++)
+            {
+                string name = Path.GetFileName(dirs[i]);
+                if (!name.StartsWith(".", StringComparison.Ordinal) && !skipNames.Contains(name))
+                    target.Add(dirs[i]);
+            }
+        }
+
         public static ModOptionsManifest InspectModFolder(string modFolder, string profilesDir = null, HashSet<string> runtimeIgnoredMods = null, Func<string, IEnumerable<string>> runtimeIgnoredKeys = null)
         {
-            if (string.IsNullOrEmpty(modFolder) || !Directory.Exists(modFolder))
-                return null;
+            if (string.IsNullOrEmpty(modFolder) || !Directory.Exists(modFolder)) return null;
 
             string folderName = Path.GetFileName(modFolder);
-            string modJsonPath = Path.Combine(modFolder, "mod.json");
-            JsonObject modJson = TryParseJsonFile(modJsonPath);
-
+            JsonObject modJson = TryParseJsonFile(Path.Combine(modFolder, "mod.json"));
             string modId = modJson != null ? (modJson.GetString("Name") ?? folderName) : folderName;
-            if (string.Equals(modId, "ModOptions", StringComparison.OrdinalIgnoreCase))
-                return null;
-            if (runtimeIgnoredMods != null && runtimeIgnoredMods.Contains(modId))
-                return null;
+            if (string.Equals(modId, "ModOptions", StringComparison.OrdinalIgnoreCase)) return null;
+            if (runtimeIgnoredMods != null && runtimeIgnoredMods.Contains(modId)) return null;
 
-            string modOptionsPath = Path.Combine(modFolder, "modoptions.json");
-            JsonObject authorFile = TryParseJsonFile(modOptionsPath);
+            JsonObject authorFile = TryParseJsonFile(Path.Combine(modFolder, "modoptions.json"));
             JsonObject inlineAuthor = modJson != null ? modJson.GetObject("ModOptions") : null;
 
             var manifest = new ModOptionsManifest
@@ -717,9 +526,7 @@ namespace ModOptions.Core
                 ModFolder = modFolder
             };
 
-            // Merge author overrides (modoptions.json + mod.json["ModOptions"])
-            if ((authorFile != null && authorFile.GetBool("ignoreAll")) ||
-                (inlineAuthor != null && inlineAuthor.GetBool("ignoreAll")))
+            if ((authorFile != null && authorFile.GetBool("ignoreAll")) || (inlineAuthor != null && inlineAuthor.GetBool("ignoreAll")))
             {
                 manifest.IgnoreAll = true;
                 return manifest;
@@ -731,51 +538,31 @@ namespace ModOptions.Core
             {
                 IEnumerable<string> extra = runtimeIgnoredKeys(modId);
                 if (extra != null)
-                {
                     foreach (string k in extra)
                         if (!string.IsNullOrWhiteSpace(k)) manifest.IgnoreKeys.Add(k.Trim());
-                }
             }
 
-            // Determine author-specified file/name/description overrides
             ApplyMetaOverride(manifest, inlineAuthor);
             ApplyMetaOverride(manifest, authorFile);
 
-            // Check profile file if present
-            JsonObject profileObj = null;
-            if (!string.IsNullOrEmpty(profilesDir) && Directory.Exists(profilesDir))
-            {
-                string profilePath = Path.Combine(profilesDir, SanitizeFileName(modId) + ".json");
-                if (File.Exists(profilePath))
-                    profileObj = TryParseJsonFile(profilePath);
-            }
-
             List<object> authorOptions = (authorFile != null ? authorFile.GetArray("options") : null)
                 ?? (inlineAuthor != null ? inlineAuthor.GetArray("options") : null);
-
             if (authorOptions != null && authorOptions.Count > 0)
             {
-                if (string.IsNullOrEmpty(manifest.SettingsFile))
-                    InferSettingsTarget(manifest, modJson);
-                if (string.IsNullOrEmpty(manifest.SettingsFile))
-                    return null;
+                if (string.IsNullOrEmpty(manifest.SettingsFile)) InferSettingsTarget(manifest, modJson);
+                if (string.IsNullOrEmpty(manifest.SettingsFile)) return null;
                 manifest.SourceKind = "author";
                 BuildOptionsFromDescriptorArray(manifest, authorOptions);
                 return manifest;
             }
 
+            JsonObject profileObj = LoadProfileObject(profilesDir, modId);
             if (profileObj != null)
             {
-                if (profileObj.GetBool("ignoreAll"))
-                {
-                    manifest.IgnoreAll = true;
-                    return manifest;
-                }
+                if (profileObj.GetBool("ignoreAll")) { manifest.IgnoreAll = true; return manifest; }
                 CollectIgnoreKeys(profileObj, manifest.IgnoreKeys);
-                if (string.IsNullOrEmpty(manifest.SettingsFile))
-                    ApplyMetaOverride(manifest, profileObj);
-                if (string.IsNullOrEmpty(manifest.SettingsFile))
-                    InferSettingsTarget(manifest, modJson);
+                if (string.IsNullOrEmpty(manifest.SettingsFile)) ApplyMetaOverride(manifest, profileObj);
+                if (string.IsNullOrEmpty(manifest.SettingsFile)) InferSettingsTarget(manifest, modJson);
                 List<object> profOptions = profileObj.GetArray("options");
                 if (profOptions != null && profOptions.Count > 0 && !string.IsNullOrEmpty(manifest.SettingsFile))
                 {
@@ -785,14 +572,27 @@ namespace ModOptions.Core
                 }
             }
 
-            if (string.IsNullOrEmpty(manifest.SettingsFile))
-                InferSettingsTarget(manifest, modJson);
-            if (string.IsNullOrEmpty(manifest.SettingsFile))
-                return null;
+            if (string.IsNullOrEmpty(manifest.SettingsFile)) InferSettingsTarget(manifest, modJson);
+            if (string.IsNullOrEmpty(manifest.SettingsFile)) return null;
 
             manifest.SourceKind = "auto";
             AutoDiscoverOptions(manifest, modJson);
             return manifest;
+        }
+
+        private static JsonObject LoadProfileObject(string profilesDir, string modId)
+        {
+            if (string.IsNullOrEmpty(profilesDir) || !Directory.Exists(profilesDir)) return null;
+            string expectedName = SanitizeFileName(modId) + ".json";
+            string exact = Path.Combine(profilesDir, expectedName);
+            if (File.Exists(exact)) return TryParseJsonFile(exact);
+
+            // Case-insensitive fallback for Linux/macOS and casing differences (e.g. ColourfulFlashPoints vs ColourfulFlashpoints).
+            string[] files = Directory.GetFiles(profilesDir, "*.json");
+            for (int i = 0; i < files.Length; i++)
+                if (string.Equals(Path.GetFileName(files[i]), expectedName, StringComparison.OrdinalIgnoreCase))
+                    return TryParseJsonFile(files[i]);
+            return null;
         }
 
         private static void ApplyMetaOverride(ModOptionsManifest manifest, JsonObject obj)
@@ -819,65 +619,89 @@ namespace ModOptions.Core
             for (int i = 0; i < arr.Count; i++)
             {
                 string s = arr[i] as string;
-                if (!string.IsNullOrWhiteSpace(s))
-                    target.Add(s.Trim());
+                if (!string.IsNullOrWhiteSpace(s)) target.Add(s.Trim());
             }
         }
 
         private static void InferSettingsTarget(ModOptionsManifest manifest, JsonObject modJson)
         {
-            // 1. Standalone settings JSON (prefer settings.user.json / settings.json / Settings.json / <ModId>Settings.json)
+            string bestStandalone = null;
+            int bestStandaloneScalars = 0;
+
+            var jsonCandidates = new List<string>();
             for (int i = 0; i < StandaloneJsonNames.Length; i++)
             {
-                string candidate = Path.Combine(manifest.ModFolder, StandaloneJsonNames[i]);
-                if (File.Exists(candidate))
+                string p = Path.Combine(manifest.ModFolder, StandaloneJsonNames[i]);
+                if (File.Exists(p)) jsonCandidates.Add(StandaloneJsonNames[i]);
+            }
+            string[] extraSettings = Directory.GetFiles(manifest.ModFolder, "*Settings.json");
+            Array.Sort(extraSettings, StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < extraSettings.Length; i++)
+            {
+                string fn = Path.GetFileName(extraSettings[i]);
+                if (!SkipJsonSuffixes.Any(suf => fn.EndsWith(suf, StringComparison.OrdinalIgnoreCase)) &&
+                    !jsonCandidates.Any(c => string.Equals(c, fn, StringComparison.OrdinalIgnoreCase)))
+                    jsonCandidates.Add(fn);
+            }
+
+            for (int i = 0; i < jsonCandidates.Count; i++)
+            {
+                JsonObject parsed = TryParseJsonFile(Path.Combine(manifest.ModFolder, jsonCandidates[i]));
+                int count = CountScalarLeaves(parsed, 0);
+                if (count > bestStandaloneScalars)
                 {
-                    manifest.SettingsFile = StandaloneJsonNames[i];
-                    manifest.SettingsFormat = "json";
-                    manifest.JsonRootPath = manifest.JsonRootPath ?? "";
-                    return;
+                    bestStandalone = jsonCandidates[i];
+                    bestStandaloneScalars = count;
                 }
             }
 
-            string[] jsonFiles = Directory.GetFiles(manifest.ModFolder, "*Settings.json");
-            Array.Sort(jsonFiles, StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < jsonFiles.Length; i++)
+            JsonObject modSettings = modJson != null ? modJson.GetObject("Settings") : null;
+            int modSettingsScalars = CountScalarLeaves(modSettings, 0);
+
+            // Prefer whichever source actually holds settings; on ties, prefer standalone file (e.g. BiggerDrops).
+            if (bestStandalone != null && (bestStandaloneScalars >= modSettingsScalars || modSettingsScalars <= 1))
             {
-                string fileName = Path.GetFileName(jsonFiles[i]);
-                if (fileName.EndsWith(".help.json", StringComparison.OrdinalIgnoreCase) ||
-                    fileName.EndsWith(".last.json", StringComparison.OrdinalIgnoreCase))
-                    continue;
-                manifest.SettingsFile = fileName;
+                manifest.SettingsFile = bestStandalone;
                 manifest.SettingsFormat = "json";
                 manifest.JsonRootPath = manifest.JsonRootPath ?? "";
                 return;
             }
-
-            // 2. mod.json -> "Settings"
-            if (modJson != null)
+            if (modSettingsScalars > 0)
             {
-                JsonObject settingsObj = modJson.GetObject("Settings");
-                if (settingsObj != null && settingsObj.Count > 0)
-                {
-                    manifest.SettingsFile = "mod.json";
-                    manifest.SettingsFormat = "mod.json";
-                    manifest.JsonRootPath = "Settings";
-                    return;
-                }
+                manifest.SettingsFile = "mod.json";
+                manifest.SettingsFormat = "mod.json";
+                manifest.JsonRootPath = "Settings";
+                return;
             }
 
-            // 3. Top-level INI files
             string[] iniFiles = Directory.GetFiles(manifest.ModFolder, "*.ini");
             Array.Sort(iniFiles, StringComparer.OrdinalIgnoreCase);
             for (int i = 0; i < iniFiles.Length; i++)
             {
-                string fileName = Path.GetFileName(iniFiles[i]);
-                if (SkipIniNames.Contains(fileName))
-                    continue;
-                manifest.SettingsFile = fileName;
-                manifest.SettingsFormat = "ini";
-                return;
+                string fn = Path.GetFileName(iniFiles[i]);
+                if (!SkipIniNames.Contains(fn)) { manifest.SettingsFile = fn; manifest.SettingsFormat = "ini"; return; }
             }
+        }
+
+        private static int CountScalarLeaves(JsonObject obj, int depth)
+        {
+            if (obj == null || depth > MaxAutoDepth) return 0;
+            int count = 0;
+            foreach (var kv in obj)
+            {
+                if (kv.Value == null || kv.Value is IList) continue;
+                var nested = kv.Value as JsonObject;
+                if (nested != null)
+                {
+                    if (depth + 1 <= MaxAutoDepth && nested.Count <= 40)
+                        count += CountScalarLeaves(nested, depth + 1);
+                }
+                else
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         private static void BuildOptionsFromDescriptorArray(ModOptionsManifest manifest, List<object> arr)
@@ -887,11 +711,9 @@ namespace ModOptions.Core
                 var d = arr[i] as JsonObject;
                 if (d == null) continue;
                 string key = d.GetString("key");
-                if (string.IsNullOrWhiteSpace(key) || IsKeyIgnored(key, manifest.IgnoreKeys))
-                    continue;
+                if (string.IsNullOrWhiteSpace(key) || IsKeyIgnored(key, manifest.IgnoreKeys)) continue;
 
                 OptionType type = ParseOptionType(d.GetString("type"));
-                ApplyMode applyMode = ParseApplyMode(d.GetString("applyMode"));
                 string[] choices = null;
                 List<object> choicesList = d.GetArray("choices");
                 if (choicesList != null && choicesList.Count > 0)
@@ -902,7 +724,6 @@ namespace ModOptions.Core
 
                 object defVal;
                 d.TryGetValue("default", out defVal);
-
                 manifest.Options.Add(new OptionDescriptor
                 {
                     Key = key,
@@ -912,11 +733,8 @@ namespace ModOptions.Core
                     Type = type,
                     DefaultValue = defVal,
                     Value = defVal,
-                    Min = d.GetNullableDouble("min"),
-                    Max = d.GetNullableDouble("max"),
-                    Step = d.GetNullableDouble("step"),
                     Choices = choices,
-                    ApplyMode = applyMode,
+                    ApplyMode = ParseApplyMode(d.GetString("applyMode")),
                     ReflectType = d.GetString("reflectType"),
                     ReflectMember = d.GetString("reflectMember")
                 });
@@ -926,13 +744,11 @@ namespace ModOptions.Core
         private static void AutoDiscoverOptions(ModOptionsManifest manifest, JsonObject modJson)
         {
             string fullPath = manifest.SettingsFullPath;
-            if (string.IsNullOrEmpty(fullPath) || !File.Exists(fullPath))
-                return;
+            if (string.IsNullOrEmpty(fullPath) || !File.Exists(fullPath)) return;
 
             if (string.Equals(manifest.SettingsFormat, "ini", StringComparison.OrdinalIgnoreCase))
             {
-                string content = ReadAllTextUtf8(fullPath);
-                Dictionary<string, string> ini = MiniIni.Read(content);
+                Dictionary<string, string> ini = MiniIni.Read(File.ReadAllText(fullPath, Encoding.UTF8));
                 foreach (var kv in ini)
                 {
                     if (manifest.Options.Count >= MaxAutoEntriesPerMod) break;
@@ -954,37 +770,21 @@ namespace ModOptions.Core
             }
 
             JsonObject root = string.Equals(manifest.SettingsFormat, "mod.json", StringComparison.OrdinalIgnoreCase) && modJson != null
-                ? modJson
-                : TryParseJsonFile(fullPath);
-            if (root == null) return;
-
-            JsonObject target = string.IsNullOrEmpty(manifest.JsonRootPath)
-                ? root
-                : ResolveJsonPath(root, manifest.JsonRootPath);
-            if (target == null) return;
-
+                ? modJson : TryParseJsonFile(fullPath);
+            JsonObject target = string.IsNullOrEmpty(manifest.JsonRootPath) ? root : ResolveJsonPath(root, manifest.JsonRootPath);
             WalkJsonOptions(target, "", 0, manifest);
         }
 
         private static void WalkJsonOptions(JsonObject obj, string prefix, int depth, ModOptionsManifest manifest)
         {
-            if (obj == null || depth > MaxAutoDepth || obj.Count > MaxAutoEntriesPerMod)
-                return;
-
+            if (obj == null || depth > MaxAutoDepth || obj.Count > MaxAutoEntriesPerMod) return;
             foreach (var kv in obj)
             {
-                if (manifest.Options.Count >= MaxAutoEntriesPerMod)
-                    return;
-
+                if (manifest.Options.Count >= MaxAutoEntriesPerMod) return;
                 string fullKey = string.IsNullOrEmpty(prefix) ? kv.Key : prefix + "." + kv.Key;
-                if (IsKeyIgnored(fullKey, manifest.IgnoreKeys))
-                    continue;
+                if (IsKeyIgnored(fullKey, manifest.IgnoreKeys) || kv.Value == null || kv.Value is IList) continue;
 
-                object val = kv.Value;
-                if (val == null)
-                    continue;
-
-                var nested = val as JsonObject;
+                var nested = kv.Value as JsonObject;
                 if (nested != null)
                 {
                     if (depth + 1 <= MaxAutoDepth && nested.Count > 0 && nested.Count <= 40)
@@ -992,14 +792,10 @@ namespace ModOptions.Core
                     continue;
                 }
 
-                if (val is IList)
-                    continue;
-
-                OptionType t;
-                if (val is bool) t = OptionType.Bool;
-                else if (val is int || val is long) t = OptionType.Int;
-                else if (val is float || val is double || val is decimal) t = OptionType.Float;
-                else t = OptionType.String;
+                OptionType t = kv.Value is bool ? OptionType.Bool
+                    : (kv.Value is int || kv.Value is long) ? OptionType.Int
+                    : (kv.Value is float || kv.Value is double || kv.Value is decimal) ? OptionType.Float
+                    : OptionType.String;
 
                 manifest.Options.Add(new OptionDescriptor
                 {
@@ -1007,8 +803,8 @@ namespace ModOptions.Core
                     Label = HumanizeKey(kv.Key),
                     Section = string.IsNullOrEmpty(prefix) ? "General" : prefix,
                     Type = t,
-                    DefaultValue = val,
-                    Value = val,
+                    DefaultValue = kv.Value,
+                    Value = kv.Value,
                     ApplyMode = ApplyMode.Restart
                 });
             }
@@ -1016,15 +812,13 @@ namespace ModOptions.Core
 
         public static bool IsKeyIgnored(string key, HashSet<string> ignoreKeys)
         {
-            if (string.IsNullOrEmpty(key) || ignoreKeys == null || ignoreKeys.Count == 0)
-                return false;
-            if (ignoreKeys.Contains(key))
-                return true;
+            if (string.IsNullOrEmpty(key) || ignoreKeys == null || ignoreKeys.Count == 0) return false;
+            if (ignoreKeys.Contains(key)) return true;
             foreach (string pattern in ignoreKeys)
             {
                 if (pattern.EndsWith(".*", StringComparison.Ordinal))
                 {
-                    string prefix = pattern.Substring(0, pattern.Length - 1); // keep trailing '.'
+                    string prefix = pattern.Substring(0, pattern.Length - 1);
                     if (key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
                         string.Equals(key, pattern.Substring(0, pattern.Length - 2), StringComparison.OrdinalIgnoreCase))
                         return true;
@@ -1063,8 +857,7 @@ namespace ModOptions.Core
 
         private static string SectionFromKey(string key)
         {
-            if (string.IsNullOrEmpty(key)) return "General";
-            int dot = key.LastIndexOf('.');
+            int dot = string.IsNullOrEmpty(key) ? -1 : key.LastIndexOf('.');
             return dot > 0 ? key.Substring(0, dot) : "General";
         }
 
@@ -1077,16 +870,8 @@ namespace ModOptions.Core
             for (int i = 0; i < leaf.Length; i++)
             {
                 char c = leaf[i];
-                if (c == '_' || c == '-')
-                {
-                    if (sb.Length > 0 && sb[sb.Length - 1] != ' ') sb.Append(' ');
-                    continue;
-                }
-                if (i == 0)
-                {
-                    sb.Append(char.ToUpperInvariant(c));
-                    continue;
-                }
+                if (c == '_' || c == '-') { if (sb.Length > 0 && sb[sb.Length - 1] != ' ') sb.Append(' '); continue; }
+                if (i == 0) { sb.Append(char.ToUpperInvariant(c)); continue; }
                 char prev = leaf[i - 1];
                 if (char.IsUpper(c) && (char.IsLower(prev) || (i + 1 < leaf.Length && char.IsLower(leaf[i + 1]) && char.IsUpper(prev))))
                     sb.Append(' ');
@@ -1101,13 +886,7 @@ namespace ModOptions.Core
             char[] invalid = Path.GetInvalidFileNameChars();
             var sb = new StringBuilder(name.Length);
             for (int i = 0; i < name.Length; i++)
-            {
-                char c = name[i];
-                bool bad = false;
-                for (int j = 0; j < invalid.Length; j++)
-                    if (c == invalid[j]) { bad = true; break; }
-                sb.Append(bad ? '_' : c);
-            }
+                sb.Append(Array.IndexOf(invalid, name[i]) >= 0 ? '_' : name[i]);
             return sb.ToString();
         }
 
@@ -1115,11 +894,9 @@ namespace ModOptions.Core
         {
             try
             {
-                if (!File.Exists(path)) return null;
-                string text = ReadAllTextUtf8(path);
-                return MiniJson.Parse(text) as JsonObject;
+                return File.Exists(path) ? MiniJson.Parse(File.ReadAllText(path, Encoding.UTF8)) as JsonObject : null;
             }
-            catch
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is FormatException)
             {
                 return null;
             }
@@ -1130,17 +907,9 @@ namespace ModOptions.Core
             if (root == null || string.IsNullOrEmpty(dottedPath)) return root;
             string[] parts = dottedPath.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
             JsonObject cur = root;
-            for (int i = 0; i < parts.Length; i++)
-            {
+            for (int i = 0; i < parts.Length && cur != null; i++)
                 cur = cur.GetObject(parts[i]);
-                if (cur == null) return null;
-            }
             return cur;
-        }
-
-        internal static string ReadAllTextUtf8(string path)
-        {
-            return File.ReadAllText(path, Encoding.UTF8);
         }
     }
 
@@ -1154,7 +923,7 @@ namespace ModOptions.Core
 
             if (string.Equals(manifest.SettingsFormat, "ini", StringComparison.OrdinalIgnoreCase))
             {
-                Dictionary<string, string> ini = MiniIni.Read(ModOptionsDiscovery.ReadAllTextUtf8(fullPath));
+                Dictionary<string, string> ini = MiniIni.Read(File.ReadAllText(fullPath, Encoding.UTF8));
                 for (int i = 0; i < manifest.Options.Count; i++)
                 {
                     OptionDescriptor opt = manifest.Options[i];
@@ -1166,10 +935,7 @@ namespace ModOptions.Core
             }
 
             JsonObject root = ModOptionsDiscovery.TryParseJsonFile(fullPath);
-            if (root == null) return;
-            JsonObject target = string.IsNullOrEmpty(manifest.JsonRootPath)
-                ? root
-                : ModOptionsDiscovery.ResolveJsonPath(root, manifest.JsonRootPath);
+            JsonObject target = string.IsNullOrEmpty(manifest.JsonRootPath) ? root : ModOptionsDiscovery.ResolveJsonPath(root, manifest.JsonRootPath);
             if (target == null) return;
 
             for (int i = 0; i < manifest.Options.Count; i++)
@@ -1191,19 +957,16 @@ namespace ModOptions.Core
 
             if (string.Equals(manifest.SettingsFormat, "ini", StringComparison.OrdinalIgnoreCase))
             {
-                string existing = File.Exists(fullPath) ? ModOptionsDiscovery.ReadAllTextUtf8(fullPath) : "";
+                string existing = File.Exists(fullPath) ? File.ReadAllText(fullPath, Encoding.UTF8) : "";
                 var strUpdates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var kv in changes)
-                    strUpdates[kv.Key] = FormatIniValue(kv.Value);
-                string updated = MiniIni.Update(existing, strUpdates);
-                WriteAtomicUtf8(fullPath, updated);
+                    strUpdates[kv.Key] = kv.Value is bool ? (((bool)kv.Value) ? "true" : "false") : (Convert.ToString(kv.Value, CultureInfo.InvariantCulture) ?? "");
+                WriteAtomicUtf8(fullPath, MiniIni.Update(existing, strUpdates));
             }
             else
             {
-                JsonObject root = File.Exists(fullPath) ? (ModOptionsDiscovery.TryParseJsonFile(fullPath) ?? new JsonObject()) : new JsonObject();
-                JsonObject target = root;
-                if (!string.IsNullOrEmpty(manifest.JsonRootPath))
-                    target = EnsureJsonPath(root, manifest.JsonRootPath);
+                JsonObject root = (File.Exists(fullPath) ? ModOptionsDiscovery.TryParseJsonFile(fullPath) : null) ?? new JsonObject();
+                JsonObject target = string.IsNullOrEmpty(manifest.JsonRootPath) ? root : EnsureJsonPath(root, manifest.JsonRootPath);
                 foreach (var kv in changes)
                     SetNested(target, kv.Key, kv.Value);
                 WriteAtomicUtf8(fullPath, MiniJson.Serialize(root));
@@ -1218,55 +981,59 @@ namespace ModOptions.Core
             }
         }
 
-        public static object CoerceValue(object raw, OptionType type, object fallback)
+        public static bool TryCoerceValue(object raw, OptionType type, out object coerced, out string error)
         {
-            if (raw == null) return fallback;
+            error = null;
+            if (raw == null) { coerced = null; error = "Value cannot be empty."; return false; }
             switch (type)
             {
                 case OptionType.Bool:
-                    if (raw is bool) return (bool)raw;
+                    if (raw is bool) { coerced = raw; return true; }
                     bool b;
-                    if (bool.TryParse(Convert.ToString(raw, CultureInfo.InvariantCulture), out b)) return b;
-                    return fallback is bool ? fallback : false;
+                    if (bool.TryParse(Convert.ToString(raw, CultureInfo.InvariantCulture), out b)) { coerced = b; return true; }
+                    coerced = null; error = "Expected true or false."; return false;
                 case OptionType.Int:
-                    if (raw is long) return (long)raw;
-                    if (raw is int) return (long)(int)raw;
+                    if (raw is long) { coerced = raw; return true; }
+                    if (raw is int) { coerced = (long)(int)raw; return true; }
                     long l;
-                    if (long.TryParse(Convert.ToString(raw, CultureInfo.InvariantCulture), NumberStyles.Integer, CultureInfo.InvariantCulture, out l)) return l;
-                    double ld;
-                    if (double.TryParse(Convert.ToString(raw, CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out ld)) return (long)Math.Round(ld);
-                    return fallback is long || fallback is int ? Convert.ToInt64(fallback, CultureInfo.InvariantCulture) : 0L;
+                    if (long.TryParse(Convert.ToString(raw, CultureInfo.InvariantCulture).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out l)) { coerced = l; return true; }
+                    coerced = null; error = "Expected a whole number."; return false;
                 case OptionType.Float:
-                    if (raw is double) return (double)raw;
-                    if (raw is float) return (double)(float)raw;
-                    if (raw is long) return (double)(long)raw;
-                    if (raw is int) return (double)(int)raw;
+                    if (raw is double) { coerced = raw; return true; }
+                    if (raw is float) { coerced = (double)(float)raw; return true; }
+                    if (raw is long || raw is int) { coerced = Convert.ToDouble(raw, CultureInfo.InvariantCulture); return true; }
                     double d;
-                    if (double.TryParse(Convert.ToString(raw, CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out d)) return d;
-                    return fallback != null ? Convert.ToDouble(fallback, CultureInfo.InvariantCulture) : 0.0;
+                    if (double.TryParse(Convert.ToString(raw, CultureInfo.InvariantCulture).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out d) && !double.IsNaN(d) && !double.IsInfinity(d))
+                    {
+                        coerced = d;
+                        return true;
+                    }
+                    coerced = null; error = "Expected a number."; return false;
                 case OptionType.Enum:
                 case OptionType.String:
                 default:
-                    return Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
+                    coerced = Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
+                    return true;
             }
         }
 
-        private static string FormatIniValue(object value)
+        public static object CoerceValue(object raw, OptionType type, object fallback)
         {
-            if (value == null) return "";
-            if (value is bool) return ((bool)value) ? "true" : "false";
-            return Convert.ToString(value, CultureInfo.InvariantCulture) ?? "";
+            object coerced;
+            string err;
+            if (TryCoerceValue(raw, type, out coerced, out err)) return coerced;
+            if (type == OptionType.Bool) return fallback is bool ? fallback : false;
+            if (type == OptionType.Int) return fallback is long || fallback is int ? Convert.ToInt64(fallback, CultureInfo.InvariantCulture) : 0L;
+            if (type == OptionType.Float) return fallback != null ? Convert.ToDouble(fallback, CultureInfo.InvariantCulture) : 0.0;
+            return "";
         }
 
         private static bool TryGetNested(JsonObject root, string dottedKey, out object value)
         {
             string[] parts = dottedKey.Split('.');
             JsonObject cur = root;
-            for (int i = 0; i < parts.Length - 1; i++)
-            {
-                cur = cur.GetObject(parts[i]);
-                if (cur == null) { value = null; return false; }
-            }
+            for (int i = 0; i < parts.Length - 1 && cur != null; i++) cur = cur.GetObject(parts[i]);
+            if (cur == null) { value = null; return false; }
             return cur.TryGetValue(parts[parts.Length - 1], out value);
         }
 
@@ -1277,11 +1044,7 @@ namespace ModOptions.Core
             for (int i = 0; i < parts.Length - 1; i++)
             {
                 JsonObject next = cur.GetObject(parts[i]);
-                if (next == null)
-                {
-                    next = new JsonObject();
-                    cur.Set(parts[i], next);
-                }
+                if (next == null) { next = new JsonObject(); cur.Set(parts[i], next); }
                 cur = next;
             }
             cur.Set(parts[parts.Length - 1], value);
@@ -1294,11 +1057,7 @@ namespace ModOptions.Core
             for (int i = 0; i < parts.Length; i++)
             {
                 JsonObject next = cur.GetObject(parts[i]);
-                if (next == null)
-                {
-                    next = new JsonObject();
-                    cur.Set(parts[i], next);
-                }
+                if (next == null) { next = new JsonObject(); cur.Set(parts[i], next); }
                 cur = next;
             }
             return cur;
@@ -1307,21 +1066,14 @@ namespace ModOptions.Core
         private static void WriteAtomicUtf8(string path, string content)
         {
             string dir = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
-                Directory.CreateDirectory(dir);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
             string tmp = path + ".tmp." + Guid.NewGuid().ToString("N");
             File.WriteAllText(tmp, content, new UTF8Encoding(false));
             if (File.Exists(path))
             {
-                try
-                {
-                    File.Replace(tmp, path, null);
-                    return;
-                }
-                catch
-                {
-                    File.Delete(path);
-                }
+                try { File.Replace(tmp, path, null); return; }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is PlatformNotSupportedException)
+                { File.Delete(path); }
             }
             File.Move(tmp, path);
         }

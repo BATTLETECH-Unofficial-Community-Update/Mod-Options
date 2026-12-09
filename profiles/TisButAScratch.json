@@ -1,0 +1,87 @@
+{
+  "settingsFile": "settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "enableLethalTorsoHead",
+      "label": "Enable Lethal Torso Head",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow torso/head destruction to be lethal."
+    },
+    {
+      "key": "debilIncapacitates",
+      "label": "Debil Incapacitates",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Debilitating injuries incapacitate the pilot."
+    },
+    {
+      "key": "BleedingOutLethal",
+      "label": "Bleeding Out Lethal",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Bleedout timers can kill incapacitated pilots."
+    },
+    {
+      "key": "enableInternalDmgInjuries",
+      "label": "Enable Internal Dmg Injuries",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Internal structure hits can injure pilots."
+    },
+    {
+      "key": "timeHealsAllWounds",
+      "label": "Time Heals All Wounds",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Gradually heal severe injuries over time."
+    },
+    {
+      "key": "injuryHealTimeMultiplier",
+      "label": "Injury Heal Time Multiplier",
+      "section": "General",
+      "type": "float",
+      "default": 1.0,
+      "applyMode": "restart",
+      "tooltip": "Multiplier on medical healing time."
+    },
+    {
+      "key": "disableTBASTroopers",
+      "label": "Disable TBAS Troopers",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Disable TBAS injuries for Battle Armor troopers."
+    },
+    {
+      "key": "UseBleedingEffects",
+      "label": "Use Bleeding Effects",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable active bleeding effects in combat."
+    },
+    {
+      "key": "CanIntentionallyHotBunk",
+      "label": "Can Intentionally Hot Bunk",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    }
+  ]
+}

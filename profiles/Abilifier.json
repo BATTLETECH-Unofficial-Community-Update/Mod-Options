@@ -1,0 +1,101 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "usePopUpsForAbilityDesc",
+      "label": "Use Pop Ups For Ability Desc",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Show ability descriptions in popups."
+    },
+    {
+      "key": "cleanUpCombatUI",
+      "label": "Clean Up Combat UI",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Clean up combat ability bar UI."
+    },
+    {
+      "key": "disableCalledShotExploit",
+      "label": "Disable Called Shot Exploit",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Prevent called-shot resolve exploit."
+    },
+    {
+      "key": "resolveGenBaseMult",
+      "label": "Resolve Generation Multiplier",
+      "section": "General",
+      "type": "float",
+      "default": 1.0,
+      "applyMode": "restart",
+      "tooltip": "Multiplier on base resolve gained per turn."
+    },
+    {
+      "key": "resolveCostBaseMult",
+      "label": "Resolve Cost Multiplier",
+      "section": "General",
+      "type": "float",
+      "default": 1.0,
+      "applyMode": "restart",
+      "tooltip": "Multiplier on ability resolve cost."
+    },
+    {
+      "key": "resolveCostHighMult",
+      "label": "High-Morale Resolve Cost Mult",
+      "section": "General",
+      "type": "float",
+      "default": 0.8,
+      "applyMode": "restart"
+    },
+    {
+      "key": "resolveCostLowMult",
+      "label": "Low-Morale Resolve Cost Mult",
+      "section": "General",
+      "type": "float",
+      "default": 1.2,
+      "applyMode": "restart"
+    },
+    {
+      "key": "retrainerSettings.enableRetrainer",
+      "label": "Enable Pilot Retraining",
+      "section": "retrainerSettings",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Allow shift-clicking pilot skills to retrain."
+    },
+    {
+      "key": "retrainerSettings.cost",
+      "label": "Retrain Cost (C-Bills)",
+      "section": "retrainerSettings",
+      "type": "int",
+      "default": 500000,
+      "applyMode": "restart"
+    },
+    {
+      "key": "retrainerSettings.onceOnly",
+      "label": "Retrain Once Per Pilot",
+      "section": "retrainerSettings",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "retrainerSettings.trainingModuleRequired",
+      "label": "Require Training Module 2",
+      "section": "retrainerSettings",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    }
+  ]
+}

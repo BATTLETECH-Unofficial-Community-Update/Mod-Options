@@ -37,19 +37,15 @@ namespace ModOptions
                     continue;
                 }
 
-                ModOptionsRegistry.NotifyChanged(manifest.ModId, opt.Key, val);
+                bool callbackInvoked = ModOptionsRegistry.NotifyChanged(manifest.ModId, opt.Key, val);
+                bool reflected = !string.IsNullOrEmpty(opt.ReflectType)
+                    && !string.IsNullOrEmpty(opt.ReflectMember)
+                    && TrySetMemberValue(opt.ReflectType, opt.ReflectMember, val);
 
-                if (!string.IsNullOrEmpty(opt.ReflectType) && !string.IsNullOrEmpty(opt.ReflectMember))
-                {
-                    if (TrySetMemberValue(opt.ReflectType, opt.ReflectMember, val))
-                        summary.LiveAppliedCount++;
-                    else
-                        summary.RestartRequiredCount++;
-                }
-                else
-                {
+                if (callbackInvoked || reflected)
                     summary.LiveAppliedCount++;
-                }
+                else
+                    summary.RestartRequiredCount++;
             }
 
             return summary;

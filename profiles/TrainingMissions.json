@@ -1,0 +1,25 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "showRestoreNotification",
+      "label": "Show Restore Notification",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Notify when training lance is restored."
+    },
+    {
+      "key": "enableSimulationHotKey",
+      "label": "Enable Simulation Hot Key",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable training simulation hotkey."
+    }
+  ]
+}

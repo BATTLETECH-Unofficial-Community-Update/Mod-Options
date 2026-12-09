@@ -1,0 +1,106 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "ShowRollNumbers",
+      "label": "Show Roll Numbers",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Display roll numbers in command ability floaties."
+    },
+    {
+      "key": "BarksEnabled",
+      "label": "Barks Enabled",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show pilot radio barks on command orders."
+    },
+    {
+      "key": "GrantToAI",
+      "label": "Grant To AI",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow AI commanders to use command abilities."
+    },
+    {
+      "key": "SharedPriorityOrderCooldown",
+      "label": "Shared Priority Order Cooldown",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "SharedPriorityOrderCooldownRounds",
+      "label": "Shared Priority Order Cooldown Rounds",
+      "section": "General",
+      "type": "int",
+      "default": 4,
+      "applyMode": "restart"
+    },
+    {
+      "key": "PriorityTarget.CooldownRounds",
+      "label": "Cooldown Rounds",
+      "section": "PriorityTarget",
+      "type": "int",
+      "default": 4,
+      "applyMode": "restart"
+    },
+    {
+      "key": "PriorityTarget.ResolveCost",
+      "label": "Resolve Cost",
+      "section": "PriorityTarget",
+      "type": "int",
+      "default": 0,
+      "applyMode": "restart"
+    },
+    {
+      "key": "PriorityMove.CooldownRounds",
+      "label": "Cooldown Rounds",
+      "section": "PriorityMove",
+      "type": "int",
+      "default": 4,
+      "applyMode": "restart"
+    },
+    {
+      "key": "PriorityMove.ResolveCost",
+      "label": "Resolve Cost",
+      "section": "PriorityMove",
+      "type": "int",
+      "default": 0,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Intimidation.CooldownRounds",
+      "label": "Cooldown Rounds",
+      "section": "Intimidation",
+      "type": "int",
+      "default": 4,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Intimidation.ResolveCost",
+      "label": "Resolve Cost",
+      "section": "Intimidation",
+      "type": "int",
+      "default": 20,
+      "applyMode": "restart"
+    },
+    {
+      "key": "Intimidation.AllowPlayerTargets",
+      "label": "Allow Player Targets",
+      "section": "Intimidation",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "settingsFile": "Settings.json",
+  "settingsFormat": "json",
+  "jsonRootPath": "",
+  "options": [
+    {
+      "key": "ArmorMaximizer.Enabled",
+      "label": "Enabled",
+      "section": "ArmorMaximizer",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable MechLab Armor Maximizer button."
+    },
+    {
+      "key": "ArmorMaximizer.StripBeforeMax",
+      "label": "Strip Before Max",
+      "section": "ArmorMaximizer",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Strip armor before maximizing."
+    },
+    {
+      "key": "ComponentExplosions.Enabled",
+      "label": "Enabled",
+      "section": "ComponentExplosions",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable component explosion & CASE propagation rules."
+    },
+    {
+      "key": "CompressFloatieMessages.Enabled",
+      "label": "Enabled",
+      "section": "CompressFloatieMessages",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Group identical floatie messages (e.g. x4)."
+    },
+    {
+      "key": "CriticalEffects.ShowComponentFloatie",
+      "label": "Show Component Floatie",
+      "section": "CriticalEffects",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show critical hit floaties on components."
+    },
+    {
+      "key": "HardpointFix.EnforceHardpointLimits",
+      "label": "Enforce Hardpoint Limits",
+      "section": "HardpointFix",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Enforce chassis prefab hardpoint limits in MechLab."
+    },
+    {
+      "key": "MechLabSlots.HideHelpButton",
+      "label": "Hide Help Button",
+      "section": "MechLabSlots",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "MechLabSlots.HideECMButton",
+      "label": "Hide ECM Button",
+      "section": "MechLabSlots",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "OverrideTonnage.UnderweightWarningThreshold",
+      "label": "Underweight Warning Threshold",
+      "section": "OverrideTonnage",
+      "type": "float",
+      "default": 0.5,
+      "applyMode": "restart",
+      "tooltip": "Tons underweight before showing MechLab warning."
+    }
+  ]
+}

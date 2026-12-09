@@ -1,0 +1,124 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "baysWidgetsCount",
+      "label": "Bays Widgets Count",
+      "section": "General",
+      "type": "int",
+      "default": 3,
+      "applyMode": "restart",
+      "tooltip": "Number of MechBay bay selector widgets."
+    },
+    {
+      "key": "SortBy.orderByCbillValue",
+      "label": "Order By Cbill Value",
+      "section": "SortBy",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "SortBy.orderByNickname",
+      "label": "Order By Nickname",
+      "section": "SortBy",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "SortBy.orderByTonnage",
+      "label": "Order By Tonnage",
+      "section": "SortBy",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "PartialMovementOnlyWalkByDefault",
+      "label": "Partial Movement Only Walk By Default",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "AllowRotateWhileJumpByDefault",
+      "label": "Allow Rotate While Jump By Default",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "DeployManual",
+      "label": "Deploy Manual",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow choosing exact spawn hexes manually on drop."
+    },
+    {
+      "key": "AskForDeployManual",
+      "label": "Ask For Deploy Manual",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Prompt before each mission for manual drop placement."
+    },
+    {
+      "key": "DeployManualSpawnProtection",
+      "label": "Deploy Manual Spawn Protection",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "DeployAutoSpawnProtection",
+      "label": "Deploy Auto Spawn Protection",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "IntelShowMiniMap",
+      "label": "Intel Show Mini Map",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "IntelShowMood",
+      "label": "Intel Show Mood",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart"
+    },
+    {
+      "key": "ShowVehicleBays",
+      "label": "Show Vehicle Bays",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Show dedicated Vehicle Bays in MechBay."
+    },
+    {
+      "key": "AllowVehiclesEdit",
+      "label": "Allow Vehicles Edit",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Allow editing vehicle loadouts in MechLab."
+    }
+  ]
+}

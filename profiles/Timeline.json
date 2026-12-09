@@ -1,0 +1,32 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "UseScroller",
+      "label": "Use Scroller",
+      "section": "General",
+      "type": "bool",
+      "default": false,
+      "applyMode": "restart",
+      "tooltip": "Scroll long timeline text."
+    },
+    {
+      "key": "ScrollerSpeed",
+      "label": "Scroller Speed",
+      "section": "General",
+      "type": "float",
+      "default": 0.03,
+      "applyMode": "restart"
+    },
+    {
+      "key": "ReadTimeFactor",
+      "label": "Read Time Factor",
+      "section": "General",
+      "type": "float",
+      "default": 0.4,
+      "applyMode": "restart"
+    }
+  ]
+}

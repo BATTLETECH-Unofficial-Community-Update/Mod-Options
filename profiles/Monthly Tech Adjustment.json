@@ -1,0 +1,40 @@
+{
+  "settingsFile": "mod.json",
+  "settingsFormat": "mod.json",
+  "jsonRootPath": "Settings",
+  "options": [
+    {
+      "key": "AdjustTechs",
+      "label": "Adjust Techs",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart",
+      "tooltip": "Enable monthly MechTech/MedTech adjustment."
+    },
+    {
+      "key": "MechTechScale",
+      "label": "Mech Tech Scale",
+      "section": "General",
+      "type": "int",
+      "default": 1000,
+      "applyMode": "restart"
+    },
+    {
+      "key": "QuirksEnabled",
+      "label": "Quirks Enabled",
+      "section": "General",
+      "type": "bool",
+      "default": true,
+      "applyMode": "restart"
+    },
+    {
+      "key": "FontSize",
+      "label": "Font Size",
+      "section": "General",
+      "type": "int",
+      "default": 14,
+      "applyMode": "restart"
+    }
+  ]
+}
