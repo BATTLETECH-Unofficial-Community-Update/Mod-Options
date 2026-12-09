@@ -2,6 +2,8 @@
 
 In-game **Mod Options** screen (reachable from the Escape menu) and shared configuration discovery library for *BATTLETECH* retail 1.9.1 with ModTek v4, as well as *[BATTLETECH: Unofficial Community Update (UCU)](https://btucu.org)* with ModTek 4 (UCU 2.x) or 5+ (UCU 3.x+).
 
+<img src="screenshot.png" alt="In-game screenshot of Mod Options" />
+
 The same functionality (`src/ModOptions.Core/ModOptionsCore.cs`) also powers the **Mod Options** tab in the UCU Launcher.
 
 ## Installation (Players)
