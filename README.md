@@ -1,6 +1,6 @@
 # Mod Options
 
-In-game **Mod Options** screen (reachable from the Escape menu) and shared configuration discovery library for *BATTLETECH* (retail 1.9.1 with ModTek v4, as well as *[BATTLETECH: Unofficial Community Update (UCU)](https://btucu.org)*.
+In-game **Mod Options** screen (reachable from the Escape menu) and shared configuration discovery library for *BATTLETECH* retail 1.9.1 with ModTek v4, as well as *[BATTLETECH: Unofficial Community Update (UCU)](https://btucu.org)* with ModTek 4 or 5+.
 
 The same functionality (`src/ModOptions.Core/ModOptionsCore.cs`) also powers the **Mod Options** tab in the UCU Launcher.
 
@@ -152,3 +152,6 @@ This builds `ModOptions.dll` targeting `net472` (compatible with retail 1.9.1 Mo
 ```powershell
 dotnet run --project tests/ModOptions.Core.Tests/ModOptions.Core.Tests.csproj
 ```
+## AI Disclosure
+
+This project was created with the assistance of the UCU AI Brain. 
