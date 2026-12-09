@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Log panic checks to the combat log."
+      "applyMode": "live",
+      "tooltip": "Log panic checks to the combat log.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.CombatLog"
     },
     {
       "key": "LimitManualEjection",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Restrict manual ejection when pilot is calm."
+      "applyMode": "live",
+      "tooltip": "Restrict manual ejection when pilot is calm.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.LimitManualEjection"
     },
     {
       "key": "EnableEjectPhrases",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show pilot ejection barks."
+      "applyMode": "live",
+      "tooltip": "Show pilot ejection barks.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.EnableEjectPhrases"
     },
     {
       "key": "EjectPhraseChance",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "int",
       "default": 100,
-      "applyMode": "restart",
-      "tooltip": "Percentage chance to display an ejection phrase."
+      "applyMode": "live",
+      "tooltip": "Percentage chance to display an ejection phrase.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.EjectPhraseChance"
     },
     {
       "key": "FloatieSpam",
@@ -45,8 +53,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Show detailed panic roll floaties."
+      "applyMode": "live",
+      "tooltip": "Show detailed panic roll floaties.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.FloatieSpam"
     },
     {
       "key": "ColorizeFloaties",
@@ -54,8 +64,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Colorize panic status floaties."
+      "applyMode": "live",
+      "tooltip": "Colorize panic status floaties.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.ColorizeFloaties"
     },
     {
       "key": "CountAsKills",
@@ -63,8 +75,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Count panicked ejections as kills."
+      "applyMode": "live",
+      "tooltip": "Count panicked ejections as kills.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.CountAsKills"
     },
     {
       "key": "PlayersCanPanic",
@@ -72,8 +86,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow player pilots to panic and eject."
+      "applyMode": "live",
+      "tooltip": "Allow player pilots to panic and eject.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.PlayersCanPanic"
     },
     {
       "key": "EnemiesCanPanic",
@@ -81,8 +97,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow enemy pilots to panic and eject."
+      "applyMode": "live",
+      "tooltip": "Allow enemy pilots to panic and eject.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.EnemiesCanPanic"
     },
     {
       "key": "VehiclesCanPanic",
@@ -90,8 +108,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow vehicle crews to panic."
+      "applyMode": "live",
+      "tooltip": "Allow vehicle crews to panic.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.VehiclesCanPanic"
     },
     {
       "key": "ConsiderEjectingWithNoWeaps",
@@ -108,8 +128,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Always trigger panic roll when losing a limb."
+      "applyMode": "live",
+      "tooltip": "Always trigger panic roll when losing a limb.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.LosingLimbAlwaysPanics"
     },
     {
       "key": "QuirksEnabled",
@@ -117,8 +139,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply pilot/mech quirk modifiers to panic."
+      "applyMode": "live",
+      "tooltip": "Apply pilot/mech quirk modifiers to panic.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.QuirksEnabled"
     },
     {
       "key": "OneChangePerTurn",
@@ -126,8 +150,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Limit panic level changes to once per turn."
+      "applyMode": "live",
+      "tooltip": "Limit panic level changes to once per turn.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.OneChangePerTurn"
     },
     {
       "key": "BaseEjectionResist",
@@ -135,8 +161,10 @@
       "section": "General",
       "type": "int",
       "default": 75,
-      "applyMode": "restart",
-      "tooltip": "Base resistance against auto-ejection."
+      "applyMode": "live",
+      "tooltip": "Base resistance against auto-ejection.",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.BaseEjectionResist"
     },
     {
       "key": "MaxEjectChance",
@@ -144,8 +172,10 @@
       "section": "General",
       "type": "int",
       "default": 100,
-      "applyMode": "restart",
-      "tooltip": "Maximum auto-ejection chance (%)."
+      "applyMode": "live",
+      "tooltip": "Maximum auto-ejection chance (%).",
+      "reflectType": "PanicSystem.PanicSystem",
+      "reflectMember": "modSettings.MaxEjectChance"
     }
   ]
 }

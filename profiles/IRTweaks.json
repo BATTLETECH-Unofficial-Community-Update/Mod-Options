@@ -9,8 +9,10 @@
       "section": "Fixes",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Use alternate mech naming format in MechBay/UI."
+      "applyMode": "live",
+      "tooltip": "Use alternate mech naming format in MechBay/UI.",
+      "reflectType": "IRTweaks.Mod",
+      "reflectMember": "Config.Fixes.AlternateMechNamingStyle"
     },
     {
       "key": "Fixes.BuildingDamageColorChange",
@@ -144,8 +146,10 @@
       "section": "Fixes",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Hide store tab inside MechBay."
+      "applyMode": "live",
+      "tooltip": "Hide store tab inside MechBay.",
+      "reflectType": "IRTweaks.Mod",
+      "reflectMember": "Config.Fixes.MechbayLayoutDisableStore"
     },
     {
       "key": "Fixes.MechbayAdvancedStripping",
@@ -252,8 +256,10 @@
       "section": "Combat.CalledShot",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Disallow targeted headshots in called-shot menu."
+      "applyMode": "live",
+      "tooltip": "Disallow targeted headshots in called-shot menu.",
+      "reflectType": "IRTweaks.Mod",
+      "reflectMember": "Config.Combat.CalledShot.DisableHeadshots"
     },
     {
       "key": "Combat.CalledShot.BaseModifier",
@@ -261,8 +267,10 @@
       "section": "Combat.CalledShot",
       "type": "int",
       "default": -1,
-      "applyMode": "restart",
-      "tooltip": "Base called-shot accuracy modifier."
+      "applyMode": "live",
+      "tooltip": "Base called-shot accuracy modifier.",
+      "reflectType": "IRTweaks.Mod",
+      "reflectMember": "Config.Combat.CalledShot.BaseModifier"
     },
     {
       "key": "Combat.SpawnProtection.EvasionPips",
@@ -270,8 +278,10 @@
       "section": "Combat.SpawnProtection",
       "type": "int",
       "default": 8,
-      "applyMode": "restart",
-      "tooltip": "Number of spawn-protection evasion pips."
+      "applyMode": "live",
+      "tooltip": "Number of spawn-protection evasion pips.",
+      "reflectType": "IRTweaks.Mod",
+      "reflectMember": "Config.Combat.SpawnProtection.EvasionPips"
     },
     {
       "key": "Store.QuantityOnShift",

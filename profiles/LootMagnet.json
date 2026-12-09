@@ -9,8 +9,10 @@
       "section": "Holdback",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Enable employer salvage holdback disputes."
+      "applyMode": "live",
+      "tooltip": "Enable employer salvage holdback disputes.",
+      "reflectType": "LootMagnet.Mod",
+      "reflectMember": "Config.Holdback.Enabled"
     },
     {
       "key": "CompensationMaxRollupQuantity",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "int",
       "default": 8,
-      "applyMode": "restart",
-      "tooltip": "Max items rolled into a single salvage bundle."
+      "applyMode": "live",
+      "tooltip": "Max items rolled into a single salvage bundle.",
+      "reflectType": "LootMagnet.Mod",
+      "reflectMember": "Config.CompensationMaxRollupQuantity"
     },
     {
       "key": "RollupPartsInsideMechUsePartCost",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Value mech parts by part price when rolling up salvage."
+      "applyMode": "live",
+      "tooltip": "Value mech parts by part price when rolling up salvage.",
+      "reflectType": "LootMagnet.Mod",
+      "reflectMember": "Config.RollupPartsInsideMechUsePartCost"
     },
     {
       "key": "FullUnitChassisTonnageMod.40",
@@ -36,8 +42,10 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 2,
-      "applyMode": "restart",
-      "tooltip": "Salvage rollup count for full units up to 40 tons."
+      "applyMode": "live",
+      "tooltip": "Salvage rollup count for full units up to 40 tons.",
+      "reflectType": "LootMagnet.Mod",
+      "reflectMember": "Config.FullUnitChassisTonnageMod.40"
     },
     {
       "key": "FullUnitChassisTonnageMod.60",
@@ -45,8 +53,10 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 4,
-      "applyMode": "restart",
-      "tooltip": "Salvage rollup count for full units 41 to 60 tons."
+      "applyMode": "live",
+      "tooltip": "Salvage rollup count for full units 41 to 60 tons.",
+      "reflectType": "LootMagnet.Mod",
+      "reflectMember": "Config.FullUnitChassisTonnageMod.60"
     },
     {
       "key": "FullUnitChassisTonnageMod.80",
@@ -54,8 +64,10 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 6,
-      "applyMode": "restart",
-      "tooltip": "Salvage rollup count for full units 61 to 80 tons."
+      "applyMode": "live",
+      "tooltip": "Salvage rollup count for full units 61 to 80 tons.",
+      "reflectType": "LootMagnet.Mod",
+      "reflectMember": "Config.FullUnitChassisTonnageMod.80"
     },
     {
       "key": "FullUnitChassisTonnageMod.101",
@@ -63,8 +75,10 @@
       "section": "FullUnitChassisTonnageMod",
       "type": "int",
       "default": 8,
-      "applyMode": "restart",
-      "tooltip": "Salvage rollup count for full units 81 to 100+ tons."
+      "applyMode": "live",
+      "tooltip": "Salvage rollup count for full units 81 to 100+ tons.",
+      "reflectType": "LootMagnet.Mod",
+      "reflectMember": "Config.FullUnitChassisTonnageMod.101"
     }
   ]
 }

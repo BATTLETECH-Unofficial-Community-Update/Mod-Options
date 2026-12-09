@@ -9,8 +9,10 @@
       "section": "General",
       "type": "int",
       "default": 5,
-      "applyMode": "restart",
-      "tooltip": "Maximum size-difference accuracy modifier."
+      "applyMode": "live",
+      "tooltip": "Maximum size-difference accuracy modifier.",
+      "reflectType": "SizeMatters.Mod",
+      "reflectMember": "Config.ModifierCap"
     },
     {
       "key": "TonnageDivisor",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "float",
       "default": 15.0,
-      "applyMode": "restart",
-      "tooltip": "Tonnage difference per +/-1 accuracy modifier."
+      "applyMode": "live",
+      "tooltip": "Tonnage difference per +/-1 accuracy modifier.",
+      "reflectType": "SizeMatters.Mod",
+      "reflectMember": "Config.TonnageDivisor"
     },
     {
       "key": "TonnageCapMin",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "float",
       "default": 20.0,
-      "applyMode": "restart",
-      "tooltip": "Minimum unit tonnage clamped for size-difference calculations."
+      "applyMode": "live",
+      "tooltip": "Minimum unit tonnage clamped for size-difference calculations.",
+      "reflectType": "SizeMatters.Mod",
+      "reflectMember": "Config.TonnageCapMin"
     },
     {
       "key": "TonnageCapMax",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "float",
       "default": 100.0,
-      "applyMode": "restart",
-      "tooltip": "Maximum unit tonnage clamped for size-difference calculations."
+      "applyMode": "live",
+      "tooltip": "Maximum unit tonnage clamped for size-difference calculations.",
+      "reflectType": "SizeMatters.Mod",
+      "reflectMember": "Config.TonnageCapMax"
     }
   ]
 }

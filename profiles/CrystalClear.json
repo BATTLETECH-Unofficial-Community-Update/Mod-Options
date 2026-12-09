@@ -15,7 +15,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.AmbientOcclusion"
     },
     {
       "key": "Bloom",
@@ -29,7 +31,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Bloom"
     },
     {
       "key": "ChromaticAberration",
@@ -43,7 +47,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.ChromaticAberration"
     },
     {
       "key": "ColorGrading",
@@ -57,7 +63,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.ColorGrading"
     },
     {
       "key": "DepthOfField",
@@ -71,7 +79,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.DepthOfField"
     },
     {
       "key": "Dithering",
@@ -99,7 +109,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.DustStorms"
     },
     {
       "key": "EyeAdaptation",
@@ -113,7 +125,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.EyeAdaptation"
     },
     {
       "key": "Fog",
@@ -127,7 +141,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Fog"
     },
     {
       "key": "Fxaa",
@@ -141,7 +157,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Fxaa"
     },
     {
       "key": "Grain",
@@ -155,7 +173,9 @@
         "OFF"
       ],
       "default": "OFF",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Grain"
     },
     {
       "key": "Grunge",
@@ -183,7 +203,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.HDR"
     },
     {
       "key": "Mist",
@@ -197,7 +219,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Mist"
     },
     {
       "key": "MotionBlur",
@@ -211,7 +235,9 @@
         "OFF"
       ],
       "default": "OFF",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.MotionBlur"
     },
     {
       "key": "Pollen",
@@ -225,7 +251,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Pollen"
     },
     {
       "key": "Rain",
@@ -239,7 +267,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Rain"
     },
     {
       "key": "Scanlines",
@@ -267,7 +297,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Shadows"
     },
     {
       "key": "Taa",
@@ -281,7 +313,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Taa"
     },
     {
       "key": "TurnBanner",
@@ -295,7 +329,9 @@
         "OFF"
       ],
       "default": "OFF",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.TurnBanner"
     },
     {
       "key": "UIBloom",
@@ -309,7 +345,9 @@
         "OFF"
       ],
       "default": "NOTSET",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.UIBloom"
     },
     {
       "key": "Vignette",
@@ -323,7 +361,9 @@
         "OFF"
       ],
       "default": "OFF",
-      "applyMode": "restart"
+      "applyMode": "live",
+      "reflectType": "CrystalClear.CrystalClear",
+      "reflectMember": "modSettings.Vignette"
     }
   ]
 }

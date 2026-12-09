@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Notify when training lance is restored."
+      "applyMode": "live",
+      "tooltip": "Notify when training lance is restored.",
+      "reflectType": "TrainingMissions.ModInit",
+      "reflectMember": "Settings.showRestoreNotification"
     },
     {
       "key": "enableSimulationHotKey",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable training simulation hotkey."
+      "applyMode": "live",
+      "tooltip": "Enable training simulation hotkey.",
+      "reflectType": "TrainingMissions.ModInit",
+      "reflectMember": "Settings.enableSimulationHotKey"
     }
   ]
 }

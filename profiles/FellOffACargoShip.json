@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Suppress confirmation popup when adding mechs/items."
+      "applyMode": "live",
+      "tooltip": "Suppress confirmation popup when adding mechs/items.",
+      "reflectType": "FellOffACargoShip.FellOffACargoShip",
+      "reflectMember": "Settings.AddMechsSilently"
     }
   ]
 }

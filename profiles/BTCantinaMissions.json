@@ -27,8 +27,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show notifications on job progress."
+      "applyMode": "live",
+      "tooltip": "Show notifications on job progress.",
+      "reflectType": "BTCantinaMissions.Core",
+      "reflectMember": "Settings.NotifyOnProgress"
     },
     {
       "key": "NotifyOnReady",
@@ -36,8 +38,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Notify when a Cantina job is ready to turn in."
+      "applyMode": "live",
+      "tooltip": "Notify when a Cantina job is ready to turn in.",
+      "reflectType": "BTCantinaMissions.Core",
+      "reflectMember": "Settings.NotifyOnReady"
     },
     {
       "key": "CantinaHotkey",
@@ -45,8 +49,10 @@
       "section": "General",
       "type": "string",
       "default": "F7",
-      "applyMode": "restart",
-      "tooltip": "Keyboard shortcut to open Cantina board."
+      "applyMode": "live",
+      "tooltip": "Keyboard shortcut to open Cantina board.",
+      "reflectType": "BTCantinaMissions.Core",
+      "reflectMember": "Settings.CantinaHotkey"
     },
     {
       "key": "InterceptStoreButton",
@@ -54,8 +60,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Open the Cantina board when clicking the system Store button."
+      "applyMode": "live",
+      "tooltip": "Open the Cantina board when clicking the system Store button.",
+      "reflectType": "BTCantinaMissions.Core",
+      "reflectMember": "Settings.InterceptStoreButton"
     },
     {
       "key": "CombatFloaties",
@@ -63,8 +71,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Show progress floaties in combat."
+      "applyMode": "live",
+      "tooltip": "Show progress floaties in combat.",
+      "reflectType": "BTCantinaMissions.Core",
+      "reflectMember": "Settings.CombatFloaties"
     },
     {
       "key": "SalvageHighlight",
@@ -72,8 +82,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Highlight salvage items needed for active Cantina jobs."
+      "applyMode": "live",
+      "tooltip": "Highlight salvage items needed for active Cantina jobs.",
+      "reflectType": "BTCantinaMissions.Core",
+      "reflectMember": "Settings.SalvageHighlight"
     },
     {
       "key": "MechLabHighlight",
@@ -81,8 +93,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Highlight MechLab items needed for active Cantina jobs."
+      "applyMode": "live",
+      "tooltip": "Highlight MechLab items needed for active Cantina jobs.",
+      "reflectType": "BTCantinaMissions.Core",
+      "reflectMember": "Settings.MechLabHighlight"
     }
   ]
 }

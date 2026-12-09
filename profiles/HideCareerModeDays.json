@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Always hide remaining career mode days."
+      "applyMode": "live",
+      "tooltip": "Always hide remaining career mode days.",
+      "reflectType": "HideCareerModeDays.Main",
+      "reflectMember": "Settings.HideAlways"
     }
   ]
 }

@@ -18,8 +18,10 @@
       "section": "General",
       "type": "int",
       "default": 40,
-      "applyMode": "restart",
-      "tooltip": "Maximum weapons per mech."
+      "applyMode": "live",
+      "tooltip": "Maximum weapons per mech.",
+      "reflectType": "CustomComponents.Control",
+      "reflectMember": "Settings.MaxWeaponCount"
     },
     {
       "key": "NoLootCTDestroyed",
@@ -27,8 +29,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Deny salvage when Center Torso is destroyed."
+      "applyMode": "nextLoad",
+      "tooltip": "Deny salvage when Center Torso is destroyed.",
+      "reflectType": "CustomComponents.Control",
+      "reflectMember": "Settings.NoLootCTDestroyed"
     },
     {
       "key": "SalvageUnrecoveredMech",
@@ -36,8 +40,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow salvaging destroyed player mechs."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow salvaging destroyed player mechs.",
+      "reflectType": "CustomComponents.Control",
+      "reflectMember": "Settings.SalvageUnrecoveredMech"
     }
   ]
 }

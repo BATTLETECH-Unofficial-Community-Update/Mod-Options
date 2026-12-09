@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Automatically manage activatable equipment based on heat level."
+      "applyMode": "live",
+      "tooltip": "Automatically manage activatable equipment based on heat level.",
+      "reflectType": "CustomActivatableEquipment.Core",
+      "reflectMember": "Settings.StartupByHeatControl"
     },
     {
       "key": "StoodUpPilotingRoll",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Require a piloting check when standing up with active leg equipment."
+      "applyMode": "live",
+      "tooltip": "Require a piloting check when standing up with active leg equipment.",
+      "reflectType": "CustomActivatableEquipment.Core",
+      "reflectMember": "Settings.StoodUpPilotingRoll"
     },
     {
       "key": "ToolTipWarningFailChance",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "float",
       "default": 0.2,
-      "applyMode": "restart",
-      "tooltip": "Failure chance threshold for warning color."
+      "applyMode": "live",
+      "tooltip": "Failure chance threshold for warning color.",
+      "reflectType": "CustomActivatableEquipment.Core",
+      "reflectMember": "Settings.ToolTipWarningFailChance"
     },
     {
       "key": "ToolTipAlertFailChance",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "float",
       "default": 0.4,
-      "applyMode": "restart",
-      "tooltip": "Failure chance threshold for alert color."
+      "applyMode": "live",
+      "tooltip": "Failure chance threshold for alert color.",
+      "reflectType": "CustomActivatableEquipment.Core",
+      "reflectMember": "Settings.ToolTipAlertFailChance"
     }
   ]
 }

@@ -9,8 +9,10 @@
       "section": "General",
       "type": "string",
       "default": "#8AF257",
-      "applyMode": "restart",
-      "tooltip": "Hex color for tier-1 available XP."
+      "applyMode": "live",
+      "tooltip": "Hex color for tier-1 available XP.",
+      "reflectType": "BT_SpendThatXp.Core",
+      "reflectMember": "Settings.Level1Color"
     },
     {
       "key": "Level2Color",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "string",
       "default": "#FFFF00",
-      "applyMode": "restart",
-      "tooltip": "Hex color for tier-2 available XP."
+      "applyMode": "live",
+      "tooltip": "Hex color for tier-2 available XP.",
+      "reflectType": "BT_SpendThatXp.Core",
+      "reflectMember": "Settings.Level2Color"
     },
     {
       "key": "Level3Color",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "string",
       "default": "#FFA3A3",
-      "applyMode": "restart",
-      "tooltip": "Hex color for tier-3 available XP."
+      "applyMode": "live",
+      "tooltip": "Hex color for tier-3 available XP.",
+      "reflectType": "BT_SpendThatXp.Core",
+      "reflectMember": "Settings.Level3Color"
     }
   ]
 }

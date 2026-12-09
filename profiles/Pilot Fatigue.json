@@ -9,8 +9,10 @@
       "section": "General",
       "type": "int",
       "default": 6,
-      "applyMode": "restart",
-      "tooltip": "Base fatigue days after a drop."
+      "applyMode": "nextLoad",
+      "tooltip": "Base fatigue days after a drop.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.FatigueTimeStart"
     },
     {
       "key": "FatigueMinimum",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "int",
       "default": 1,
-      "applyMode": "restart",
-      "tooltip": "Minimum fatigue days."
+      "applyMode": "nextLoad",
+      "tooltip": "Minimum fatigue days.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.FatigueMinimum"
     },
     {
       "key": "MaximumFatigueTime",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "int",
       "default": 14,
-      "applyMode": "restart",
-      "tooltip": "Maximum fatigue days."
+      "applyMode": "nextLoad",
+      "tooltip": "Maximum fatigue days.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.MaximumFatigueTime"
     },
     {
       "key": "InjuriesHurt",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Injuries add extra fatigue."
+      "applyMode": "live",
+      "tooltip": "Injuries add extra fatigue.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.InjuriesHurt"
     },
     {
       "key": "QuirksEnabled",
@@ -45,8 +53,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply pilot quirks (e.g. Athletic) to fatigue."
+      "applyMode": "nextLoad",
+      "tooltip": "Apply pilot quirks (e.g. Athletic) to fatigue.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.QuirksEnabled"
     },
     {
       "key": "FatigueReducesResolve",
@@ -54,8 +64,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Fatigued pilots lower starting resolve."
+      "applyMode": "live",
+      "tooltip": "Fatigued pilots lower starting resolve.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.FatigueReducesResolve"
     },
     {
       "key": "FatigueReducesSkills",
@@ -63,8 +75,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Fatigued pilots suffer skill penalties."
+      "applyMode": "live",
+      "tooltip": "Fatigued pilots suffer skill penalties.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.FatigueReducesSkills"
     },
     {
       "key": "FatigueCausesLowSpirits",
@@ -72,8 +86,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Dropping fatigued pilots can cause Low Spirits."
+      "applyMode": "live",
+      "tooltip": "Dropping fatigued pilots can cause Low Spirits.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.FatigueCausesLowSpirits"
     },
     {
       "key": "LightInjuriesOn",
@@ -81,8 +97,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable light injuries."
+      "applyMode": "nextLoad",
+      "tooltip": "Enable light injuries.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.LightInjuriesOn"
     },
     {
       "key": "ArgoUpgradeReduction",
@@ -90,8 +108,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Argo medical/rec upgrades reduce fatigue."
+      "applyMode": "nextLoad",
+      "tooltip": "Argo medical/rec upgrades reduce fatigue.",
+      "reflectType": "Pilot_Fatigue.Pre_Control",
+      "reflectMember": "settings.ArgoUpgradeReduction"
     }
   ]
 }

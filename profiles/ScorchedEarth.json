@@ -9,8 +9,10 @@
       "section": "General",
       "type": "int",
       "default": 1000,
-      "applyMode": "restart",
-      "tooltip": "Maximum persistent battle decals on terrain."
+      "applyMode": "live",
+      "tooltip": "Maximum persistent battle decals on terrain.",
+      "reflectType": "ScorchedEarth.ScorchedEarth",
+      "reflectMember": "modSettings.MaxDecals"
     },
     {
       "key": "SaveState",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Persist decals in saves."
+      "applyMode": "nextLoad",
+      "tooltip": "Persist decals in saves.",
+      "reflectType": "ScorchedEarth.ScorchedEarth",
+      "reflectMember": "modSettings.SaveState"
     },
     {
       "key": "FootstepScale",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "int",
       "default": 1,
-      "applyMode": "restart",
-      "tooltip": "Scale of mech footstep decals."
+      "applyMode": "live",
+      "tooltip": "Scale of mech footstep decals.",
+      "reflectType": "ScorchedEarth.ScorchedEarth",
+      "reflectMember": "modSettings.FootstepScale"
     }
   ]
 }

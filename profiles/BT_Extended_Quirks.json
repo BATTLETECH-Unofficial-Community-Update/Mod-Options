@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show BEX:T role bonuses in MechLab."
+      "applyMode": "live",
+      "tooltip": "Show BEX:T role bonuses in MechLab.",
+      "reflectType": "Quirks.MechQuirks",
+      "reflectMember": "modSettings.ShowBEXTRoleEffectsInMechLab"
     },
     {
       "key": "ClansDifficultToMaint",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply extra maintenance difficulty to Clan mechs."
+      "applyMode": "live",
+      "tooltip": "Apply extra maintenance difficulty to Clan mechs.",
+      "reflectType": "Quirks.MechQuirks",
+      "reflectMember": "modSettings.ClansDifficultToMaint"
     },
     {
       "key": "ClansNonStandard",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply non-standard parts cost modifier to Clan mechs."
+      "applyMode": "live",
+      "tooltip": "Apply non-standard parts cost modifier to Clan mechs.",
+      "reflectType": "Quirks.MechQuirks",
+      "reflectMember": "modSettings.ClansNonStandard"
     },
     {
       "key": "YourModHasWalkHeat",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Account for movement heat in quirks/UI."
+      "applyMode": "live",
+      "tooltip": "Account for movement heat in quirks/UI.",
+      "reflectType": "Quirks.MechQuirks",
+      "reflectMember": "modSettings.YourModHasWalkHeat"
     },
     {
       "key": "RepairScalingOverSixtyT",
@@ -45,8 +53,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Scale repair time for mechs over 60 tons."
+      "applyMode": "live",
+      "tooltip": "Scale repair time for mechs over 60 tons.",
+      "reflectType": "Quirks.MechQuirks",
+      "reflectMember": "modSettings.RepairScalingOverSixtyT"
     },
     {
       "key": "ExtraTonnageRepairScaling",
@@ -54,8 +64,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply additional repair time scaling for heavy/assault tonnage."
+      "applyMode": "live",
+      "tooltip": "Apply additional repair time scaling for heavy/assault tonnage.",
+      "reflectType": "Quirks.MechQuirks",
+      "reflectMember": "modSettings.ExtraTonnageRepairScaling"
     },
     {
       "key": "RepairDivisor",
@@ -63,8 +75,10 @@
       "section": "General",
       "type": "float",
       "default": 6.0,
-      "applyMode": "restart",
-      "tooltip": "Divisor for tonnage-based repair time scaling."
+      "applyMode": "live",
+      "tooltip": "Divisor for tonnage-based repair time scaling.",
+      "reflectType": "Quirks.MechQuirks",
+      "reflectMember": "modSettings.RepairDivisor"
     }
   ]
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
@@ -12,6 +13,7 @@ namespace ModOptions
         {
             public int SavedCount;
             public int LiveAppliedCount;
+            public int NextLoadAppliedCount;
             public int RestartRequiredCount;
         }
 
@@ -43,9 +45,14 @@ namespace ModOptions
                     && TrySetMemberValue(opt.ReflectType, opt.ReflectMember, val);
 
                 if (callbackInvoked || reflected)
-                    summary.LiveAppliedCount++;
+                {
+                    if (opt.ApplyMode == ApplyMode.NextLoad) summary.NextLoadAppliedCount++;
+                    else summary.LiveAppliedCount++;
+                }
                 else
+                {
                     summary.RestartRequiredCount++;
+                }
             }
 
             return summary;
@@ -93,32 +100,72 @@ namespace ModOptions
 
         private static object GetMember(Type type, object instance, string name)
         {
-            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | (instance == null ? BindingFlags.Static : BindingFlags.Instance);
-            FieldInfo fi = type.GetField(name, flags);
-            if (fi != null) return fi.GetValue(instance);
-            PropertyInfo pi = type.GetProperty(name, flags);
-            if (pi != null && pi.CanRead) return pi.GetValue(instance, null);
+            var dict = instance as IDictionary;
+            if (dict != null)
+            {
+                object k = ConvertDictionaryKey(dict.GetType(), name);
+                return dict.Contains(k) ? dict[k] : null;
+            }
+
+            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly
+                | (instance == null ? BindingFlags.Static : BindingFlags.Instance);
+            for (Type cur = type; cur != null; cur = cur.BaseType)
+            {
+                FieldInfo fi = cur.GetField(name, flags);
+                if (fi != null) return fi.GetValue(instance);
+                PropertyInfo pi = cur.GetProperty(name, flags);
+                if (pi != null && pi.CanRead) return pi.GetValue(instance, null);
+            }
             return null;
         }
 
         private static bool SetMember(Type type, object instance, string name, object rawValue)
         {
-            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | (instance == null ? BindingFlags.Static : BindingFlags.Instance);
-            FieldInfo fi = type.GetField(name, flags);
-            if (fi != null)
+            var dict = instance as IDictionary;
+            if (dict != null)
             {
-                object converted = ConvertForTarget(rawValue, fi.FieldType);
-                fi.SetValue(instance, converted);
+                Type[] kv = GetDictionaryTypes(dict.GetType());
+                object k = kv != null && kv[0] != typeof(object) ? ConvertForTarget(name, kv[0]) : name;
+                object v = kv != null && kv[1] != typeof(object) ? ConvertForTarget(rawValue, kv[1]) : rawValue;
+                dict[k] = v;
                 return true;
             }
-            PropertyInfo pi = type.GetProperty(name, flags);
-            if (pi != null && pi.CanWrite)
+
+            BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly
+                | (instance == null ? BindingFlags.Static : BindingFlags.Instance);
+            for (Type cur = type; cur != null; cur = cur.BaseType)
             {
-                object converted = ConvertForTarget(rawValue, pi.PropertyType);
-                pi.SetValue(instance, converted, null);
-                return true;
+                FieldInfo fi = cur.GetField(name, flags);
+                if (fi != null)
+                {
+                    fi.SetValue(instance, ConvertForTarget(rawValue, fi.FieldType));
+                    return true;
+                }
+                PropertyInfo pi = cur.GetProperty(name, flags);
+                if (pi != null && pi.CanWrite)
+                {
+                    pi.SetValue(instance, ConvertForTarget(rawValue, pi.PropertyType), null);
+                    return true;
+                }
             }
             return false;
+        }
+
+        private static object ConvertDictionaryKey(Type dictType, string key)
+        {
+            Type[] kv = GetDictionaryTypes(dictType);
+            return kv != null && kv[0] != typeof(object) ? ConvertForTarget(key, kv[0]) : key;
+        }
+
+        private static Type[] GetDictionaryTypes(Type dictType)
+        {
+            Type[] ifaces = dictType.GetInterfaces();
+            for (int i = 0; i < ifaces.Length; i++)
+            {
+                if (ifaces[i].IsGenericType && ifaces[i].GetGenericTypeDefinition() == typeof(IDictionary<,>))
+                    return ifaces[i].GetGenericArguments();
+            }
+            return null;
         }
 
         private static object ConvertForTarget(object raw, Type targetType)

@@ -18,8 +18,10 @@
       "section": "General",
       "type": "float",
       "default": 0.03,
-      "applyMode": "restart",
-      "tooltip": "Scroll speed for the timeline news ticker."
+      "applyMode": "live",
+      "tooltip": "Scroll speed for the timeline news ticker.",
+      "reflectType": "Timeline.Main",
+      "reflectMember": "Settings.ScrollerSpeed"
     },
     {
       "key": "ReadTimeFactor",
@@ -27,8 +29,10 @@
       "section": "General",
       "type": "float",
       "default": 0.4,
-      "applyMode": "restart",
-      "tooltip": "Reading duration multiplier for timeline entries."
+      "applyMode": "live",
+      "tooltip": "Reading duration multiplier for timeline entries.",
+      "reflectType": "Timeline.Main",
+      "reflectMember": "Settings.ReadTimeFactor"
     }
   ]
 }

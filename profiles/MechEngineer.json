@@ -18,8 +18,10 @@
       "section": "ArmorMaximizer",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Strip armor before maximizing."
+      "applyMode": "live",
+      "tooltip": "Strip armor before maximizing.",
+      "reflectType": "MechEngineer.Control",
+      "reflectMember": "Settings.ArmorMaximizer.StripBeforeMax"
     },
     {
       "key": "ComponentExplosions.Enabled",
@@ -63,8 +65,10 @@
       "section": "MechLabSlots",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Hide the MechLab help overlay button."
+      "applyMode": "live",
+      "tooltip": "Hide the MechLab help overlay button.",
+      "reflectType": "MechEngineer.Control",
+      "reflectMember": "Settings.MechLabSlots.HideHelpButton"
     },
     {
       "key": "MechLabSlots.HideECMButton",
@@ -72,8 +76,10 @@
       "section": "MechLabSlots",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Hide the ECM quick-info button in MechLab."
+      "applyMode": "live",
+      "tooltip": "Hide the ECM quick-info button in MechLab.",
+      "reflectType": "MechEngineer.Control",
+      "reflectMember": "Settings.MechLabSlots.HideECMButton"
     },
     {
       "key": "OverrideTonnage.UnderweightWarningThreshold",
@@ -81,8 +87,10 @@
       "section": "OverrideTonnage",
       "type": "float",
       "default": 0.5,
-      "applyMode": "restart",
-      "tooltip": "Tons underweight before showing MechLab warning."
+      "applyMode": "live",
+      "tooltip": "Tons underweight before showing MechLab warning.",
+      "reflectType": "MechEngineer.Control",
+      "reflectMember": "Settings.OverrideTonnage.UnderweightWarningThreshold"
     }
   ]
 }

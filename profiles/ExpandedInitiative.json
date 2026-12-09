@@ -9,8 +9,10 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 3,
-      "applyMode": "restart",
-      "tooltip": "Initiative phase number for Light turrets."
+      "applyMode": "nextLoad",
+      "tooltip": "Initiative phase number for Light turrets.",
+      "reflectType": "ExpandedInitiative.Mod",
+      "reflectMember": "Config.TurretPhases.UnitLight"
     },
     {
       "key": "TurretPhases.UnitMedium",
@@ -18,8 +20,10 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 5,
-      "applyMode": "restart",
-      "tooltip": "Initiative phase number for Medium turrets."
+      "applyMode": "nextLoad",
+      "tooltip": "Initiative phase number for Medium turrets.",
+      "reflectType": "ExpandedInitiative.Mod",
+      "reflectMember": "Config.TurretPhases.UnitMedium"
     },
     {
       "key": "TurretPhases.UnitHeavy",
@@ -27,8 +31,10 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 7,
-      "applyMode": "restart",
-      "tooltip": "Initiative phase number for Heavy turrets."
+      "applyMode": "nextLoad",
+      "tooltip": "Initiative phase number for Heavy turrets.",
+      "reflectType": "ExpandedInitiative.Mod",
+      "reflectMember": "Config.TurretPhases.UnitHeavy"
     },
     {
       "key": "TurretPhases.UnitNone",
@@ -36,8 +42,10 @@
       "section": "TurretPhases",
       "type": "int",
       "default": 9,
-      "applyMode": "restart",
-      "tooltip": "Fallback initiative phase for unclassified turrets."
+      "applyMode": "nextLoad",
+      "tooltip": "Fallback initiative phase for unclassified turrets.",
+      "reflectType": "ExpandedInitiative.Mod",
+      "reflectMember": "Config.TurretPhases.UnitNone"
     }
   ]
 }

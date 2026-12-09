@@ -9,8 +9,10 @@
       "section": "General",
       "type": "float",
       "default": 1.5,
-      "applyMode": "restart",
-      "tooltip": "Speed multiplier for all combat units (1.0 = vanilla)."
+      "applyMode": "live",
+      "tooltip": "Speed multiplier for all combat units (1.0 = vanilla).",
+      "reflectType": "MoveFaster.MoveFaster",
+      "reflectMember": "Settings.SpeedMultiplierSetting"
     }
   ]
 }

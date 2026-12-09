@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Display roll numbers in command ability floaties."
+      "applyMode": "live",
+      "tooltip": "Display roll numbers in command ability floaties.",
+      "reflectType": "CommandAbilities.Main",
+      "reflectMember": "Settings.ShowRollNumbers"
     },
     {
       "key": "BarksEnabled",
@@ -27,8 +29,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow AI commanders to use command abilities."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow AI commanders to use command abilities.",
+      "reflectType": "CommandAbilities.Main",
+      "reflectMember": "Settings.GrantToAI"
     },
     {
       "key": "SharedPriorityOrderCooldown",
@@ -36,8 +40,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Share cooldown across Priority Target and Priority Move orders."
+      "applyMode": "live",
+      "tooltip": "Share cooldown across Priority Target and Priority Move orders.",
+      "reflectType": "CommandAbilities.Main",
+      "reflectMember": "Settings.SharedPriorityOrderCooldown"
     },
     {
       "key": "SharedPriorityOrderCooldownRounds",
@@ -45,8 +51,10 @@
       "section": "General",
       "type": "int",
       "default": 4,
-      "applyMode": "restart",
-      "tooltip": "Rounds for the shared Priority Order cooldown."
+      "applyMode": "live",
+      "tooltip": "Rounds for the shared Priority Order cooldown.",
+      "reflectType": "CommandAbilities.Main",
+      "reflectMember": "Settings.SharedPriorityOrderCooldownRounds"
     },
     {
       "key": "PriorityTarget.CooldownRounds",
@@ -99,8 +107,10 @@
       "section": "Intimidation",
       "type": "int",
       "default": 20,
-      "applyMode": "restart",
-      "tooltip": "Resolve cost to activate Intimidation."
+      "applyMode": "live",
+      "tooltip": "Resolve cost to activate Intimidation.",
+      "reflectType": "CommandAbilities.Main",
+      "reflectMember": "Settings.Intimidation.ResolveCost"
     },
     {
       "key": "Intimidation.AllowPlayerTargets",
@@ -108,8 +118,10 @@
       "section": "Intimidation",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow Intimidation to target player-controlled units."
+      "applyMode": "live",
+      "tooltip": "Allow Intimidation to target player-controlled units.",
+      "reflectType": "CommandAbilities.Main",
+      "reflectMember": "Settings.Intimidation.AllowPlayerTargets"
     }
   ]
 }

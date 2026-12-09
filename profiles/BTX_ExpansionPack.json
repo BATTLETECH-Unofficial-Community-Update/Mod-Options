@@ -81,8 +81,10 @@
       "section": "UI.Battle",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show the standard variant tag on vehicle nameplates in combat."
+      "applyMode": "live",
+      "tooltip": "Show the standard variant tag on vehicle nameplates in combat.",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.Battle.ShowStandardVehicleVariant"
     },
     {
       "key": "UI.ContractIntel.IntelShowTarget",
@@ -90,8 +92,10 @@
       "section": "UI.ContractIntel",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show target intel on contract screen."
+      "applyMode": "nextLoad",
+      "tooltip": "Show target intel on contract screen.",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.ContractIntel.IntelShowTarget"
     },
     {
       "key": "UI.ContractIntel.IntelShowVariant",
@@ -99,8 +103,10 @@
       "section": "UI.ContractIntel",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show unit variants on contract screen."
+      "applyMode": "nextLoad",
+      "tooltip": "Show unit variants on contract screen.",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.ContractIntel.IntelShowVariant"
     },
     {
       "key": "UI.MechTooltips.UseDefaultColors",
@@ -108,8 +114,10 @@
       "section": "UI.MechTooltips",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Use vanilla tooltip colors instead of expansion pack colors."
+      "applyMode": "live",
+      "tooltip": "Use vanilla tooltip colors instead of expansion pack colors.",
+      "reflectType": "BTX_ExpansionPack.Main",
+      "reflectMember": "Settings.UI.MechTooltips.UseDefaultColors"
     }
   ]
 }

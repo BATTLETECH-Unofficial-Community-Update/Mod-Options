@@ -54,8 +54,10 @@
       "section": "affinitySettings",
       "type": "int",
       "default": 3,
-      "applyMode": "restart",
-      "tooltip": "Missions without piloting a chassis before affinity decays."
+      "applyMode": "live",
+      "tooltip": "Missions without piloting a chassis before affinity decays.",
+      "reflectType": "MechAffinity.Main",
+      "reflectMember": "settings.affinitySettings.missionsBeforeDecay"
     },
     {
       "key": "affinitySettings.removeAffinityAfter",
@@ -63,8 +65,10 @@
       "section": "affinitySettings",
       "type": "int",
       "default": 13,
-      "applyMode": "restart",
-      "tooltip": "Threshold for removing stale affinity."
+      "applyMode": "live",
+      "tooltip": "Threshold for removing stale affinity.",
+      "reflectType": "MechAffinity.Main",
+      "reflectMember": "settings.affinitySettings.removeAffinityAfter"
     },
     {
       "key": "affinitySettings.maxAffinityPoints",
@@ -72,8 +76,10 @@
       "section": "affinitySettings",
       "type": "int",
       "default": 18,
-      "applyMode": "restart",
-      "tooltip": "Maximum affinity points earned per chassis."
+      "applyMode": "live",
+      "tooltip": "Maximum affinity points earned per chassis.",
+      "reflectType": "MechAffinity.Main",
+      "reflectMember": "settings.affinitySettings.maxAffinityPoints"
     },
     {
       "key": "affinitySettings.showDescriptionsOnChassis",
@@ -90,8 +96,10 @@
       "section": "affinitySettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "List all chassis affinities on the pilot dossier."
+      "applyMode": "live",
+      "tooltip": "List all chassis affinities on the pilot dossier.",
+      "reflectType": "MechAffinity.Main",
+      "reflectMember": "settings.affinitySettings.showAllPilotAffinities"
     },
     {
       "key": "affinitySettings.topAffinitiesInTooltipCount",
@@ -99,8 +107,10 @@
       "section": "affinitySettings",
       "type": "int",
       "default": 3,
-      "applyMode": "restart",
-      "tooltip": "Number of top chassis affinities shown in pilot tooltips."
+      "applyMode": "live",
+      "tooltip": "Number of top chassis affinities shown in pilot tooltips.",
+      "reflectType": "MechAffinity.Main",
+      "reflectMember": "settings.affinitySettings.topAffinitiesInTooltipCount"
     },
     {
       "key": "affinitySettings.showQuirks",
@@ -108,8 +118,10 @@
       "section": "affinitySettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Display pilot quirk descriptions in UI tooltips."
+      "applyMode": "live",
+      "tooltip": "Display pilot quirk descriptions in UI tooltips.",
+      "reflectType": "MechAffinity.Main",
+      "reflectMember": "settings.affinitySettings.showQuirks"
     },
     {
       "key": "pilotUiSettings.enableAffinityColour",

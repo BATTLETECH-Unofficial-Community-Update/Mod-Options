@@ -9,8 +9,10 @@
       "section": "RandomSpawns",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Randomize player/opfor spawn locations on maps."
+      "applyMode": "nextLoad",
+      "tooltip": "Randomize player/opfor spawn locations on maps.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.RandomSpawns.Enable"
     },
     {
       "key": "RandomSpawns.EnableForFlashpoints",
@@ -18,8 +20,10 @@
       "section": "RandomSpawns",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow randomized spawns during Flashpoint contracts."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow randomized spawns during Flashpoint contracts.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.RandomSpawns.EnableForFlashpoints"
     },
     {
       "key": "HotDropProtection.Enable",
@@ -27,8 +31,10 @@
       "section": "HotDropProtection",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Grant evasion/guard when spawning near enemies."
+      "applyMode": "nextLoad",
+      "tooltip": "Grant evasion/guard when spawning near enemies.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.HotDropProtection.Enable"
     },
     {
       "key": "HotDropProtection.GuardOnHotDrop",
@@ -36,8 +42,10 @@
       "section": "HotDropProtection",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Grant Guarded (damage reduction) on hot drops."
+      "applyMode": "nextLoad",
+      "tooltip": "Grant Guarded (damage reduction) on hot drops.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.HotDropProtection.GuardOnHotDrop"
     },
     {
       "key": "HotDropProtection.EvasionPipsOnHotDrop",
@@ -45,8 +53,10 @@
       "section": "HotDropProtection",
       "type": "int",
       "default": 6,
-      "applyMode": "restart",
-      "tooltip": "Number of evasion pips granted on hot drops."
+      "applyMode": "nextLoad",
+      "tooltip": "Number of evasion pips granted on hot drops.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.HotDropProtection.EvasionPipsOnHotDrop"
     },
     {
       "key": "HotDropProtection.IncludeEnemies",
@@ -54,8 +64,10 @@
       "section": "HotDropProtection",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply hot drop protection to enemy units as well."
+      "applyMode": "nextLoad",
+      "tooltip": "Apply hot drop protection to enemy units as well.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.HotDropProtection.IncludeEnemies"
     },
     {
       "key": "AdditionalLances.Enable",
@@ -63,8 +75,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow extra ally and enemy lances in contracts."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow extra ally and enemy lances in contracts.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.Enable"
     },
     {
       "key": "AdditionalLances.EnableForFlashpoints",
@@ -72,8 +86,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow extra lances during Flashpoint contracts."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow extra lances during Flashpoint contracts.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.EnableForFlashpoints"
     },
     {
       "key": "AdditionalLances.HideObjective",
@@ -81,8 +97,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Hide the extra enemy lance objective until detected."
+      "applyMode": "nextLoad",
+      "tooltip": "Hide the extra enemy lance objective until detected.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.HideObjective"
     },
     {
       "key": "AdditionalLances.UseElites",
@@ -90,8 +108,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow elite lance compositions for extra lances."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow elite lance compositions for extra lances.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.UseElites"
     },
     {
       "key": "AdditionalLances.SkullValueMatters",
@@ -99,8 +119,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Scale extra lance spawn chance and strength with contract skulls."
+      "applyMode": "nextLoad",
+      "tooltip": "Scale extra lance spawn chance and strength with contract skulls.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.SkullValueMatters"
     },
     {
       "key": "AdditionalLances.MatchAllyLanceCountToEnemy",
@@ -108,8 +130,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Spawn matching ally lances when enemy extra lances appear."
+      "applyMode": "nextLoad",
+      "tooltip": "Spawn matching ally lances when enemy extra lances appear.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.MatchAllyLanceCountToEnemy"
     },
     {
       "key": "AdditionalLances.DisableAllies",
@@ -117,8 +141,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Disable allied reinforcement extra lances."
+      "applyMode": "nextLoad",
+      "tooltip": "Disable allied reinforcement extra lances.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.DisableAllies"
     },
     {
       "key": "AdditionalLances.DisableEnemies",
@@ -126,8 +152,10 @@
       "section": "AdditionalLances",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Disable enemy reinforcement extra lances."
+      "applyMode": "nextLoad",
+      "tooltip": "Disable enemy reinforcement extra lances.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.AdditionalLanceSettings.DisableEnemies"
     },
     {
       "key": "ExtendedLances.Enable",
@@ -135,8 +163,10 @@
       "section": "ExtendedLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow lances larger than 4 units."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow lances larger than 4 units.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.ExtendedLances.Enable"
     },
     {
       "key": "ExtendedLances.Autofill",
@@ -144,8 +174,10 @@
       "section": "ExtendedLances",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Automatically fill extended lance slots up to lance size."
+      "applyMode": "nextLoad",
+      "tooltip": "Automatically fill extended lance slots up to lance size.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.ExtendedLances.Autofill"
     },
     {
       "key": "ExtendedBoundaries.Enable",
@@ -153,8 +185,10 @@
       "section": "ExtendedBoundaries",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Expand playable map boundaries."
+      "applyMode": "nextLoad",
+      "tooltip": "Expand playable map boundaries.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.ExtendedBoundaries.Enable"
     },
     {
       "key": "ExtendedBoundaries.IncreaseBoundarySizeByPercentage",
@@ -162,8 +196,10 @@
       "section": "ExtendedBoundaries",
       "type": "float",
       "default": 0.3,
-      "applyMode": "restart",
-      "tooltip": "Fraction to expand map boundaries (e.g. 0.3 = +30%)."
+      "applyMode": "nextLoad",
+      "tooltip": "Fraction to expand map boundaries (e.g. 0.3 = +30%).",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.ExtendedBoundaries.IncreaseBoundarySizeByPercentage"
     },
     {
       "key": "DynamicWithdraw.Enable",
@@ -171,8 +207,10 @@
       "section": "DynamicWithdraw",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Create dynamic extraction zones."
+      "applyMode": "nextLoad",
+      "tooltip": "Create dynamic extraction zones.",
+      "reflectType": "MissionControl.Main",
+      "reflectMember": "Settings.DynamicWithdraw.Enable"
     }
   ]
 }

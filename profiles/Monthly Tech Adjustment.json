@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable monthly MechTech/MedTech adjustment."
+      "applyMode": "live",
+      "tooltip": "Enable monthly MechTech/MedTech adjustment.",
+      "reflectType": "MonthlyTechandMoraleAdjustment.Pre_Control",
+      "reflectMember": "Settings.AdjustTechs"
     },
     {
       "key": "MechTechScale",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "int",
       "default": 1000,
-      "applyMode": "restart",
-      "tooltip": "Scale factor applied to monthly MechTech adjustments."
+      "applyMode": "live",
+      "tooltip": "Scale factor applied to monthly MechTech adjustments.",
+      "reflectType": "MonthlyTechandMoraleAdjustment.Pre_Control",
+      "reflectMember": "Settings.MechTechScale"
     },
     {
       "key": "QuirksEnabled",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Include pilot quirks in monthly tech/morale adjustments."
+      "applyMode": "live",
+      "tooltip": "Include pilot quirks in monthly tech/morale adjustments.",
+      "reflectType": "MonthlyTechandMoraleAdjustment.Pre_Control",
+      "reflectMember": "Settings.QuirksEnabled"
     },
     {
       "key": "FontSize",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "int",
       "default": 14,
-      "applyMode": "restart",
-      "tooltip": "Font size for monthly adjustment summary text."
+      "applyMode": "live",
+      "tooltip": "Font size for monthly adjustment summary text.",
+      "reflectType": "MonthlyTechandMoraleAdjustment.Pre_Control",
+      "reflectMember": "Settings.fontsize"
     }
   ]
 }

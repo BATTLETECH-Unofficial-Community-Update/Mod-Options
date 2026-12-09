@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow torso/head destruction to be lethal."
+      "applyMode": "live",
+      "tooltip": "Allow torso/head destruction to be lethal.",
+      "reflectType": "TisButAScratch.ModInit",
+      "reflectMember": "modSettings.enableLethalTorsoHead"
     },
     {
       "key": "debilIncapacitates",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Debilitating injuries incapacitate the pilot."
+      "applyMode": "live",
+      "tooltip": "Debilitating injuries incapacitate the pilot.",
+      "reflectType": "TisButAScratch.ModInit",
+      "reflectMember": "modSettings.debilIncapacitates"
     },
     {
       "key": "BleedingOutLethal",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Bleedout timers can kill incapacitated pilots."
+      "applyMode": "live",
+      "tooltip": "Bleedout timers can kill incapacitated pilots.",
+      "reflectType": "TisButAScratch.ModInit",
+      "reflectMember": "modSettings.BleedingOutLethal"
     },
     {
       "key": "enableInternalDmgInjuries",
@@ -45,8 +51,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Gradually heal severe injuries over time."
+      "applyMode": "live",
+      "tooltip": "Gradually heal severe injuries over time.",
+      "reflectType": "TisButAScratch.ModInit",
+      "reflectMember": "modSettings.timeHealsAllWounds"
     },
     {
       "key": "injuryHealTimeMultiplier",
@@ -63,8 +71,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Disable TBAS injuries for Battle Armor troopers."
+      "applyMode": "live",
+      "tooltip": "Disable TBAS injuries for Battle Armor troopers.",
+      "reflectType": "TisButAScratch.ModInit",
+      "reflectMember": "modSettings.disableTBASTroopers"
     },
     {
       "key": "UseBleedingEffects",
@@ -72,8 +82,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable active bleeding effects in combat."
+      "applyMode": "live",
+      "tooltip": "Enable active bleeding effects in combat.",
+      "reflectType": "TisButAScratch.ModInit",
+      "reflectMember": "modSettings.UseBleedingEffects"
     },
     {
       "key": "CanIntentionallyHotBunk",

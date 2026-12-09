@@ -9,8 +9,10 @@
       "section": "Ambush",
       "type": "int",
       "default": 2,
-      "applyMode": "restart",
-      "tooltip": "Maximum urban ambushes per mission."
+      "applyMode": "live",
+      "tooltip": "Maximum urban ambushes per mission.",
+      "reflectType": "ConcreteJungle.Mod",
+      "reflectMember": "Config.Ambush.MaxPerMap"
     },
     {
       "key": "Ambush.BaseChance",
@@ -18,8 +20,10 @@
       "section": "Ambush",
       "type": "float",
       "default": 0.45,
-      "applyMode": "restart",
-      "tooltip": "Base ambush trigger probability."
+      "applyMode": "live",
+      "tooltip": "Base ambush trigger probability.",
+      "reflectType": "ConcreteJungle.Mod",
+      "reflectMember": "Config.Ambush.BaseChance"
     },
     {
       "key": "Devastation.Enabled",
@@ -27,8 +31,10 @@
       "section": "Devastation",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Pre-damage urban maps before combat."
+      "applyMode": "live",
+      "tooltip": "Pre-damage urban maps before combat.",
+      "reflectType": "ConcreteJungle.Mod",
+      "reflectMember": "Config.Devastation.Enabled"
     },
     {
       "key": "ExplosionAmbush.Enabled",
@@ -36,8 +42,10 @@
       "section": "ExplosionAmbush",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Enable IED explosion ambushes."
+      "applyMode": "live",
+      "tooltip": "Enable IED explosion ambushes.",
+      "reflectType": "ConcreteJungle.Mod",
+      "reflectMember": "Config.ExplosionAmbush.Enabled"
     },
     {
       "key": "InfantryAmbush.Enabled",
@@ -45,8 +53,10 @@
       "section": "InfantryAmbush",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable infantry building ambushes."
+      "applyMode": "live",
+      "tooltip": "Enable infantry building ambushes.",
+      "reflectType": "ConcreteJungle.Mod",
+      "reflectMember": "Config.InfantryAmbush.Enabled"
     },
     {
       "key": "MechAmbush.Enabled",
@@ -54,8 +64,10 @@
       "section": "MechAmbush",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable mech urban ambushes."
+      "applyMode": "live",
+      "tooltip": "Enable mech urban ambushes.",
+      "reflectType": "ConcreteJungle.Mod",
+      "reflectMember": "Config.MechAmbush.Enabled"
     },
     {
       "key": "VehicleAmbush.Enabled",
@@ -63,8 +75,10 @@
       "section": "VehicleAmbush",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable vehicle urban ambushes."
+      "applyMode": "live",
+      "tooltip": "Enable vehicle urban ambushes.",
+      "reflectType": "ConcreteJungle.Mod",
+      "reflectMember": "Config.VehicleAmbush.Enabled"
     }
   ]
 }

@@ -18,8 +18,10 @@
       "section": "TagManager",
       "type": "int",
       "default": 10000,
-      "applyMode": "restart",
-      "tooltip": "Warn when loading more than this many mechs."
+      "applyMode": "live",
+      "tooltip": "Warn when loading more than this many mechs.",
+      "reflectType": "CustomFilters.Control",
+      "reflectMember": "MainSettings.TagManager.SkirmishOverloadWarningCount"
     }
   ]
 }

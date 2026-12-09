@@ -672,6 +672,7 @@ namespace ModOptions
                 _pendingEdits.Clear();
                 string msg = "Saved " + summary.SavedCount + " setting(s).";
                 if (summary.LiveAppliedCount > 0) msg += " Applied live: " + summary.LiveAppliedCount + ".";
+                if (summary.NextLoadAppliedCount > 0) msg += " Next load/mission: " + summary.NextLoadAppliedCount + ".";
                 if (summary.RestartRequiredCount > 0) msg += " Restart required for " + summary.RestartRequiredCount + " setting(s).";
                 SetStatus(msg, false);
             }

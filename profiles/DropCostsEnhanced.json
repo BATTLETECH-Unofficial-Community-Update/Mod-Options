@@ -18,8 +18,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Charge C-bills for expended ammunition."
+      "applyMode": "live",
+      "tooltip": "Charge C-bills for expended ammunition.",
+      "reflectType": "DropCostsEnhanced.DCECore",
+      "reflectMember": "settings.enableAmmoCosts"
     },
     {
       "key": "enableHeatCosts",
@@ -27,8 +29,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Charge C-bills for heat wear."
+      "applyMode": "live",
+      "tooltip": "Charge C-bills for heat wear.",
+      "reflectType": "DropCostsEnhanced.DCECore",
+      "reflectMember": "settings.enableHeatCosts"
     },
     {
       "key": "costFactor",
@@ -36,8 +40,10 @@
       "section": "General",
       "type": "float",
       "default": 0.002,
-      "applyMode": "restart",
-      "tooltip": "Multiplier for mech C-bill value drop costs."
+      "applyMode": "live",
+      "tooltip": "Multiplier for mech C-bill value drop costs.",
+      "reflectType": "DropCostsEnhanced.DCECore",
+      "reflectMember": "settings.costFactor"
     },
     {
       "key": "useCostByTons",
@@ -45,8 +51,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Charge flat C-bills per ton instead of value factor."
+      "applyMode": "live",
+      "tooltip": "Charge flat C-bills per ton instead of value factor.",
+      "reflectType": "DropCostsEnhanced.DCECore",
+      "reflectMember": "settings.useCostByTons"
     },
     {
       "key": "dropCostPerTon",
@@ -54,8 +62,10 @@
       "section": "General",
       "type": "int",
       "default": 500,
-      "applyMode": "restart",
-      "tooltip": "Flat C-bills charged per drop ton when Use Cost By Tons is enabled."
+      "applyMode": "live",
+      "tooltip": "Flat C-bills charged per drop ton when Use Cost By Tons is enabled.",
+      "reflectType": "DropCostsEnhanced.DCECore",
+      "reflectMember": "settings.dropCostPerTon"
     },
     {
       "key": "roundToNearist",
@@ -63,8 +73,10 @@
       "section": "General",
       "type": "int",
       "default": 10000,
-      "applyMode": "restart",
-      "tooltip": "Round calculated drop costs to the nearest C-bill increment."
+      "applyMode": "live",
+      "tooltip": "Round calculated drop costs to the nearest C-bill increment.",
+      "reflectType": "DropCostsEnhanced.DCECore",
+      "reflectMember": "settings.roundToNearist"
     }
   ]
 }

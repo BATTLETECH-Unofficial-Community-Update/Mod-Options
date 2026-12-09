@@ -9,8 +9,10 @@
       "section": "General",
       "type": "float",
       "default": 0.7,
-      "applyMode": "restart",
-      "tooltip": "Base chance to recover ejected pilots."
+      "applyMode": "live",
+      "tooltip": "Base chance to recover ejected pilots.",
+      "reflectType": "SearchAndRescue.ModInit",
+      "reflectMember": "modSettings.BasePilotRecoveryChance"
     },
     {
       "key": "FriendlyTerritoryRecoveryMult",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "float",
       "default": 1.0,
-      "applyMode": "restart",
-      "tooltip": "Multiplier on pilot recovery chance in friendly-controlled territory."
+      "applyMode": "live",
+      "tooltip": "Multiplier on pilot recovery chance in friendly-controlled territory.",
+      "reflectType": "SearchAndRescue.ModInit",
+      "reflectMember": "modSettings.FriendlyTerritoryRecoveryMult"
     },
     {
       "key": "InjureOnEjectChance",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "int",
       "default": 0,
-      "applyMode": "restart",
-      "tooltip": "Chance to injure pilot upon ejection."
+      "applyMode": "live",
+      "tooltip": "Chance to injure pilot upon ejection.",
+      "reflectType": "SearchAndRescue.ModInit",
+      "reflectMember": "modSettings.InjureOnEjectChance"
     },
     {
       "key": "InjureIgnoreBonusHealth",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Ignore bonus health when rolling ejection injury severity."
+      "applyMode": "live",
+      "tooltip": "Ignore bonus health when rolling ejection injury severity.",
+      "reflectType": "SearchAndRescue.ModInit",
+      "reflectMember": "modSettings.InjureIgnoreBonusHealth"
     }
   ]
 }

@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Integrate FieldRepairs with TisButAScratch."
+      "applyMode": "live",
+      "tooltip": "Integrate FieldRepairs with TisButAScratch.",
+      "reflectType": "FieldRepairs.Mod",
+      "reflectMember": "Config.EnableTBAS_Injuries"
     },
     {
       "key": "DisableInjuriesForTroopers",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Skip field-repair injuries on Battle Armor troopers."
+      "applyMode": "live",
+      "tooltip": "Skip field-repair injuries on Battle Armor troopers.",
+      "reflectType": "FieldRepairs.Mod",
+      "reflectMember": "Config.DisableInjuriesForTroopers"
     }
   ]
 }

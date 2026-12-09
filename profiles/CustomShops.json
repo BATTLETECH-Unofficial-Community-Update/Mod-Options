@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Prevent faction reputation discounts from reducing loan repayments."
+      "applyMode": "live",
+      "tooltip": "Prevent faction reputation discounts from reducing loan repayments.",
+      "reflectType": "CustomShops.Control",
+      "reflectMember": "Settings.NoDiscountOnLoan"
     },
     {
       "key": "AllowMultiSell",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable bulk selling in stores."
+      "applyMode": "live",
+      "tooltip": "Enable bulk selling in stores.",
+      "reflectType": "CustomShops.Control",
+      "reflectMember": "Settings.AllowMultiSell"
     },
     {
       "key": "AllowMultiBuy",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable bulk buying in stores."
+      "applyMode": "live",
+      "tooltip": "Enable bulk buying in stores.",
+      "reflectType": "CustomShops.Control",
+      "reflectMember": "Settings.AllowMultiBuy"
     }
   ]
 }

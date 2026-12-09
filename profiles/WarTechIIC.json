@@ -9,8 +9,10 @@
       "section": "General",
       "type": "float",
       "default": 0.15,
-      "applyMode": "restart",
-      "tooltip": "Daily chance of major faction attacks."
+      "applyMode": "live",
+      "tooltip": "Daily chance of major faction attacks.",
+      "reflectType": "WarTechIIC.WIIC",
+      "reflectMember": "settings.dailyAttackChance"
     },
     {
       "key": "dailyRaidChance",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "float",
       "default": 0.15,
-      "applyMode": "restart",
-      "tooltip": "Daily chance of faction raids."
+      "applyMode": "live",
+      "tooltip": "Daily chance of faction raids.",
+      "reflectType": "WarTechIIC.WIIC",
+      "reflectMember": "settings.dailyRaidChance"
     },
     {
       "key": "limitTargetsToFactionEnemies",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Restrict attacks to canonical enemy factions."
+      "applyMode": "live",
+      "tooltip": "Restrict attacks to canonical enemy factions.",
+      "reflectType": "WarTechIIC.WIIC",
+      "reflectMember": "settings.limitTargetsToFactionEnemies"
     },
     {
       "key": "raidStrengthMultiplier",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "float",
       "default": 0.75,
-      "applyMode": "restart",
-      "tooltip": "Strength multiplier for raid forces."
+      "applyMode": "live",
+      "tooltip": "Strength multiplier for raid forces.",
+      "reflectType": "WarTechIIC.WIIC",
+      "reflectMember": "settings.raidStrengthMultiplier"
     }
   ]
 }

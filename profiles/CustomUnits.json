@@ -9,8 +9,10 @@
       "section": "General",
       "type": "int",
       "default": 3,
-      "applyMode": "restart",
-      "tooltip": "Number of MechBay bay selector widgets."
+      "applyMode": "live",
+      "tooltip": "Number of MechBay bay selector widgets.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.baysWidgetsCount"
     },
     {
       "key": "SortBy.orderByCbillValue",
@@ -18,8 +20,10 @@
       "section": "SortBy",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Sort units in MechBay by C-bill value."
+      "applyMode": "live",
+      "tooltip": "Sort units in MechBay by C-bill value.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.SortBy.orderByCbillValue"
     },
     {
       "key": "SortBy.orderByNickname",
@@ -27,8 +31,10 @@
       "section": "SortBy",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Sort units in MechBay alphabetically by nickname."
+      "applyMode": "live",
+      "tooltip": "Sort units in MechBay alphabetically by nickname.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.SortBy.orderByNickname"
     },
     {
       "key": "SortBy.orderByTonnage",
@@ -36,8 +42,10 @@
       "section": "SortBy",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Sort units in MechBay by chassis tonnage."
+      "applyMode": "live",
+      "tooltip": "Sort units in MechBay by chassis tonnage.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.SortBy.orderByTonnage"
     },
     {
       "key": "PartialMovementOnlyWalkByDefault",
@@ -45,8 +53,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Restrict partial movement after firing to walking by default."
+      "applyMode": "nextLoad",
+      "tooltip": "Restrict partial movement after firing to walking by default.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.PartialMovementOnlyWalkByDefault"
     },
     {
       "key": "AllowRotateWhileJumpByDefault",
@@ -54,8 +64,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow changing facing while planning jump movement."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow changing facing while planning jump movement.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.AllowRotateWhileJumpByDefault"
     },
     {
       "key": "DeployManual",
@@ -63,8 +75,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow choosing exact spawn hexes manually on drop."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow choosing exact spawn hexes manually on drop.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.DeployManual"
     },
     {
       "key": "AskForDeployManual",
@@ -72,8 +86,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Prompt before each mission for manual drop placement."
+      "applyMode": "nextLoad",
+      "tooltip": "Prompt before each mission for manual drop placement.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.AskForDeployManual"
     },
     {
       "key": "DeployManualSpawnProtection",
@@ -81,8 +97,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Grant spawn protection when deploying manually."
+      "applyMode": "nextLoad",
+      "tooltip": "Grant spawn protection when deploying manually.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.DeployManualSpawnProtection"
     },
     {
       "key": "DeployAutoSpawnProtection",
@@ -90,8 +108,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Grant spawn protection when auto-deploying."
+      "applyMode": "nextLoad",
+      "tooltip": "Grant spawn protection when auto-deploying.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.DeployAutoSpawnProtection"
     },
     {
       "key": "IntelShowMiniMap",
@@ -99,8 +119,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Show tactical minimap preview in contract intel."
+      "applyMode": "nextLoad",
+      "tooltip": "Show tactical minimap preview in contract intel.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.IntelShowMiniMap"
     },
     {
       "key": "IntelShowMood",
@@ -108,8 +130,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Show biome weather/mood in contract intel."
+      "applyMode": "nextLoad",
+      "tooltip": "Show biome weather/mood in contract intel.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.IntelShowMood"
     },
     {
       "key": "ShowVehicleBays",
@@ -126,8 +150,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow editing vehicle loadouts in MechLab."
+      "applyMode": "live",
+      "tooltip": "Allow editing vehicle loadouts in MechLab.",
+      "reflectType": "CustomUnits.Core",
+      "reflectMember": "Settings.AllowVehiclesEdit"
     }
   ]
 }

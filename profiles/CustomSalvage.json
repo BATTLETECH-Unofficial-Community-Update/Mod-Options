@@ -27,8 +27,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow salvaging turret components."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow salvaging turret components.",
+      "reflectType": "CustomSalvage.Control",
+      "reflectMember": "Instance.Settings.SalvageTurrets"
     },
     {
       "key": "FullEnemyUnitSalvage",
@@ -36,8 +38,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow whole enemy units to appear in salvage."
+      "applyMode": "nextLoad",
+      "tooltip": "Allow whole enemy units to appear in salvage.",
+      "reflectType": "CustomSalvage.Control",
+      "reflectMember": "Instance.Settings.FullEnemyUnitSalvage"
     },
     {
       "key": "MaxFullUnitsInSalvage",
@@ -45,8 +49,10 @@
       "section": "General",
       "type": "int",
       "default": 1,
-      "applyMode": "restart",
-      "tooltip": "Maximum full units offered in salvage."
+      "applyMode": "live",
+      "tooltip": "Maximum full units offered in salvage.",
+      "reflectType": "CustomSalvage.Control",
+      "reflectMember": "Instance.Settings.MaxFullUnitsInSalvage"
     },
     {
       "key": "AssemblyVariants",
@@ -72,8 +78,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Automatically repair limbs on newly assembled mechs."
+      "applyMode": "live",
+      "tooltip": "Automatically repair limbs on newly assembled mechs.",
+      "reflectType": "CustomSalvage.Control",
+      "reflectMember": "Instance.Settings.RepairMechLimbs"
     },
     {
       "key": "RepairMechComponents",
@@ -81,8 +89,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Automatically repair components on newly assembled mechs."
+      "applyMode": "live",
+      "tooltip": "Automatically repair components on newly assembled mechs.",
+      "reflectType": "CustomSalvage.Control",
+      "reflectMember": "Instance.Settings.RepairMechComponents"
     },
     {
       "key": "AllowScrapToParts",
@@ -90,8 +100,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow scrapping whole stored mechs into salvage parts."
+      "applyMode": "live",
+      "tooltip": "Allow scrapping whole stored mechs into salvage parts.",
+      "reflectType": "CustomSalvage.Control",
+      "reflectMember": "Instance.Settings.AllowScrapToParts"
     },
     {
       "key": "ShowSalvageFloaties",

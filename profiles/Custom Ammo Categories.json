@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow ammunition bins to run empty."
+      "applyMode": "live",
+      "tooltip": "Allow ammunition bins to run empty.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.AmmoCanBeExhausted"
     },
     {
       "key": "RestoreEjectedWeapons",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Recover ejected weapons after mission."
+      "applyMode": "live",
+      "tooltip": "Recover ejected weapons after mission.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.RestoreEjectedWeapons"
     },
     {
       "key": "DontShowBurnedTrees",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Skip burned-tree mesh replacement (performance/visual)."
+      "applyMode": "live",
+      "tooltip": "Skip burned-tree mesh replacement (performance/visual).",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.DontShowBurnedTrees"
     },
     {
       "key": "DontShowScorchTerrain",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Skip scorched-terrain decals."
+      "applyMode": "live",
+      "tooltip": "Skip scorched-terrain decals.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.DontShowScorchTerrain"
     },
     {
       "key": "AmmoCookoff.Enabled",
@@ -45,8 +53,10 @@
       "section": "AmmoCookoff",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow ammo cookoff on high heat."
+      "applyMode": "live",
+      "tooltip": "Allow ammo cookoff on high heat.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.AmmoCookoff.Enabled"
     },
     {
       "key": "ShowAttackGroundButton",
@@ -54,8 +64,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show Attack Ground button in combat HUD."
+      "applyMode": "nextLoad",
+      "tooltip": "Show Attack Ground button in combat HUD.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.ShowAttackGroundButton"
     },
     {
       "key": "ShowWeaponOrderButtons",
@@ -72,8 +84,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Display loaded ammo name in weapon panel."
+      "applyMode": "live",
+      "tooltip": "Display loaded ammo name in weapon panel.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.AmmoNameInSidePanel"
     },
     {
       "key": "EnableMinimap",
@@ -81,8 +95,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Show CAC tactical minimap."
+      "applyMode": "nextLoad",
+      "tooltip": "Show CAC tactical minimap.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.EnableMinimap"
     },
     {
       "key": "MinimapShowObjectives",
@@ -90,8 +106,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Display objective markers on minimap."
+      "applyMode": "nextLoad",
+      "tooltip": "Display objective markers on minimap.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.MinimapShowObjectives"
     },
     {
       "key": "ShowEvasiveAsNumber",
@@ -99,8 +117,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Show evasion pips numerically."
+      "applyMode": "live",
+      "tooltip": "Show evasion pips numerically.",
+      "reflectType": "CustAmmoCategories.CustomAmmoCategories",
+      "reflectMember": "Settings.ShowEvasiveAsNumber"
     },
     {
       "key": "ImprovedBallisticByDefault",

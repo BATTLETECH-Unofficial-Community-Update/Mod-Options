@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Show ability descriptions in popups."
+      "applyMode": "live",
+      "tooltip": "Show ability descriptions in popups.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.usePopUpsForAbilityDesc"
     },
     {
       "key": "cleanUpCombatUI",
@@ -36,8 +38,10 @@
       "section": "General",
       "type": "float",
       "default": 1.0,
-      "applyMode": "restart",
-      "tooltip": "Multiplier on base resolve gained per turn."
+      "applyMode": "nextLoad",
+      "tooltip": "Multiplier on base resolve gained per turn.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.resolveGenBaseMult"
     },
     {
       "key": "resolveCostBaseMult",
@@ -45,8 +49,10 @@
       "section": "General",
       "type": "float",
       "default": 1.0,
-      "applyMode": "restart",
-      "tooltip": "Multiplier on ability resolve cost."
+      "applyMode": "nextLoad",
+      "tooltip": "Multiplier on ability resolve cost.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.resolveCostBaseMult"
     },
     {
       "key": "resolveCostHighMult",
@@ -54,8 +60,10 @@
       "section": "General",
       "type": "float",
       "default": 0.8,
-      "applyMode": "restart",
-      "tooltip": "Ability resolve cost multiplier when pilot morale is high."
+      "applyMode": "live",
+      "tooltip": "Ability resolve cost multiplier when pilot morale is high.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.resolveCostHighMult"
     },
     {
       "key": "resolveCostLowMult",
@@ -63,8 +71,10 @@
       "section": "General",
       "type": "float",
       "default": 1.2,
-      "applyMode": "restart",
-      "tooltip": "Ability resolve cost multiplier when pilot morale is low."
+      "applyMode": "live",
+      "tooltip": "Ability resolve cost multiplier when pilot morale is low.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.resolveCostLowMult"
     },
     {
       "key": "retrainerSettings.enableRetrainer",
@@ -81,8 +91,10 @@
       "section": "retrainerSettings",
       "type": "int",
       "default": 500000,
-      "applyMode": "restart",
-      "tooltip": "C-bill cost to retrain a MechWarrior's skills."
+      "applyMode": "live",
+      "tooltip": "C-bill cost to retrain a MechWarrior's skills.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.retrainerSettings.cost"
     },
     {
       "key": "retrainerSettings.onceOnly",
@@ -90,8 +102,10 @@
       "section": "retrainerSettings",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Restrict each pilot to a single skill retrain."
+      "applyMode": "live",
+      "tooltip": "Restrict each pilot to a single skill retrain.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.retrainerSettings.onceOnly"
     },
     {
       "key": "retrainerSettings.trainingModuleRequired",
@@ -99,8 +113,10 @@
       "section": "retrainerSettings",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Require Argo Training Module 2 before retraining pilots."
+      "applyMode": "live",
+      "tooltip": "Require Argo Training Module 2 before retraining pilots.",
+      "reflectType": "Abilifier.Mod",
+      "reflectMember": "modSettings.retrainerSettings.trainingModuleRequired"
     }
   ]
 }

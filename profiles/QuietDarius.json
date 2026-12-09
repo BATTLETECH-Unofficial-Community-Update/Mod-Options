@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Warn when pilots have unspent XP."
+      "applyMode": "live",
+      "tooltip": "Warn when pilots have unspent XP.",
+      "reflectType": "ShutUpDarius.Core",
+      "reflectMember": "ModSettings.warnAboutTrainablePilots"
     },
     {
       "key": "minimumPilotsNeedingTrainingForWarning",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "int",
       "default": 2,
-      "applyMode": "restart",
-      "tooltip": "Minimum number of pilots with unspent XP before Darius warns you."
+      "applyMode": "live",
+      "tooltip": "Minimum number of pilots with unspent XP before Darius warns you.",
+      "reflectType": "ShutUpDarius.Core",
+      "reflectMember": "ModSettings.minimumPilotsNeedingTrainingForWarning"
     },
     {
       "key": "pilotSkillLevelForWhichWarningNotNecessary",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "int",
       "default": 6,
-      "applyMode": "restart",
-      "tooltip": "Skill level above which Darius stops warning about unspent XP."
+      "applyMode": "live",
+      "tooltip": "Skill level above which Darius stops warning about unspent XP.",
+      "reflectType": "ShutUpDarius.Core",
+      "reflectMember": "ModSettings.pilotSkillLevelForWhichWarningNotNecessary"
     }
   ]
 }

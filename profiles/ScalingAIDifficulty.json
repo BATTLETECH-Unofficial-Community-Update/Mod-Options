@@ -9,8 +9,10 @@
       "section": "General",
       "type": "int",
       "default": -5,
-      "applyMode": "restart",
-      "tooltip": "Minimum difficulty rating floor."
+      "applyMode": "live",
+      "tooltip": "Minimum difficulty rating floor.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.minPoints"
     },
     {
       "key": "maxPoints",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "int",
       "default": 20,
-      "applyMode": "restart",
-      "tooltip": "Maximum difficulty rating ceiling."
+      "applyMode": "live",
+      "tooltip": "Maximum difficulty rating ceiling.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.maxPoints"
     },
     {
       "key": "points.victory",
@@ -27,8 +31,10 @@
       "section": "points",
       "type": "int",
       "default": 1,
-      "applyMode": "restart",
-      "tooltip": "Difficulty rating change on contract victory."
+      "applyMode": "live",
+      "tooltip": "Difficulty rating change on contract victory.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.points.victory"
     },
     {
       "key": "points.retreat",
@@ -36,8 +42,10 @@
       "section": "points",
       "type": "int",
       "default": -1,
-      "applyMode": "restart",
-      "tooltip": "Difficulty rating change on withdrawal/retreat."
+      "applyMode": "live",
+      "tooltip": "Difficulty rating change on withdrawal/retreat.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.points.retreat"
     },
     {
       "key": "points.defeat",
@@ -45,8 +53,10 @@
       "section": "points",
       "type": "int",
       "default": -3,
-      "applyMode": "restart",
-      "tooltip": "Difficulty rating change on contract defeat."
+      "applyMode": "live",
+      "tooltip": "Difficulty rating change on contract defeat.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.points.defeat"
     },
     {
       "key": "points.pilotInjured",
@@ -54,8 +64,10 @@
       "section": "points",
       "type": "int",
       "default": -1,
-      "applyMode": "restart",
-      "tooltip": "Difficulty rating change per injured pilot."
+      "applyMode": "live",
+      "tooltip": "Difficulty rating change per injured pilot.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.points.pilotInjured"
     },
     {
       "key": "points.pilotKilled",
@@ -63,8 +75,10 @@
       "section": "points",
       "type": "int",
       "default": -5,
-      "applyMode": "restart",
-      "tooltip": "Difficulty rating change per killed pilot."
+      "applyMode": "live",
+      "tooltip": "Difficulty rating change per killed pilot.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.points.pilotKilled"
     },
     {
       "key": "points.mechDestroyed",
@@ -72,8 +86,10 @@
       "section": "points",
       "type": "int",
       "default": -3,
-      "applyMode": "restart",
-      "tooltip": "Difficulty rating change per destroyed mech."
+      "applyMode": "live",
+      "tooltip": "Difficulty rating change per destroyed mech.",
+      "reflectType": "ScalingAIDifficulty.SAD",
+      "reflectMember": "settings.points.mechDestroyed"
     }
   ]
 }

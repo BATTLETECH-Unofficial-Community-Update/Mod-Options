@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enforce the 4-mech limit on story/flashpoint missions."
+      "applyMode": "live",
+      "tooltip": "Enforce the 4-mech limit on story/flashpoint missions.",
+      "reflectType": "BiggerDrops.BiggerDrops",
+      "reflectMember": "settings.respectFourDropLimit"
     },
     {
       "key": "additinalMechSlots",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "int",
       "default": 0,
-      "applyMode": "restart",
-      "tooltip": "Base extra mech slots before Argo upgrades."
+      "applyMode": "nextLoad",
+      "tooltip": "Base extra mech slots before Argo upgrades.",
+      "reflectType": "BiggerDrops.BiggerDrops",
+      "reflectMember": "settings.additinalMechSlots"
     },
     {
       "key": "additinalPlayerMechSlots",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "int",
       "default": 5,
-      "applyMode": "restart",
-      "tooltip": "Total player-controllable extra slots."
+      "applyMode": "nextLoad",
+      "tooltip": "Total player-controllable extra slots.",
+      "reflectType": "BiggerDrops.BiggerDrops",
+      "reflectMember": "settings.additinalPlayerMechSlots"
     },
     {
       "key": "defaultMaxTonnage",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "int",
       "default": 400,
-      "applyMode": "restart",
-      "tooltip": "Default drop tonnage limit."
+      "applyMode": "nextLoad",
+      "tooltip": "Default drop tonnage limit.",
+      "reflectType": "BiggerDrops.BiggerDrops",
+      "reflectMember": "settings.defaultMaxTonnage"
     },
     {
       "key": "allowUpgrades",
@@ -45,8 +53,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable Argo Command & Control drop upgrades."
+      "applyMode": "nextLoad",
+      "tooltip": "Enable Argo Command & Control drop upgrades.",
+      "reflectType": "BiggerDrops.BiggerDrops",
+      "reflectMember": "settings.allowUpgrades"
     },
     {
       "key": "showAdditionalArgoUpgrades",
@@ -54,8 +64,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Display additional Argo upgrade tiers."
+      "applyMode": "live",
+      "tooltip": "Display additional Argo upgrade tiers.",
+      "reflectType": "BiggerDrops.BiggerDrops",
+      "reflectMember": "settings.showAdditionalArgoUpgrades"
     },
     {
       "key": "CuInitialVehicles",
@@ -63,8 +75,10 @@
       "section": "General",
       "type": "int",
       "default": 2,
-      "applyMode": "restart",
-      "tooltip": "Starting vehicle drop slots (CustomUnits)."
+      "applyMode": "nextLoad",
+      "tooltip": "Starting vehicle drop slots (CustomUnits).",
+      "reflectType": "BiggerDrops.BiggerDrops",
+      "reflectMember": "settings.CuInitialVehicles"
     }
   ]
 }

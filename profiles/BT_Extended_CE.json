@@ -18,8 +18,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable player miss-streak breaker."
+      "applyMode": "live",
+      "tooltip": "Enable player miss-streak breaker.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.PlayerHasStreakBreaker"
     },
     {
       "key": "CombatSavesDontWorkEnableAnyway",
@@ -27,8 +29,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Enable mid-combat saves despite BEX warning."
+      "applyMode": "live",
+      "tooltip": "Enable mid-combat saves despite BEX warning.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.CombatSavesDontWorkEnableAnyway"
     },
     {
       "key": "UseBulwarkRework",
@@ -36,8 +40,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply BEX:T Bulwark rework."
+      "applyMode": "live",
+      "tooltip": "Apply BEX:T Bulwark rework.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.UseBulwarkRework"
     },
     {
       "key": "UseEvasiveRework",
@@ -54,8 +60,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply tabletop armor/structure scaling in simulation."
+      "applyMode": "live",
+      "tooltip": "Apply tabletop armor/structure scaling in simulation.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.TabletopArmorRulesSimulation"
     },
     {
       "key": "TabletopWeapons",
@@ -99,8 +107,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Apply heat accuracy penalties."
+      "applyMode": "live",
+      "tooltip": "Apply heat accuracy penalties.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.UseHeatToHitRules"
     },
     {
       "key": "UseHeatMovementRules",
@@ -108,8 +118,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Apply heat movement speed penalties."
+      "applyMode": "live",
+      "tooltip": "Apply heat movement speed penalties.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.UseHeatMovementRules"
     },
     {
       "key": "NewOverheatingMechanics",
@@ -117,8 +129,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Enable BEX:T overheating/shutdown/ammo checks."
+      "applyMode": "live",
+      "tooltip": "Enable BEX:T overheating/shutdown/ammo checks.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.NewOverheatingMechanics"
     },
     {
       "key": "ExternalHeatPerActivationCap",
@@ -126,8 +140,10 @@
       "section": "General",
       "type": "int",
       "default": 45,
-      "applyMode": "restart",
-      "tooltip": "Maximum external heat gained per activation."
+      "applyMode": "live",
+      "tooltip": "Maximum external heat gained per activation.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.ExternalHeatPerActivationCap"
     },
     {
       "key": "UseDropCostOvertonnage",
@@ -135,8 +151,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Charge C-bill penalties for exceeding drop tonnage leeway."
+      "applyMode": "live",
+      "tooltip": "Charge C-bill penalties for exceeding drop tonnage leeway.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.UseDropCostOvertonnage"
     },
     {
       "key": "DropCostOvertonnageCbillsPerTon",
@@ -144,8 +162,10 @@
       "section": "General",
       "type": "int",
       "default": 6000,
-      "applyMode": "restart",
-      "tooltip": "C-bill penalty per ton over the contract tonnage leeway."
+      "applyMode": "live",
+      "tooltip": "C-bill penalty per ton over the contract tonnage leeway.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.DropCostOvertonnageCbillsPerTon"
     },
     {
       "key": "DropCostOvertonnageEasyLeeway",
@@ -153,8 +173,10 @@
       "section": "General",
       "type": "int",
       "default": 50,
-      "applyMode": "restart",
-      "tooltip": "Extra free tonnage leeway on Easy difficulty."
+      "applyMode": "live",
+      "tooltip": "Extra free tonnage leeway on Easy difficulty.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.DropCostOvertonnageEasyLeeway"
     },
     {
       "key": "DropCostOvertonnageNormalLeeway",
@@ -162,8 +184,10 @@
       "section": "General",
       "type": "int",
       "default": 25,
-      "applyMode": "restart",
-      "tooltip": "Extra free tonnage leeway on Normal difficulty."
+      "applyMode": "live",
+      "tooltip": "Extra free tonnage leeway on Normal difficulty.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.DropCostOvertonnageNormalLeeway"
     },
     {
       "key": "DropCostOvertonnageHardLeeway",
@@ -171,8 +195,10 @@
       "section": "General",
       "type": "int",
       "default": 0,
-      "applyMode": "restart",
-      "tooltip": "Extra free tonnage leeway on Hard difficulty."
+      "applyMode": "live",
+      "tooltip": "Extra free tonnage leeway on Hard difficulty.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.DropCostOvertonnageHardLeeway"
     },
     {
       "key": "UseDropCostPertonnage",
@@ -180,8 +206,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Charge C-bills per ton dropped above free tonnage."
+      "applyMode": "live",
+      "tooltip": "Charge C-bills per ton dropped above free tonnage.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.UseDropCostPertonnage"
     },
     {
       "key": "DropCostPertonnageCbillsPerTon",
@@ -189,8 +217,10 @@
       "section": "General",
       "type": "int",
       "default": 550,
-      "applyMode": "restart",
-      "tooltip": "Flat C-bill drop cost per ton above the free tonnage threshold."
+      "applyMode": "live",
+      "tooltip": "Flat C-bill drop cost per ton above the free tonnage threshold.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.DropCostPertonnageCbillsPerTon"
     },
     {
       "key": "DropCostPertonnageFreeTonnageAmount",
@@ -198,8 +228,10 @@
       "section": "General",
       "type": "int",
       "default": 80,
-      "applyMode": "restart",
-      "tooltip": "Free tonnage exempted from per-ton drop costs."
+      "applyMode": "live",
+      "tooltip": "Free tonnage exempted from per-ton drop costs.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.DropCostPertonnageFreeTonnageAmount"
     },
     {
       "key": "XPCap",
@@ -207,8 +239,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Cap maximum pilot XP."
+      "applyMode": "live",
+      "tooltip": "Cap maximum pilot XP.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.XPCap"
     },
     {
       "key": "XPMax",
@@ -216,8 +250,10 @@
       "section": "General",
       "type": "int",
       "default": 60000,
-      "applyMode": "restart",
-      "tooltip": "Maximum accumulated XP per pilot when XP Cap is enabled."
+      "applyMode": "live",
+      "tooltip": "Maximum accumulated XP per pilot when XP Cap is enabled.",
+      "reflectType": "Extended_CE.Core",
+      "reflectMember": "Settings.XPMax"
     }
   ]
 }

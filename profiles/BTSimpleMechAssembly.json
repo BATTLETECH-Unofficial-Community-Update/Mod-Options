@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Assembled mechs start stripped/needing readying."
+      "applyMode": "live",
+      "tooltip": "Assembled mechs start stripped/needing readying.",
+      "reflectType": "BTSimpleMechAssembly.Assembly",
+      "reflectMember": "Settings.AssembledMechsNeedReadying"
     },
     {
       "key": "CrossAssemblySpeedMatch",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Require matching engine rating/speed for variant assembly."
+      "applyMode": "live",
+      "tooltip": "Require matching engine rating/speed for variant assembly.",
+      "reflectType": "BTSimpleMechAssembly.Assembly",
+      "reflectMember": "Settings.CrossAssemblySpeedMatch"
     },
     {
       "key": "CrossAssemblyTonnsMatch",
@@ -27,8 +31,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Require matching tonnage for variant assembly."
+      "applyMode": "live",
+      "tooltip": "Require matching tonnage for variant assembly.",
+      "reflectType": "BTSimpleMechAssembly.Assembly",
+      "reflectMember": "Settings.CrossAssemblyTonnsMatch"
     },
     {
       "key": "AutoQueryAssembly",
@@ -36,8 +42,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Prompt to assemble when enough parts are owned."
+      "applyMode": "live",
+      "tooltip": "Prompt to assemble when enough parts are owned.",
+      "reflectType": "BTSimpleMechAssembly.Assembly",
+      "reflectMember": "Settings.AutoQueryAssembly"
     },
     {
       "key": "SalvageAndAssembleVehicles",
@@ -54,8 +62,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Show all chassis variants in the assembly selection popup even if unowned."
+      "applyMode": "live",
+      "tooltip": "Show all chassis variants in the assembly selection popup even if unowned.",
+      "reflectType": "BTSimpleMechAssembly.Assembly",
+      "reflectMember": "Settings.ShowAllVariantsInPopup"
     },
     {
       "key": "AllowNonMainVariants",
@@ -63,8 +73,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow assembling non-standard/special chassis variants from parts."
+      "applyMode": "live",
+      "tooltip": "Allow assembling non-standard/special chassis variants from parts.",
+      "reflectType": "BTSimpleMechAssembly.Assembly",
+      "reflectMember": "Settings.AllowNonMainVariants"
     },
     {
       "key": "StructurePointBasedSalvageActive",

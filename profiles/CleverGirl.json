@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Allow AI to evaluate CBTBE melee attacks."
+      "applyMode": "live",
+      "tooltip": "Allow AI to evaluate CBTBE melee attacks.",
+      "reflectType": "CleverGirl.Mod",
+      "reflectMember": "Config.UseCBTBEMelee"
     },
     {
       "key": "AttemptReducingOverheatSolutions",
@@ -18,8 +20,10 @@
       "section": "General",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Encourage AI to trim weapons when overheating."
+      "applyMode": "live",
+      "tooltip": "Encourage AI to trim weapons when overheating.",
+      "reflectType": "CleverGirl.Mod",
+      "reflectMember": "Config.AttemptReducingOverheatSolutions"
     },
     {
       "key": "Weights.FriendlyDamageMulti",
@@ -27,8 +31,10 @@
       "section": "Weights",
       "type": "float",
       "default": 2.0,
-      "applyMode": "restart",
-      "tooltip": "AI penalty multiplier for moves that risk friendly fire."
+      "applyMode": "live",
+      "tooltip": "AI penalty multiplier for moves that risk friendly fire.",
+      "reflectType": "CleverGirl.Mod",
+      "reflectMember": "Config.Weights.FriendlyDamageMulti"
     },
     {
       "key": "Weights.PunchbotDamageMulti",
@@ -36,8 +42,10 @@
       "section": "Weights",
       "type": "float",
       "default": 2.0,
-      "applyMode": "restart",
-      "tooltip": "AI preference multiplier for melee attacks on melee-focused units."
+      "applyMode": "live",
+      "tooltip": "AI preference multiplier for melee attacks on melee-focused units.",
+      "reflectType": "CleverGirl.Mod",
+      "reflectMember": "Config.Weights.PunchbotDamageMulti"
     },
     {
       "key": "Weights.OneShotMinimumToHit",
@@ -45,8 +53,10 @@
       "section": "Weights",
       "type": "float",
       "default": 0.4,
-      "applyMode": "restart",
-      "tooltip": "Minimum hit chance before AI fires limited/one-shot weapons."
+      "applyMode": "live",
+      "tooltip": "Minimum hit chance before AI fires limited/one-shot weapons.",
+      "reflectType": "CleverGirl.Mod",
+      "reflectMember": "Config.Weights.OneShotMinimumToHit"
     },
     {
       "key": "PrioritizeArtilleryDamageRatio",
@@ -54,8 +64,10 @@
       "section": "General",
       "type": "float",
       "default": 0.3,
-      "applyMode": "restart",
-      "tooltip": "Expected damage ratio threshold for AI to prioritize artillery."
+      "applyMode": "live",
+      "tooltip": "Expected damage ratio threshold for AI to prioritize artillery.",
+      "reflectType": "CleverGirl.Mod",
+      "reflectMember": "Config.PrioritizeArtilleryDamageRatio"
     }
   ]
 }

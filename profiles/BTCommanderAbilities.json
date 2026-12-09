@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Allow your commander to learn every ability."
+      "applyMode": "live",
+      "tooltip": "Allow your commander to learn every ability.",
+      "reflectType": "BTCommanderAbilities.BTCommanderAbilitiesInit",
+      "reflectMember": "Settings.All"
     }
   ]
 }

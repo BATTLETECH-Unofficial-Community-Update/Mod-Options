@@ -18,8 +18,10 @@
       "section": "Features",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Evasion pips are not stripped by incoming fire."
+      "applyMode": "live",
+      "tooltip": "Evasion pips are not stripped by incoming fire.",
+      "reflectType": "CBTBehaviorsEnhanced.Mod",
+      "reflectMember": "Config.Features.PermanentEvasion"
     },
     {
       "key": "Melee.AllowMeleeFromSprint",
@@ -36,8 +38,10 @@
       "section": "Melee",
       "type": "bool",
       "default": true,
-      "applyMode": "restart",
-      "tooltip": "Prevent vehicles from performing melee attacks."
+      "applyMode": "live",
+      "tooltip": "Prevent vehicles from performing melee attacks.",
+      "reflectType": "CBTBehaviorsEnhanced.Mod",
+      "reflectMember": "Config.Melee.DisableMeleeForVehicles"
     },
     {
       "key": "Piloting.ShowAllStabilityRolls",
@@ -54,8 +58,10 @@
       "section": "General",
       "type": "int",
       "default": 2,
-      "applyMode": "restart",
-      "tooltip": "Self accuracy penalty when jumping."
+      "applyMode": "live",
+      "tooltip": "Self accuracy penalty when jumping.",
+      "reflectType": "CBTBehaviorsEnhanced.Mod",
+      "reflectMember": "Config.ToHitSelfJumped"
     }
   ]
 }

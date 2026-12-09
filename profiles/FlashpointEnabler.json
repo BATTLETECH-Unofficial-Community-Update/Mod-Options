@@ -9,8 +9,10 @@
       "section": "General",
       "type": "bool",
       "default": false,
-      "applyMode": "restart",
-      "tooltip": "Spawn flashpoints on random worlds."
+      "applyMode": "nextLoad",
+      "tooltip": "Spawn flashpoints on random worlds.",
+      "reflectType": "RepeatableFlashpoints.Helper",
+      "reflectMember": "_settings.randomPlanet"
     }
   ]
 }
