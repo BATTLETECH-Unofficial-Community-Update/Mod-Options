@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run ModOptions.Core unit tests
+        run: dotnet run --project tests/ModOptions.Core.Tests/ModOptions.Core.Tests.csproj -c Release
+
+      - name: Validate curated profile JSON files
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          paths = sorted(glob.glob("profiles/*.json"))
+          assert paths, "No profile JSON files found"
+          for path in paths:
+              data = json.load(open(path, encoding="utf-8-sig"))
+              assert isinstance(data, dict), f"{path}: expected object"
+              for opt in data.get("options") or []:
+                  if not opt.get("ignore"):
+                      tip = (opt.get("tooltip") or "").strip()
+                      assert tip, f"{path}: missing tooltip on {opt.get('key')}"
+          print(f"Validated {len(paths)} profile JSON files.")
+          PY
+
+      - name: Restore managed references and ModTek
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MANAGED_REFS_FEED_URL: ${{ vars.MANAGED_REFS_FEED_URL }}
+          MANAGED_REFS_PACKAGE: ${{ vars.MANAGED_REFS_PACKAGE }}
+        run: |
+          pkg_name="${MANAGED_REFS_PACKAGE%@*}"
+          pkg_ver="${MANAGED_REFS_PACKAGE#*@}"
+          pkg_id="$(printf '%s' "$pkg_name" | tr '[:upper:]' '[:lower:]')"
+          cat > "$RUNNER_TEMP/NuGet.Config" <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration><packageSources><clear />
+            <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            <add key="feed" value="${MANAGED_REFS_FEED_URL}" />
+          </packageSources></configuration>
+          EOF
+          export NuGetPackageSourceCredentials_feed="Username=${GITHUB_ACTOR};Password=${GITHUB_TOKEN}"
+          mkdir -p "$RUNNER_TEMP/managedrefs"
+          cat > "$RUNNER_TEMP/managedrefs/ManagedRefs.csproj" <<EOF
+          <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+          <TargetFramework>net10.0</TargetFramework></PropertyGroup><ItemGroup>
+          <PackageReference Include="${pkg_name}" Version="${pkg_ver}" />
+          </ItemGroup></Project>
+          EOF
+          dotnet restore "$RUNNER_TEMP/managedrefs/ManagedRefs.csproj" --configfile "$RUNNER_TEMP/NuGet.Config" --verbosity minimal
+          rm -f "$RUNNER_TEMP/NuGet.Config"
+          echo "MANAGED_REFS_DIR=$HOME/.nuget/packages/${pkg_id}/${pkg_ver}" >> "$GITHUB_ENV"
+
+          curl -fsSL -o "$RUNNER_TEMP/ModTek.zip" "https://github.com/BATTLETECH-Unofficial-Community-Update/ModTek/releases/latest/download/ModTek-Unity6.zip"
+          unzip -q "$RUNNER_TEMP/ModTek.zip" "Mods/ModTek/lib/*" -d "$RUNNER_TEMP/modtek"
+          rm -f "$RUNNER_TEMP/ModTek.zip"
+          echo "MODTEK_LIB_DIR=$RUNNER_TEMP/modtek/Mods/ModTek/lib" >> "$GITHUB_ENV"
+
+      - name: Compile-check UCU 6, UCU 7, and build Retail release zip
+        run: |
+          if [ -d "$MANAGED_REFS_DIR/references/ucu6" ]; then
+            echo "=== Compile-checking UCU 6 ==="
+            ./build.sh -m "$MANAGED_REFS_DIR/references/ucu6" -t "$MODTEK_LIB_DIR"
+          fi
+          if [ -d "$MANAGED_REFS_DIR/ref/net10.0" ]; then
+            echo "=== Compile-checking UCU 7 ==="
+            ./build.sh -m "$MANAGED_REFS_DIR/ref/net10.0" -t "$MODTEK_LIB_DIR"
+          fi
+          echo "=== Building shipping release zip against Retail 1.9.1 ==="
+          ./build.sh -m "$MANAGED_REFS_DIR/references/retail" -t "$MODTEK_LIB_DIR"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModOptions-dist
+          path: dist/ModOptions-*.zip
+
+      - name: Publish Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/ModOptions-*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/ModOptions-*.zip --verify-tag --generate-notes --latest
+          fi
