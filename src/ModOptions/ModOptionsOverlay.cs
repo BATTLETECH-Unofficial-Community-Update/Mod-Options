@@ -44,6 +44,7 @@ namespace ModOptions
         private TextMeshProUGUI _tooltipText;
         private TextMeshProUGUI _statusText;
         private Button _resetAllButton;
+        private Button _modDefaultsButton;
         private float _resetAllConfirmUntil;
         private TMP_FontAsset _hbsFont;
         private Font _fallbackFont;
@@ -358,7 +359,10 @@ namespace ModOptions
 
             _modDescText = CreateTmpText("ModDesc", rightPanel, "Select a mod to edit its options.", 14, FontStyles.Normal, ColTextMuted, TextAlignmentOptions.TopLeft);
             _modDescText.raycastTarget = false;
-            SetRect(_modDescText.rectTransform, 0f, 1f, 1f, 1f, 20f, -96f, -20f, -50f);
+            SetRect(_modDescText.rectTransform, 0f, 1f, 1f, 1f, 20f, -96f, -220f, -50f);
+
+            _modDefaultsButton = CreateButton("ModDefaults", rightPanel, "MOD DEFAULTS", ColBtnMuted, OnModDefaultsClicked);
+            SetRect(_modDefaultsButton.GetComponent<RectTransform>(), 1f, 1f, 1f, 1f, -200f, -92f, -20f, -56f);
 
             GameObject descRule = CreatePanel("DescRule", rightPanel, ColBorder);
             descRule.GetComponent<Image>().raycastTarget = false;
@@ -382,18 +386,7 @@ namespace ModOptions
 
         private void SetupBottomBar(Transform bottomBar)
         {
-            // Reuse HBS's own "reset to defaults" button for the selected mod.
-            Transform resetTr = bottomBar.Find("resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS");
-            HBSDOTweenButton resetBtn = resetTr != null ? resetTr.GetComponent<HBSDOTweenButton>() : null;
-            if (resetBtn != null)
-            {
-                resetTr.gameObject.SetActive(true);
-                ConfigureHbsActionButton(resetBtn, "MOD DEFAULTS", OnModDefaultsClicked);
-            }
-            else
-            {
-                SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
-            }
+            SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
 
             var actionBtns = new List<HBSDOTweenButton>();
             for (int i = 0; i < bottomBar.childCount; i++)

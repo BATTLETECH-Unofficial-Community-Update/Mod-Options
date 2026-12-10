@@ -22,7 +22,7 @@ Requires **ModTek v4**+ installed in `<BATTLETECH>\Mods\ModTek`.
 ### Using Mod Options
 - **`[LIVE]`** and **`[NEXT LOAD]`** options apply in memory immediately (when supported by that mod) and are saved to disk.
 - **`[RESTART]`** options are saved to disk and take effect the next time you restart *BATTLETECH*.
-- **MOD DEFAULTS** sets every option of the selected mod back to its default. Press **APPLY** to save or **REVERT** to undo.
+- **MOD DEFAULTS** (top right of each mod's page) sets every option of the selected mod back to its default. Press **APPLY** to save or **REVERT** to undo.
 - **RESET ALL MODS** (below the mod list) saves default values for every mod at once. Click it twice to confirm.
 
 Defaults come from the mod author's `modoptions.json` or the built-in profile when they declare a `"default"`. For any other setting, Mod Options remembers the value it found the first time it saw the mod, in `Mods/.modoptions/defaults/<ModId>.json`. When a mod update ships a new settings file, that snapshot is taken again.
