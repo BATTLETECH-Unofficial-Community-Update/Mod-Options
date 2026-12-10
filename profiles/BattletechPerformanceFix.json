@@ -1,61 +1,128 @@
 {
+  "description": "Performance and bug fixes for the base game. MOD DEFAULTS restores the values your modpack shipped.",
   "settingsFile": "Settings.json",
   "settingsFormat": "json",
   "jsonRootPath": "",
   "options": [
     {
-      "key": "features.ShopTabLagFix",
-      "label": "Shop Tab Lag Fix",
-      "section": "features",
-      "type": "bool",
-      "default": true,
-      "applyMode": "restart",
-      "tooltip": "Reduce UI stutter when switching store tabs."
-    },
-    {
       "key": "features.ContractLagFix",
       "label": "Contract Lag Fix",
-      "section": "features",
+      "section": "Performance",
       "type": "bool",
-      "default": true,
       "applyMode": "restart",
-      "tooltip": "Speed up contract generation and listing."
+      "tooltip": "Find the mission's encounter layer from a cache instead of searching the whole scene each time an objective or encounter object is looked up. Reduces stutter while missions load and play."
     },
     {
       "key": "features.MechLabFixFeature",
       "label": "MechLab Fix",
-      "section": "features",
+      "section": "Performance",
       "type": "bool",
-      "default": true,
       "applyMode": "restart",
-      "tooltip": "Reduce MechLab lag and stutter."
+      "tooltip": "Reuse a small set of inventory rows in the MechLab instead of building one for every item, which cuts lag with large inventories. If CustomFilters is installed, its own MechLab handling runs instead and this setting has little effect."
+    },
+    {
+      "key": "features.ShopTabLagFix",
+      "label": "Shop Tab Lag Fix",
+      "section": "Performance",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Sort and refresh the store list once after it is filled, instead of after every item. Reduces lag when opening the store or switching tabs."
+    },
+    {
+      "key": "features.DataLoaderGetEntryCheck",
+      "label": "Skip Data File Checks",
+      "section": "Performance",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Skip the disk checks the game makes on every data file it loads, which speeds up loading. Side effect: data files edited while the game is running are no longer reloaded."
+    },
+    {
+      "key": "features.LocalizationPatches",
+      "label": "Faster Text Formatting",
+      "section": "Performance",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Use a faster path to fill placeholders in game text. Off in many modpacks; turn on only if your pack supports it."
+    },
+    {
+      "key": "features.ShaderDependencyOverride",
+      "label": "Shader Load Order Fix",
+      "section": "Bug fixes",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Load the shared shader bundle before character bundles, so characters don't appear with missing (pink) shaders."
     },
     {
       "key": "features.NoSalvageSoftlock",
       "label": "No Salvage Softlock",
-      "section": "features",
+      "section": "Bug fixes",
       "type": "bool",
-      "default": true,
       "applyMode": "restart",
-      "tooltip": "Prevent softlocks on empty salvage screens."
+      "tooltip": "Never require more than 7 priority salvage picks, so a contract that negotiated more can't leave the salvage screen unable to continue."
+    },
+    {
+      "key": "features.RemovedContractsFix",
+      "label": "Drop Removed Contracts on Load",
+      "section": "Bug fixes",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "When loading a career, drop saved contracts whose contract data no longer exists (for example after removing a mod), so the save still loads."
+    },
+    {
+      "key": "features.RemovedFlashpointFix",
+      "label": "Drop Removed Flashpoints on Load",
+      "section": "Bug fixes",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "When loading a career, drop available flashpoints whose definition no longer exists (for example after removing a mod), so the save still loads."
     },
     {
       "key": "features.DisableDeployAudio",
       "label": "Disable Deploy Audio",
-      "section": "features",
+      "section": "Optional tweaks",
       "type": "bool",
-      "default": false,
       "applyMode": "restart",
-      "tooltip": "Mute pre-mission briefing audio."
+      "tooltip": "Mute voice lines when you confirm your lance and launch a mission."
     },
     {
       "key": "features.DisableSimAnimations",
       "label": "Disable Argo Room Animations",
-      "section": "features",
+      "section": "Optional tweaks",
       "type": "bool",
-      "default": false,
       "applyMode": "restart",
-      "tooltip": "Skip camera transition animations between Argo rooms."
+      "tooltip": "Skip the Argo's camera transitions between and within rooms, and the mech fade and spin in the Mech Bay."
+    },
+    {
+      "key": "features.EnableConsole",
+      "label": "Enable Debug Console",
+      "section": "Debug",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Enable the game's built-in debug console. For troubleshooting."
+    },
+    {
+      "key": "features.EnableLoggingDuringLoads",
+      "label": "Log During Level Loads",
+      "section": "Debug",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Keep the game's logging on while levels load, when it is normally paused. For troubleshooting; can slow loading."
+    },
+    {
+      "key": "features.ExtraLogging",
+      "label": "Extra Logging",
+      "section": "Debug",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Log extra detail about contract preparation and lance spawning. For troubleshooting."
+    },
+    {
+      "key": "WantContractsLagFixVerify",
+      "label": "Verify Contract Lag Fix",
+      "section": "Debug",
+      "type": "bool",
+      "applyMode": "restart",
+      "tooltip": "Also run the full scene search and log an error whenever the Contract Lag Fix cache disagrees with it. For troubleshooting; removes most of the fix's speed-up."
     }
   ]
 }
