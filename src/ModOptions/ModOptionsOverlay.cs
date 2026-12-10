@@ -25,6 +25,7 @@ namespace ModOptions
         private static readonly Color ColToggleOff = new Color(0.24f, 0.19f, 0.20f, 1f);
         private static readonly Color ColTextMuted = new Color(0.72f, 0.78f, 0.84f, 1f);
         private const string DefaultTooltipHint = "Hover over an option to see what it does.";
+        private static readonly Color ColResetArmed = new Color(0.55f, 0.16f, 0.14f, 1f);
         private const string ResetAllLabel = "RESET ALL MODS";
         private const float ResetAllConfirmSeconds = 5f;
 
@@ -728,12 +729,12 @@ namespace ModOptions
             if (Time.unscaledTime > _resetAllConfirmUntil)
             {
                 _resetAllConfirmUntil = Time.unscaledTime + ResetAllConfirmSeconds;
-                SetResetAllLabel("CLICK AGAIN TO CONFIRM");
-                SetStatus("This saves default values for every mod. Click again to confirm.", true);
+                SetResetAllArmed(true);
+                SetStatus("Restores default values for all mods. Click 'Reset all mods' again to confirm.", true);
                 return;
             }
             _resetAllConfirmUntil = 0f;
-            SetResetAllLabel(ResetAllLabel);
+            SetResetAllArmed(false);
 
             int modsReset = 0, saved = 0, applied = 0, restart = 0;
             var failed = new List<string>();
@@ -773,15 +774,15 @@ namespace ModOptions
             if (_resetAllConfirmUntil > 0f && Time.unscaledTime > _resetAllConfirmUntil)
             {
                 _resetAllConfirmUntil = 0f;
-                SetResetAllLabel(ResetAllLabel);
+                SetResetAllArmed(false);
             }
         }
 
-        private void SetResetAllLabel(string text)
+        /// <summary>While waiting for the confirming click, the button turns red so it reads as armed.</summary>
+        private void SetResetAllArmed(bool armed)
         {
-            if (_resetAllButton == null) return;
-            TextMeshProUGUI t = _resetAllButton.GetComponentInChildren<TextMeshProUGUI>(true);
-            if (t != null) t.text = text;
+            if (_resetAllButton != null)
+                ApplyButtonColors(_resetAllButton, armed ? ColResetArmed : ColBtnMuted);
         }
 
         private void SetStatus(string text, bool isError)
@@ -898,7 +899,12 @@ namespace ModOptions
             TextMeshProUGUI t = CreateTmpText("Text", go.transform, label, fontSize, FontStyles.Bold, Color.white, align);
             t.raycastTarget = false;
             SetRect(t.rectTransform, 0f, 0f, 1f, 1f, align == TextAlignmentOptions.MidlineLeft ? 12f : 4f, 0f, -4f, 0f);
-            if (onClick != null) btn.onClick.AddListener(() => onClick());
+            btn.onClick.AddListener(() =>
+            {
+                // Drop focus so Unity's white "Selected" tint doesn't wash out the white label after a click.
+                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+                if (onClick != null) onClick();
+            });
             return btn;
         }
 
