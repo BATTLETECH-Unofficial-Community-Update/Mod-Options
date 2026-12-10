@@ -25,6 +25,8 @@ namespace ModOptions
         private static readonly Color ColToggleOff = new Color(0.24f, 0.19f, 0.20f, 1f);
         private static readonly Color ColTextMuted = new Color(0.72f, 0.78f, 0.84f, 1f);
         private const string DefaultTooltipHint = "Hover over an option to see what it does.";
+        private const string ResetAllLabel = "RESET ALL MODS";
+        private const float ResetAllConfirmSeconds = 5f;
 
         private static ModOptionsOverlay _instance;
 
@@ -40,6 +42,8 @@ namespace ModOptions
         private TextMeshProUGUI _modDescText;
         private TextMeshProUGUI _tooltipText;
         private TextMeshProUGUI _statusText;
+        private Button _resetAllButton;
+        private float _resetAllConfirmUntil;
         private TMP_FontAsset _hbsFont;
         private Font _fallbackFont;
 
@@ -338,7 +342,10 @@ namespace ModOptions
                 menuButtons.gameObject.SetActive(false);
             }
 
-            CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f), 18f, 102f, -14f, -52f, out _modListContent);
+            CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f), 18f, 148f, -14f, -52f, out _modListContent);
+
+            _resetAllButton = CreateButton("ResetAllMods", leftPanel, ResetAllLabel, ColBtnMuted, OnResetAllClicked);
+            SetRect(_resetAllButton.GetComponent<RectTransform>(), 0f, 0f, 1f, 0f, 18f, 104f, -14f, 140f);
         }
 
         private void SetupRightPanel(Transform rightPanel)
@@ -374,7 +381,18 @@ namespace ModOptions
 
         private void SetupBottomBar(Transform bottomBar)
         {
-            SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
+            // Reuse HBS's own "reset to defaults" button for the selected mod.
+            Transform resetTr = bottomBar.Find("resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS");
+            HBSDOTweenButton resetBtn = resetTr != null ? resetTr.GetComponent<HBSDOTweenButton>() : null;
+            if (resetBtn != null)
+            {
+                resetTr.gameObject.SetActive(true);
+                ConfigureHbsActionButton(resetBtn, "MOD DEFAULTS", OnModDefaultsClicked);
+            }
+            else
+            {
+                SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
+            }
 
             var actionBtns = new List<HBSDOTweenButton>();
             for (int i = 0; i < bottomBar.childCount; i++)
@@ -689,6 +707,81 @@ namespace ModOptions
             ModOptionsStore.LoadValues(_selected);
             RebuildOptionRows();
             SetStatus("Reverted unsaved changes.", false);
+        }
+
+        /// <summary>Stages the selected mod's default values as pending edits; APPLY saves them, REVERT drops them.</summary>
+        private void OnModDefaultsClicked()
+        {
+            if (_selected == null) return;
+            Dictionary<string, object> defaults = ModOptionsDefaults.GetResetChanges(_selected);
+            _pendingEdits.Clear();
+            foreach (var kv in defaults) _pendingEdits[kv.Key] = kv.Value;
+            RebuildOptionRows();
+            SetStatus(defaults.Count == 0
+                ? "Already at this mod's defaults."
+                : "Set " + defaults.Count + " option(s) to default. Press APPLY to save or REVERT to undo.", false);
+        }
+
+        /// <summary>First click arms, a second click within a few seconds saves every mod's defaults.</summary>
+        private void OnResetAllClicked()
+        {
+            if (Time.unscaledTime > _resetAllConfirmUntil)
+            {
+                _resetAllConfirmUntil = Time.unscaledTime + ResetAllConfirmSeconds;
+                SetResetAllLabel("CLICK AGAIN TO CONFIRM");
+                SetStatus("This saves default values for every mod. Click again to confirm.", true);
+                return;
+            }
+            _resetAllConfirmUntil = 0f;
+            SetResetAllLabel(ResetAllLabel);
+
+            int modsReset = 0, saved = 0, applied = 0, restart = 0;
+            var failed = new List<string>();
+            for (int i = 0; i < _manifests.Count; i++)
+            {
+                ModOptionsManifest m = _manifests[i];
+                try
+                {
+                    ModOptionsStore.LoadValues(m);
+                    Dictionary<string, object> changes = ModOptionsDefaults.GetResetChanges(m);
+                    if (changes.Count == 0) continue;
+                    LiveReloadApplier.ApplySummary summary = LiveReloadApplier.Apply(m, changes);
+                    modsReset++;
+                    saved += summary.SavedCount;
+                    applied += summary.LiveAppliedCount + summary.NextLoadAppliedCount;
+                    restart += summary.RestartRequiredCount;
+                }
+                catch (Exception ex)
+                {
+                    failed.Add(m.ModName);
+                    ModEntry.Log("Reset to defaults failed for " + m.ModId + ": " + ex.Message);
+                }
+            }
+
+            _pendingEdits.Clear();
+            RebuildOptionRows();
+
+            string msg = modsReset == 0 ? "All mods are already at their defaults." : "Reset " + saved + " setting(s) across " + modsReset + " mod(s).";
+            if (applied > 0) msg += " Applied: " + applied + ".";
+            if (restart > 0) msg += " Restart required for " + restart + " setting(s).";
+            if (failed.Count > 0) msg += " Failed: " + string.Join(", ", failed.ToArray()) + ".";
+            SetStatus(msg, failed.Count > 0);
+        }
+
+        private void Update()
+        {
+            if (_resetAllConfirmUntil > 0f && Time.unscaledTime > _resetAllConfirmUntil)
+            {
+                _resetAllConfirmUntil = 0f;
+                SetResetAllLabel(ResetAllLabel);
+            }
+        }
+
+        private void SetResetAllLabel(string text)
+        {
+            if (_resetAllButton == null) return;
+            TextMeshProUGUI t = _resetAllButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (t != null) t.text = text;
         }
 
         private void SetStatus(string text, bool isError)

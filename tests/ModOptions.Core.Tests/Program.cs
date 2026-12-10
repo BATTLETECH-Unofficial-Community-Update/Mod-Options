@@ -20,6 +20,9 @@ namespace ModOptions.Core.Tests
                 TestProfileWithAuthorIgnoreOverride(tempRoot);
                 TestOfficialModsSubfolderDiscovery(tempRoot);
                 TestMultiFilePreferenceAndStrictCoercion(tempRoot);
+                TestAutoDiscoveredDefaultsSnapshotAndReset(tempRoot);
+                TestDefaultsAfterModUpdate(tempRoot);
+                TestDeclaredDefaultsReset(tempRoot);
                 Console.WriteLine("All ModOptions.Core tests passed.");
                 return 0;
             }
@@ -180,6 +183,75 @@ namespace ModOptions.Core.Tests
             string err;
             Assert(!ModOptionsStore.TryCoerceValue("abc", OptionType.Int, out coerced, out err), "Invalid int must fail TryCoerceValue");
             Assert(ModOptionsStore.TryCoerceValue(" 42 ", OptionType.Int, out coerced, out err) && (long)coerced == 42L, "Valid int must parse cleanly");
+        }
+
+        private static void TestAutoDiscoveredDefaultsSnapshotAndReset(string root)
+        {
+            string modsDir = Path.Combine(root, "case7", "Mods");
+            string modDir = Path.Combine(modsDir, "AutoMod");
+            Directory.CreateDirectory(modDir);
+            File.WriteAllText(Path.Combine(modDir, "mod.json"), "{ \"Name\": \"AutoMod\", \"Version\": \"1.0\", \"Settings\": { \"Enabled\": true, \"Count\": 3, \"Scale\": 1.5 } }");
+
+            ModOptionsManifest m = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            Assert(File.Exists(Path.Combine(modsDir, ".modoptions", "defaults", "AutoMod.json")), "Defaults snapshot not written");
+            Assert(ModOptionsDefaults.GetResetChanges(m).Count == 0, "Fresh mod should already be at defaults");
+
+            ModOptionsStore.SaveValues(m, new Dictionary<string, object> { { "Enabled", false }, { "Count", 9L } });
+            ModOptionsManifest m2 = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            Assert((long)m2.Options.First(o => o.Key == "Count").Value == 9L, "Saved value not loaded");
+            Assert((long)m2.Options.First(o => o.Key == "Count").DefaultValue == 3L, "Default must stay the original value after a save");
+            Dictionary<string, object> changes = ModOptionsDefaults.GetResetChanges(m2);
+            Assert(changes.Count == 2 && (bool)changes["Enabled"] && (long)changes["Count"] == 3L, "Reset changes should cover only the two edited options");
+
+            ModOptionsStore.ResetToDefaults(m2);
+            ModOptionsManifest m3 = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            Assert((bool)m3.Options.First(o => o.Key == "Enabled").Value && (long)m3.Options.First(o => o.Key == "Count").Value == 3L, "Reset not persisted");
+            Assert(ModOptionsDefaults.GetResetChanges(m3).Count == 0, "Nothing left to reset after reset");
+        }
+
+        private static void TestDefaultsAfterModUpdate(string root)
+        {
+            string modsDir = Path.Combine(root, "case8", "Mods");
+            string modDir = Path.Combine(modsDir, "UpdMod");
+            Directory.CreateDirectory(modDir);
+            File.WriteAllText(Path.Combine(modDir, "mod.json"), "{ \"Name\": \"UpdMod\", \"Version\": \"1.0\" }");
+            File.WriteAllText(Path.Combine(modDir, "settings.json"), "{ \"Speed\": 10, \"Extra\": true }");
+
+            ModOptionsManifest m = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            ModOptionsStore.SaveValues(m, new Dictionary<string, object> { { "Speed", 20L } });
+
+            // Update that keeps the user's settings file: old defaults stay.
+            File.WriteAllText(Path.Combine(modDir, "mod.json"), "{ \"Name\": \"UpdMod\", \"Version\": \"1.1\" }");
+            ModOptionsManifest m2 = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            Assert((long)m2.Options.First(o => o.Key == "Speed").DefaultValue == 10L, "Update that kept settings.json must keep old defaults");
+
+            // Update that ships a new settings file: its values become the defaults.
+            File.WriteAllText(Path.Combine(modDir, "mod.json"), "{ \"Name\": \"UpdMod\", \"Version\": \"1.2\" }");
+            File.WriteAllText(Path.Combine(modDir, "settings.json"), "{ \"Speed\": 15, \"Extra\": true }");
+            ModOptionsManifest m3 = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            Assert((long)m3.Options.First(o => o.Key == "Speed").DefaultValue == 15L, "Update that replaced settings.json must take its values as defaults");
+        }
+
+        private static void TestDeclaredDefaultsReset(string root)
+        {
+            string modsDir = Path.Combine(root, "case9", "Mods");
+            string modDir = Path.Combine(modsDir, "AuthorMod");
+            Directory.CreateDirectory(modDir);
+            File.WriteAllText(Path.Combine(modDir, "mod.json"), "{ \"Name\": \"AuthorMod\" }");
+            File.WriteAllText(Path.Combine(modDir, "settings.json"), "{ \"Mult\": 2.5, \"Mode\": \"Arcade\" }");
+            File.WriteAllText(Path.Combine(modDir, "modoptions.json"), @"{
+  ""settingsFile"": ""settings.json"",
+  ""options"": [
+    { ""key"": ""Mult"", ""type"": ""float"", ""default"": 1 },
+    { ""key"": ""Mode"", ""type"": ""enum"", ""choices"": [""Standard"", ""Arcade""], ""default"": ""Standard"" }
+  ]
+}");
+            ModOptionsManifest m = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            Dictionary<string, object> changes = ModOptionsDefaults.GetResetChanges(m);
+            Assert(changes.Count == 2 && (double)changes["Mult"] == 1.0 && (string)changes["Mode"] == "Standard", "Declared defaults must win over the snapshot");
+            ModOptionsStore.ResetToDefaults(m);
+            string raw = File.ReadAllText(Path.Combine(modDir, "settings.json"));
+            Assert(raw.Contains("\"Mult\": 1.0") && raw.Contains("\"Mode\": \"Standard\""), "Declared defaults not written: " + raw);
         }
     }
 }
