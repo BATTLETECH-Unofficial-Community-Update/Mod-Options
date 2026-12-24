@@ -23,6 +23,9 @@ namespace ModOptions.Core.Tests
                 TestAutoDiscoveredDefaultsSnapshotAndReset(tempRoot);
                 TestDefaultsAfterModUpdate(tempRoot);
                 TestDeclaredDefaultsReset(tempRoot);
+                TestCallbackRunsForEveryApplyMode(tempRoot);
+                TestRestartOptionWithoutCallbackOrLiveFailure(tempRoot);
+                TestThrowingCallbackDoesNotStopTheSave(tempRoot);
                 Console.WriteLine("All ModOptions.Core tests passed.");
                 return 0;
             }
@@ -252,6 +255,100 @@ namespace ModOptions.Core.Tests
             ModOptionsStore.ResetToDefaults(m);
             string raw = File.ReadAllText(Path.Combine(modDir, "settings.json"));
             Assert(raw.Contains("\"Mult\": 1.0") && raw.Contains("\"Mode\": \"Standard\""), "Declared defaults not written: " + raw);
+        }
+
+        /// <summary>Writes a mod whose modoptions.json declares one bool option per apply mode (a restart option is the default).</summary>
+        private static ModOptionsManifest CreateCallbackMod(string root, string caseName, string modId)
+        {
+            string modsDir = Path.Combine(root, caseName, "Mods");
+            string modDir = Path.Combine(modsDir, modId);
+            Directory.CreateDirectory(modDir);
+            File.WriteAllText(Path.Combine(modDir, "mod.json"), "{ \"Name\": \"" + modId + "\" }");
+            File.WriteAllText(Path.Combine(modDir, "settings.json"), "{ \"LiveFlag\": false, \"NextFlag\": false, \"RestartFlag\": false, \"OtherRestartFlag\": false }");
+            File.WriteAllText(Path.Combine(modDir, "modoptions.json"), @"{
+  ""settingsFile"": ""settings.json"",
+  ""options"": [
+    { ""key"": ""LiveFlag"", ""type"": ""bool"", ""applyMode"": ""live"" },
+    { ""key"": ""NextFlag"", ""type"": ""bool"", ""applyMode"": ""nextLoad"" },
+    { ""key"": ""RestartFlag"", ""type"": ""bool"", ""applyMode"": ""restart"" },
+    { ""key"": ""OtherRestartFlag"", ""type"": ""bool"" }
+  ]
+}");
+            ModOptionsManifest m = ModOptionsDiscovery.ScanMods(modsDir)[0];
+            Assert(m.ModId == modId && m.Options.Count == 4, "Expected the four declared options");
+            Assert(m.Options.First(o => o.Key == "OtherRestartFlag").ApplyMode == ApplyMode.Restart, "Omitted applyMode must mean restart");
+            return m;
+        }
+
+        private static string ReadSettings(string root, string caseName, string modId)
+        {
+            return File.ReadAllText(Path.Combine(root, caseName, "Mods", modId, "settings.json"));
+        }
+
+        private static void TestCallbackRunsForEveryApplyMode(string root)
+        {
+            ModOptionsManifest m = CreateCallbackMod(root, "case10", "CallbackMod");
+            var calls = new List<KeyValuePair<string, object>>();
+            ModOptionsRegistry.RegisterOnChanged("CallbackMod", (key, value) => calls.Add(new KeyValuePair<string, object>(key, value)));
+
+            // OtherRestartFlag is declared but not changed: its callback must not run.
+            var changes = new Dictionary<string, object>
+            {
+                { "LiveFlag", true }, { "NextFlag", true }, { "RestartFlag", true }
+            };
+            LiveReloadApplier.ApplySummary s = LiveReloadApplier.Apply(m, changes);
+
+            Assert(calls.Count == 3, "Expected one callback per changed option, got " + calls.Count);
+            Assert(calls.Count(c => c.Key == "LiveFlag") == 1 && calls.Count(c => c.Key == "NextFlag") == 1, "Live and next-load callbacks must run exactly once");
+            Assert(calls.Count(c => c.Key == "RestartFlag") == 1, "A restart option's callback must run exactly once");
+            Assert(calls.First(c => c.Key == "RestartFlag").Value is bool && (bool)calls.First(c => c.Key == "RestartFlag").Value, "The restart callback must get the new value");
+            Assert(calls.All(c => c.Key != "OtherRestartFlag"), "An unchanged option must not reach the callback");
+            Assert(s.SavedCount == 3, "Saved count wrong: " + s.SavedCount);
+            Assert(s.LiveAppliedCount == 1, "Only the live option counts as applied live: " + s.LiveAppliedCount);
+            Assert(s.NextLoadAppliedCount == 1, "Next-load count wrong: " + s.NextLoadAppliedCount);
+            Assert(s.RestartRequiredCount == 1, "The restart option must count as restart required: " + s.RestartRequiredCount);
+
+            string raw = ReadSettings(root, "case10", "CallbackMod");
+            Assert(raw.Contains("\"RestartFlag\": true") && raw.Contains("\"LiveFlag\": true") && raw.Contains("\"OtherRestartFlag\": false"), "Settings not saved as expected: " + raw);
+
+            // The option omitting applyMode is a restart option too.
+            calls.Clear();
+            s = LiveReloadApplier.Apply(m, new Dictionary<string, object> { { "OtherRestartFlag", true } });
+            Assert(calls.Count == 1 && calls[0].Key == "OtherRestartFlag", "An option with no declared applyMode must reach the callback");
+            Assert(s.LiveAppliedCount == 0 && s.NextLoadAppliedCount == 0 && s.RestartRequiredCount == 1, "Restart-only change counted wrongly");
+        }
+
+        private static void TestRestartOptionWithoutCallbackOrLiveFailure(string root)
+        {
+            // No callback registered for this mod: a restart option is still saved and counted, a live option with
+            // nothing to apply it still falls back to restart required, as before.
+            ModOptionsManifest m = CreateCallbackMod(root, "case11", "SilentMod");
+            LiveReloadApplier.ApplySummary s = LiveReloadApplier.Apply(m, new Dictionary<string, object> { { "RestartFlag", true } });
+            Assert(s.SavedCount == 1 && s.RestartRequiredCount == 1 && s.LiveAppliedCount == 0 && s.NextLoadAppliedCount == 0, "Restart option without a callback counted wrongly");
+            s = LiveReloadApplier.Apply(m, new Dictionary<string, object> { { "LiveFlag", true } });
+            Assert(s.LiveAppliedCount == 0 && s.RestartRequiredCount == 1, "A live option with no callback or reflection target must still count as restart required");
+        }
+
+        private static void TestThrowingCallbackDoesNotStopTheSave(string root)
+        {
+            ModOptionsManifest m = CreateCallbackMod(root, "case12", "ThrowingMod");
+            var seen = new List<string>();
+            ModOptionsRegistry.RegisterOnChanged("ThrowingMod", (key, value) =>
+            {
+                seen.Add(key);
+                if (key == "RestartFlag") throw new InvalidOperationException("boom");
+            });
+
+            LiveReloadApplier.ApplySummary s = LiveReloadApplier.Apply(m, new Dictionary<string, object>
+            {
+                { "LiveFlag", true }, { "RestartFlag", true }, { "OtherRestartFlag", true }
+            });
+
+            Assert(seen.Count == 3, "Every option must still reach the callback after one throws: " + string.Join(",", seen.ToArray()));
+            Assert(s.SavedCount == 3 && s.LiveAppliedCount == 1 && s.RestartRequiredCount == 2, "Counts wrong after a throwing callback");
+            string raw = ReadSettings(root, "case12", "ThrowingMod");
+            Assert(raw.Contains("\"LiveFlag\": true") && raw.Contains("\"RestartFlag\": true") && raw.Contains("\"OtherRestartFlag\": true"), "A throwing callback must not stop the save: " + raw);
+            Assert(ModEntry.Messages.Any(x => x.Contains("Callback error for ThrowingMod.RestartFlag")), "The failure must be logged");
         }
     }
 }

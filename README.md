@@ -141,7 +141,7 @@ By default, mod settings show as `[RESTART]`: Mod Options saves the updated valu
 
 #### Execution order when the player clicks APPLY
 1. **Disk write first:** All changed settings are written to the mod's settings file (`settings.json`, `mod.json`, or `.ini`) regardless of `applyMode`.
-2. **Restart-only options:** Any option with `"applyMode": "restart"` (or omitted) is skipped for in-memory updates and counted in the restart notice.
+2. **Restart-only options:** Any option with `"applyMode": "restart"` (or omitted) is not written into memory through `reflectType`/`reflectMember` and is counted in the restart notice rather than as applied. Its `RegisterOnChanged` callbacks still run (see below).
 3. **In-memory update:** For `"live"` and `"nextLoad"` options:
    - If `reflectType` and `reflectMember` are set, Mod Options writes the converted value directly into the mod's live settings object in memory.
    - Next, any registered `ModOptionsRegistry.RegisterOnChanged` callbacks for that mod are invoked (so callbacks see the already-updated field values if both mechanisms are used).
@@ -161,7 +161,7 @@ Using `reflectType` and `reflectMember` lets you support in-memory reloading pur
   - **Constraints:** Intermediate objects along the path must be reference types (`class`), not `struct`s (mutating a boxed struct copy would discard the change), and the leaf field or property must be writable (not `const`, `readonly`, or getter-only).
 
 #### Runtime C# callback (`ModOptionsRegistry.RegisterOnChanged`)
-Use `ModOptionsRegistry.RegisterOnChanged(modId, handler)` when changing a setting requires side effects—such as invalidating a cache, refreshing an open UI element, or updating a `struct` or computed property. You can use a callback on its own or alongside `reflectType`/`reflectMember` (reflection runs first, then the callback receives the `(key, value)` pair and can act on the updated state).
+Use `ModOptionsRegistry.RegisterOnChanged(modId, handler)` when changing a setting requires side effects—such as invalidating a cache, refreshing an open UI element, or updating a `struct` or computed property. You can use a callback on its own or alongside `reflectType`/`reflectMember` (reflection runs first, then the callback receives the `(key, value)` pair and can act on the updated state). The callback runs for `restart` options too, so a mod with a callback also hears about its restart-only settings; those options keep the `[RESTART]` badge and stay in the "Restart required" count.
 
 ---
 

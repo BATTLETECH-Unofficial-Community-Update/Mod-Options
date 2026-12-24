@@ -35,6 +35,9 @@ namespace ModOptions
 
                 if (opt.ApplyMode == ApplyMode.Restart)
                 {
+                    // The setting still takes effect only after a restart, but a mod that registered a callback
+                    // hears about it too. A failing callback is logged by NotifyChanged, as on the live path.
+                    ModOptionsRegistry.NotifyChanged(manifest.ModId, opt.Key, val);
                     summary.RestartRequiredCount++;
                     continue;
                 }
