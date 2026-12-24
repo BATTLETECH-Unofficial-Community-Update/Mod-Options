@@ -71,7 +71,7 @@ jobs:
           rm -f "$RUNNER_TEMP/NuGet.Config"
           echo "MANAGED_REFS_DIR=$HOME/.nuget/packages/${pkg_id}/${pkg_ver}" >> "$GITHUB_ENV"
 
-          curl -fsSL -o "$RUNNER_TEMP/ModTek.zip" "https://github.com/BATTLETECH-Unofficial-Community-Update/ModTek/releases/latest/download/ModTek-Unity6.zip"
+          curl -fsSL -o "$RUNNER_TEMP/ModTek.zip" "https://github.com/BATTLETECH-Unofficial-Community-Update/ModTek/releases/download/v5.0.16-UCU/ModTek-Unity6.zip"
           unzip -q "$RUNNER_TEMP/ModTek.zip" "Mods/ModTek/lib/*" -d "$RUNNER_TEMP/modtek"
           rm -f "$RUNNER_TEMP/ModTek.zip"
           echo "MODTEK_LIB_DIR=$RUNNER_TEMP/modtek/Mods/ModTek/lib" >> "$GITHUB_ENV"
