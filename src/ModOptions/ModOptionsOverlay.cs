@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using BattleTech.UI;
 using BattleTech.UI.TMProWrapper;
 using ModOptions.Core;
@@ -381,6 +382,7 @@ namespace ModOptions
 
             _tooltipText = CreateTmpText("TooltipText", tipBox.transform, DefaultTooltipHint, 14, FontStyles.Normal, ColTextMuted, TextAlignmentOptions.MidlineLeft);
             _tooltipText.raycastTarget = false;
+            WrapWithEllipsis(_tooltipText);
             SetRect(_tooltipText.rectTransform, 0f, 0f, 1f, 1f, 14f, 4f, -12f, -4f);
         }
 
@@ -860,6 +862,26 @@ namespace ModOptions
             scrollRect.content = crt;
             contentTransform = content.transform;
             return scrollRect;
+        }
+
+        /// <summary>
+        /// Wraps the text inside its rect and ends it with an ellipsis when the last line would pass the rect's lower edge.
+        /// A new TextMeshProUGUI copies its wrapping from TMP Settings, and CreateTmpText sets none, so the help
+        /// text had no wrapping and ran on as one line. TMP 3.2 (UCU 3.x) replaced the bool enableWordWrapping, an
+        /// error to compile against there, with textWrappingMode; retail 1.9.1 has only the bool. The member is
+        /// looked up by name so the same source builds against both.
+        /// </summary>
+        private static void WrapWithEllipsis(TMP_Text text)
+        {
+            text.overflowMode = TextOverflowModes.Ellipsis;
+            PropertyInfo mode = typeof(TMP_Text).GetProperty("textWrappingMode");
+            if (mode != null)
+            {
+                mode.SetValue(text, Enum.Parse(mode.PropertyType, "Normal"), null);
+                return;
+            }
+            PropertyInfo flag = typeof(TMP_Text).GetProperty("enableWordWrapping");
+            if (flag != null) flag.SetValue(text, true, null);
         }
 
         private TextMeshProUGUI CreateTmpText(string name, Transform parent, string text, int size, FontStyles style, Color color, TextAlignmentOptions align)
