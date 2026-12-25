@@ -25,9 +25,28 @@ namespace ModOptions.Core
         public bool HasDeclaredDefault { get; set; }
         public object Value { get; set; }
         public string[] Choices { get; set; }
+        /// <summary>What each choice does, in the order of Choices (off, on for a bool), or null.</summary>
+        public string[] ChoiceTooltips { get; set; }
+        /// <summary>The game asks for this option when a career starts. Never set for restart options, numbers and free text.</summary>
+        public bool CareerStart { get; set; }
         public ApplyMode ApplyMode { get; set; }
         public string ReflectType { get; set; }
         public string ReflectMember { get; set; }
+
+        /// <summary>The position of a value in Choices (off, on for a bool), or -1.</summary>
+        public int IndexOfChoice(object value)
+        {
+            if (Type == OptionType.Bool) return value is bool ? ((bool)value ? 1 : 0) : -1;
+            string s = Convert.ToString(value, CultureInfo.InvariantCulture);
+            return Choices == null ? -1 : Array.FindIndex(Choices, c => string.Equals(c, s, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>What a value does, or null when the author described no choices.</summary>
+        public string GetChoiceTooltip(object value)
+        {
+            int index = ChoiceTooltips == null ? -1 : IndexOfChoice(value);
+            return index < 0 ? null : ChoiceTooltips[index];
+        }
     }
 
     public sealed class ModOptionsManifest
@@ -729,6 +748,10 @@ namespace ModOptions.Core
                     type = OptionType.Enum;
                 }
 
+                ApplyMode applyMode = ParseApplyMode(d.GetString("applyMode"));
+                int choiceCount = type == OptionType.Bool ? 2 : (choices != null ? choices.Length : 0);
+                List<object> choiceTips = d.GetArray("choiceTooltips");
+
                 object defVal;
                 bool hasDefault = d.TryGetValue("default", out defVal) && defVal != null;
                 manifest.Options.Add(new OptionDescriptor
@@ -742,7 +765,10 @@ namespace ModOptions.Core
                     HasDeclaredDefault = hasDefault,
                     Value = defVal,
                     Choices = choices,
-                    ApplyMode = ParseApplyMode(d.GetString("applyMode")),
+                    ChoiceTooltips = choiceTips != null && choiceCount > 0 && choiceTips.Count == choiceCount
+                        ? choiceTips.Select(c => Convert.ToString(c, CultureInfo.InvariantCulture)).ToArray() : null,
+                    CareerStart = d.GetBool("careerStart") && applyMode != ApplyMode.Restart && choiceCount > 0,
+                    ApplyMode = applyMode,
                     ReflectType = d.GetString("reflectType"),
                     ReflectMember = d.GetString("reflectMember")
                 });

@@ -23,6 +23,7 @@ Requires **ModTek v4**+ installed in `<BATTLETECH>\Mods\ModTek`.
 - **`[LIVE]`** and **`[NEXT LOAD]`** options apply in memory immediately (when supported by that mod) and are saved to disk.
 - **`[RESTART]`** options are saved to disk and take effect the next time you restart *BATTLETECH*.
 - **MOD DEFAULTS** (top right of each mod's page) sets every option of the selected mod back to its default. Press **APPLY** to save or **REVERT** to undo.
+- **Career options:** if any of your mods asks for it, a new career opens with a page of options to choose before you play. Your choices are saved, and the next career starts from them.
 - **RESET ALL MODS** (below the mod list) saves default values for every mod at once. Click it twice to confirm.
 
 Defaults come from the mod author's `modoptions.json` or the built-in profile when they declare a `"default"`. For any other setting, Mod Options remembers the value it found the first time it saw the mod, in `Mods/.modoptions/defaults/<ModId>.json`. When a mod update ships a new settings file, that snapshot is taken again.
@@ -124,6 +125,8 @@ Supplying `"options"` replaces auto-discovery and any built-in profile for your 
   - `tooltip`: Description shown on hover in both the in-game **Mod Options** screen and the UCU Launcher **Mod Options** tab.
   - `section`: Group heading for the option row (defaults to `"General"` or the dotted prefix).
   - `type`: `"bool"`, `"int"`, `"float"`, `"string"`, or `"enum"` (automatically `"enum"` when `"choices"` is provided).
+  - `choiceTooltips`: What each choice does, one text for each of the `choices` in the same order (for a `"bool"`: off, on). The career options page and the in-game help box show the text of the selected choice in place of the `tooltip`.
+  - `careerStart`: `true` asks for the option when a career starts (see below).
   - `default`: Fallback default value if the key is missing from the settings file.
   - `applyMode`: `"live"`, `"nextLoad"`, or `"restart"` (default).
   - `reflectType` + `reflectMember`: Optional static type and field/property path updated in memory on Apply for `live` / `nextLoad` options.
@@ -134,6 +137,16 @@ Supplying `"options"` replaces auto-discovery and any built-in profile for your 
       // Apply the updated value immediately in memory
   });
   ```
+
+### Asking for an Option When a Career Starts
+
+Set `"careerStart": true` on an option that a player should decide before they play. When character creation is done and before the career's first save, Mod Options shows one page with these options from all mods. Keep it to the few that change a whole career.
+
+- It works for `"bool"` options and options with `"choices"` whose `applyMode` is `"live"` or `"nextLoad"`, and is ignored on any other option.
+- When the player confirms, your `RegisterOnChanged` callback runs for **every** option of yours on the page, also for one that kept its value. To save a setting with the career, store it there, for example as a company stat of `UnityGameInstance.BattleTechGame.Simulation`. An option that only has `reflectType` and `reflectMember` is written to memory when it changed.
+- An option needs a callback or a loaded `reflectType`, so the options of a mod that is switched off don't appear.
+- The page may not appear: a player can be without Mod Options, and a page that can't be built is skipped. Give a new career the saved setting as its default.
+- The environment variable `MODOPTIONS_SKIP_CAREER_START=1` starts careers without the page, for example in automated tests.
 
 ### How Live & Next-Load Reloading Works
 

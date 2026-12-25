@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Reflection;
 using BattleTech.UI;
 using BattleTech.UI.TMProWrapper;
@@ -14,7 +13,7 @@ using UnityEngine.UI;
 
 namespace ModOptions
 {
-    internal sealed class ModOptionsOverlay : MonoBehaviour
+    internal sealed partial class ModOptionsOverlay : MonoBehaviour
     {
         private static readonly Color ColBorder = new Color(0.28f, 0.34f, 0.42f, 0.95f);
         private static readonly Color ColPanelDark = new Color(0.04f, 0.06f, 0.09f, 0.94f);
@@ -290,7 +289,7 @@ namespace ModOptions
                 }
 
                 Transform titleTr = topArea.Find("headerTitleText");
-                if (titleTr != null) SetHbsText(titleTr.gameObject, "MOD OPTIONS");
+                if (titleTr != null) SetHbsText(titleTr.gameObject, _careerMods != null ? "CAREER OPTIONS" : "MOD OPTIONS");
 
                 Transform closeBtnTr = FindDeep(topArea, "uixPrfBttn_SIM_backButton");
                 HBSDOTweenButton closeBtn = closeBtnTr != null ? closeBtnTr.GetComponent<HBSDOTweenButton>() : null;
@@ -301,9 +300,17 @@ namespace ModOptions
                     closeBtn.OnClicked.AddListener(Close);
                 }
 
-                SetupLeftPanel(leftPanel);
-                SetupRightPanel(rightPanel);
-                SetupBottomBar(bottomBar);
+                SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
+                if (_careerMods != null)
+                {
+                    SetupCareerStart(settingsPanel, topArea, leftPanel, rightPanel, bottomBar);
+                }
+                else
+                {
+                    SetupLeftPanel(leftPanel);
+                    SetupRightPanel(rightPanel);
+                    SetupBottomBar(bottomBar);
+                }
 
                 shell.SetActive(true);
                 return true;
@@ -321,6 +328,16 @@ namespace ModOptions
             Transform leftHeaderTitle = FindDeep(leftPanel, "headerTitle");
             if (leftHeaderTitle != null) SetHbsText(leftHeaderTitle.gameObject, "MODS");
 
+            ExtractModTabTemplate(leftPanel);
+
+            CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f), 18f, 148f, -14f, -52f, out _modListContent);
+
+            _resetAllButton = CreateButton("ResetAllMods", leftPanel, ResetAllLabel, ColBtnMuted, OnResetAllClicked);
+            SetRect(_resetAllButton.GetComponent<RectTransform>(), 0f, 0f, 1f, 0f, 18f, 104f, -14f, 140f);
+        }
+
+        private void ExtractModTabTemplate(Transform leftPanel)
+        {
             Transform menuButtons = leftPanel.Find("menuButtons");
             if (menuButtons != null)
             {
@@ -344,11 +361,6 @@ namespace ModOptions
                 if (radio != null) DestroyImmediate(radio);
                 menuButtons.gameObject.SetActive(false);
             }
-
-            CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f), 18f, 148f, -14f, -52f, out _modListContent);
-
-            _resetAllButton = CreateButton("ResetAllMods", leftPanel, ResetAllLabel, ColBtnMuted, OnResetAllClicked);
-            SetRect(_resetAllButton.GetComponent<RectTransform>(), 0f, 0f, 1f, 0f, 18f, 104f, -14f, 140f);
         }
 
         private void SetupRightPanel(Transform rightPanel)
@@ -388,16 +400,7 @@ namespace ModOptions
 
         private void SetupBottomBar(Transform bottomBar)
         {
-            SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
-
-            var actionBtns = new List<HBSDOTweenButton>();
-            for (int i = 0; i < bottomBar.childCount; i++)
-            {
-                Transform child = bottomBar.GetChild(i);
-                if (!child.gameObject.activeSelf || child.name != "uixPrfBttn_BASE_button2") continue;
-                var btn = child.GetComponent<HBSDOTweenButton>();
-                if (btn != null) actionBtns.Add(btn);
-            }
+            List<HBSDOTweenButton> actionBtns = GetActionButtons(bottomBar);
 
             if (actionBtns.Count >= 1) ConfigureHbsActionButton(actionBtns[0], "REVERT", OnRevertClicked);
             if (actionBtns.Count >= 2) ConfigureHbsActionButton(actionBtns[1], "APPLY", OnApplyClicked);
@@ -406,6 +409,19 @@ namespace ModOptions
             _statusText.raycastTarget = false;
             _statusText.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             SetRect(_statusText.rectTransform, 0f, 0f, 0.56f, 1f, 20f, 0f, 0f, 0f);
+        }
+
+        private static List<HBSDOTweenButton> GetActionButtons(Transform bottomBar)
+        {
+            var actionBtns = new List<HBSDOTweenButton>();
+            for (int i = 0; i < bottomBar.childCount; i++)
+            {
+                Transform child = bottomBar.GetChild(i);
+                if (!child.gameObject.activeSelf || child.name != "uixPrfBttn_BASE_button2") continue;
+                var btn = child.GetComponent<HBSDOTweenButton>();
+                if (btn != null) actionBtns.Add(btn);
+            }
+            return actionBtns;
         }
 
         private static void ConfigureHbsActionButton(HBSDOTweenButton btn, string label, Action handler)
@@ -419,12 +435,7 @@ namespace ModOptions
         private void RefreshMods()
         {
             string modsDir = ModEntry.ModsDir;
-            string profilesDir = string.IsNullOrEmpty(ModEntry.ModDir) ? null : Path.Combine(ModEntry.ModDir, "profiles");
-            _manifests = ModOptionsDiscovery.ScanMods(
-                modsDir,
-                profilesDir,
-                ModOptionsRegistry.IgnoredMods,
-                ModOptionsRegistry.GetIgnoredKeys);
+            _manifests = ModEntry.ScanMods();
 
             _modTabToggles.Clear();
             _modTabButtons.Clear();
@@ -577,6 +588,7 @@ namespace ModOptions
                         object cur = GetPendingOrCurrent(opt);
                         bool next = !(cur is bool && (bool)cur);
                         _pendingEdits[opt.Key] = next;
+                        SetTooltipHint(opt);
                         btnTxt.text = next ? "ON" : "OFF";
                         ApplyButtonColors(toggleBtn, next ? ColToggleOn : ColToggleOff);
                     });
@@ -595,6 +607,7 @@ namespace ModOptions
                     string next = opt.Choices[(idx + 1) % opt.Choices.Length];
                     _pendingEdits[opt.Key] = next;
                     btnTxt.text = next;
+                    SetTooltipHint(opt);
                 });
             }
             else
@@ -632,6 +645,7 @@ namespace ModOptions
                 object cur = GetPendingOrCurrent(opt);
                 bool next = !(cur is bool && (bool)cur);
                 _pendingEdits[opt.Key] = next;
+                SetTooltipHint(opt);
                 tog.SetToggled(next);
                 stateText.text = next ? "ENABLED" : "DISABLED";
                 stateText.color = next ? ColAmber : ColTextMuted;
@@ -646,7 +660,8 @@ namespace ModOptions
                 _tooltipText.text = DefaultTooltipHint;
                 return;
             }
-            string tip = string.IsNullOrWhiteSpace(opt.Tooltip) ? "No additional description." : opt.Tooltip;
+            string tip = opt.GetChoiceTooltip(GetPendingOrCurrent(opt)) ?? opt.Tooltip;
+            if (string.IsNullOrWhiteSpace(tip)) tip = "No additional description.";
             _tooltipText.text = "<b><color=#F79B26>" + opt.Label + "</color></b>  —  " + tip;
         }
 
@@ -874,6 +889,11 @@ namespace ModOptions
         private static void WrapWithEllipsis(TMP_Text text)
         {
             text.overflowMode = TextOverflowModes.Ellipsis;
+            Wrap(text);
+        }
+
+        private static void Wrap(TMP_Text text)
+        {
             PropertyInfo mode = typeof(TMP_Text).GetProperty("textWrappingMode");
             if (mode != null)
             {

@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using HarmonyLib;
+using ModOptions.Core;
 using UnityEngine;
 
 namespace ModOptions
@@ -18,6 +20,15 @@ namespace ModOptions
             var harmony = new Harmony("com.ucu.modoptions");
             harmony.PatchAll(Assembly.GetExecutingAssembly());
             Log("Initialized. ModDir=" + ModDir + ", ModsDir=" + ModsDir);
+        }
+
+        internal static List<ModOptionsManifest> ScanMods()
+        {
+            return ModOptionsDiscovery.ScanMods(
+                ModsDir,
+                string.IsNullOrEmpty(ModDir) ? null : Path.Combine(ModDir, "profiles"),
+                ModOptionsRegistry.IgnoredMods,
+                ModOptionsRegistry.GetIgnoredKeys);
         }
 
         internal static void Log(string message)

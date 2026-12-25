@@ -89,7 +89,7 @@ namespace ModOptions
             }
         }
 
-        private static Type FindType(string typeName)
+        internal static Type FindType(string typeName)
         {
             Type t = Type.GetType(typeName, false);
             if (t != null) return t;

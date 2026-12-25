@@ -26,6 +26,7 @@ namespace ModOptions.Core.Tests
                 TestCallbackRunsForEveryApplyMode(tempRoot);
                 TestRestartOptionWithoutCallbackOrLiveFailure(tempRoot);
                 TestThrowingCallbackDoesNotStopTheSave(tempRoot);
+                TestCareerStartOptions(tempRoot);
                 Console.WriteLine("All ModOptions.Core tests passed.");
                 return 0;
             }
@@ -327,6 +328,47 @@ namespace ModOptions.Core.Tests
             Assert(s.SavedCount == 1 && s.RestartRequiredCount == 1 && s.LiveAppliedCount == 0 && s.NextLoadAppliedCount == 0, "Restart option without a callback counted wrongly");
             s = LiveReloadApplier.Apply(m, new Dictionary<string, object> { { "LiveFlag", true } });
             Assert(s.LiveAppliedCount == 0 && s.RestartRequiredCount == 1, "A live option with no callback or reflection target must still count as restart required");
+        }
+
+        private static void TestCareerStartOptions(string root)
+        {
+            string modsDir = Path.Combine(root, "case13", "Mods");
+            foreach (string name in new[] { "CareerMod", "SwitchedOffMod" })
+            {
+                Directory.CreateDirectory(Path.Combine(modsDir, name));
+                File.WriteAllText(Path.Combine(modsDir, name, "mod.json"), @"{
+  ""Name"": """ + name + @""",
+  ""Settings"": { ""Limits"": ""strict"", ""Flag"": false, ""Late"": ""A"", ""Count"": 3, ""Plain"": ""A"" },
+  ""ModOptions"": { ""settingsFile"": ""mod.json"", ""settingsFormat"": ""mod.json"", ""jsonRootPath"": ""Settings"", ""options"": [
+    { ""key"": ""Limits"", ""choices"": [""Open"", ""Strict""], ""choiceTooltips"": [""all"", ""few""], ""applyMode"": ""live"", ""careerStart"": true },
+    { ""key"": ""Flag"", ""type"": ""bool"", ""choiceTooltips"": [""is off"", ""is on""], ""applyMode"": ""nextLoad"", ""careerStart"": true },
+    { ""key"": ""Late"", ""choices"": [""A"", ""B""], ""careerStart"": true },
+    { ""key"": ""Count"", ""type"": ""int"", ""applyMode"": ""live"", ""careerStart"": true },
+    { ""key"": ""Plain"", ""choices"": [""A"", ""B""], ""choiceTooltips"": [""only one""], ""applyMode"": ""live"" } ] }
+}");
+            }
+            var calls = new List<string>();
+            ModOptionsRegistry.RegisterOnChanged("CareerMod", (key, value) => calls.Add(key + "=" + value));
+
+            List<ModOptionsManifest> mods = CareerStartOptions.Collect(ModOptionsDiscovery.ScanMods(modsDir));
+            Assert(mods.Count == 1 && mods[0].ModId == "CareerMod", "Only a running mod's options may be asked");
+            ModOptionsManifest m = mods[0];
+            Assert(string.Join(",", CareerStartOptions.Of(m).Select(o => o.Key)) == "Limits,Flag", "Restart options, numbers and unflagged options must stay off the page");
+            OptionDescriptor limits = m.Options[0], flag = m.Options[1];
+            Assert(limits.IndexOfChoice(limits.Value) == 1 && limits.GetChoiceTooltip(limits.Value) == "few", "The saved choice must be found whatever its case");
+            Assert(flag.IndexOfChoice(flag.Value) == 0 && flag.GetChoiceTooltip(true) == "is on", "A bool's texts go off, on");
+            Assert(m.Options[4].ChoiceTooltips == null && limits.GetChoiceTooltip("gone") == null, "Texts that don't match the choices must be ignored");
+
+            string file = Path.Combine(modsDir, "CareerMod", "mod.json");
+            string before = File.ReadAllText(file);
+            CareerStartOptions.Apply(m, new Dictionary<string, object> { { "Limits", "Strict" }, { "Flag", false } });
+            Assert(string.Join(",", calls) == "Limits=Strict,Flag=False", "A mod must hear of unchanged options too: " + string.Join(",", calls));
+            Assert(File.ReadAllText(file) == before, "Unchanged options must not rewrite the settings file");
+
+            calls.Clear();
+            CareerStartOptions.Apply(m, new Dictionary<string, object> { { "Limits", "Open" }, { "Flag", false } });
+            Assert(calls.Count == 2 && calls.Contains("Limits=Open") && calls.Contains("Flag=False"), "Each option must reach the mod once: " + string.Join(",", calls));
+            Assert(File.ReadAllText(file).Contains("\"Limits\": \"Open\""), "The changed option must be saved");
         }
 
         private static void TestThrowingCallbackDoesNotStopTheSave(string root)

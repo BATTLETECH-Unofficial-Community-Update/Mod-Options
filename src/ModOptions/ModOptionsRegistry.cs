@@ -47,6 +47,11 @@ namespace ModOptions
             return !string.IsNullOrEmpty(modId) && IgnoredKeys.TryGetValue(modId, out set) ? (IEnumerable<string>)set : new string[0];
         }
 
+        internal static bool HasCallback(string modId)
+        {
+            return !string.IsNullOrEmpty(modId) && Callbacks.ContainsKey(modId);
+        }
+
         internal static bool NotifyChanged(string modId, string key, object value)
         {
             List<Action<string, object>> list;

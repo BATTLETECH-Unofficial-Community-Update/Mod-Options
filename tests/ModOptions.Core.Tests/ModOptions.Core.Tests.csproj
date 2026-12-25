@@ -8,6 +8,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\ModOptions.Core\ModOptionsCore.cs" Link="ModOptionsCore.cs" />
     <Compile Include="..\..\src\ModOptions\LiveReloadApplier.cs" Link="LiveReloadApplier.cs" />
+    <Compile Include="..\..\src\ModOptions\CareerStartOptions.cs" Link="CareerStartOptions.cs" />
     <Compile Include="..\..\src\ModOptions\ModOptionsRegistry.cs" Link="ModOptionsRegistry.cs" />
   </ItemGroup>
 </Project>
