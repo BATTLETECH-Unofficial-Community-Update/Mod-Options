@@ -333,42 +333,54 @@ namespace ModOptions.Core.Tests
         private static void TestCareerStartOptions(string root)
         {
             string modsDir = Path.Combine(root, "case13", "Mods");
-            foreach (string name in new[] { "CareerMod", "SwitchedOffMod" })
+            foreach (string name in new[] { "CareerMod", "SwitchedOffMod", "DisabledStateMod" })
             {
                 Directory.CreateDirectory(Path.Combine(modsDir, name));
+                string enabledProp = name == "SwitchedOffMod" ? "\"Enabled\": false, " : "";
                 File.WriteAllText(Path.Combine(modsDir, name, "mod.json"), @"{
-  ""Name"": """ + name + @""",
+  ""Name"": """ + name + @""", " + enabledProp + @"
   ""Settings"": { ""Limits"": ""strict"", ""Flag"": false, ""Late"": ""A"", ""Count"": 3, ""Plain"": ""A"" },
-  ""ModOptions"": { ""settingsFile"": ""mod.json"", ""settingsFormat"": ""mod.json"", ""jsonRootPath"": ""Settings"", ""options"": [
-    { ""key"": ""Limits"", ""choices"": [""Open"", ""Strict""], ""choiceTooltips"": [""all"", ""few""], ""applyMode"": ""live"", ""careerStart"": true },
-    { ""key"": ""Flag"", ""type"": ""bool"", ""choiceTooltips"": [""is off"", ""is on""], ""applyMode"": ""nextLoad"", ""careerStart"": true },
-    { ""key"": ""Late"", ""choices"": [""A"", ""B""], ""careerStart"": true },
+  ""ModOptions"": { ""settingsFile"": ""mod.json"", ""settingsFormat"": ""mod.json"", ""jsonRootPath"": ""Settings"", ""careerStartNote"": ""Custom pack note."", ""options"": [
+    { ""key"": ""Limits"", ""label"": ""Refit Limits"", ""choices"": [""Open"", ""Strict""], ""choiceLabels"": [""Free"", ""Locked""], ""choiceTooltips"": [""all"", ""few""], ""applyMode"": ""live"", ""careerStart"": true },
+    { ""key"": ""Flag"", ""label"": ""Night Flag"", ""type"": ""bool"", ""choiceTooltips"": [""is off"", ""is on""], ""applyMode"": ""nextLoad"", ""careerStart"": ""additional"", ""careerStartSection"": ""Combat Rules"" },
+    { ""key"": ""Late"", ""label"": ""Restart Rule"", ""choices"": [""A"", ""B""], ""applyMode"": ""restart"", ""careerStart"": ""additional"", ""careerStartSection"": ""Combat Rules"" },
     { ""key"": ""Count"", ""type"": ""int"", ""applyMode"": ""live"", ""careerStart"": true },
-    { ""key"": ""Plain"", ""choices"": [""A"", ""B""], ""choiceTooltips"": [""only one""], ""applyMode"": ""live"" } ] }
+    { ""key"": ""Plain"", ""choices"": [""A"", ""B""], ""choiceLabels"": [""only one""], ""choiceTooltips"": [""only one""], ""applyMode"": ""live"" } ] }
 }");
             }
+            File.WriteAllText(Path.Combine(modsDir, "DisabledStateMod", "modstate.json"), "{ \"Enabled\": false }");
             var calls = new List<string>();
             ModOptionsRegistry.RegisterOnChanged("CareerMod", (key, value) => calls.Add(key + "=" + value));
 
             List<ModOptionsManifest> mods = CareerStartOptions.Collect(ModOptionsDiscovery.ScanMods(modsDir));
-            Assert(mods.Count == 1 && mods[0].ModId == "CareerMod", "Only a running mod's options may be asked");
+            Assert(mods.Count == 1 && mods[0].ModId == "CareerMod", "Disabled mods must stay off Career Options, got " + mods.Count);
             ModOptionsManifest m = mods[0];
-            Assert(string.Join(",", CareerStartOptions.Of(m).Select(o => o.Key)) == "Limits,Flag", "Restart options, numbers and unflagged options must stay off the page");
-            OptionDescriptor limits = m.Options[0], flag = m.Options[1];
+            Assert(m.CareerStartNote == "Custom pack note.", "careerStartNote must be parsed");
+            Assert(string.Join(",", CareerStartOptions.Of(m).Select(o => o.Key)) == "Limits,Flag,Late", "Numbers and unflagged options must stay off; restart options with choices must be included");
+            Assert(string.Join(",", CareerStartOptions.OfTab(m, CareerStartTab.Main).Select(o => o.Key)) == "Limits", "Main tab must hold only main options");
+            Assert(string.Join(",", CareerStartOptions.OfTab(m, CareerStartTab.Additional).Select(o => o.Key)) == "Flag,Late", "Additional tab must hold additional options");
+            OptionDescriptor limits = m.Options[0], flag = m.Options[1], late = m.Options[2];
+            Assert(flag.CareerStartSection == "Combat Rules", "careerStartSection must be parsed");
             Assert(limits.IndexOfChoice(limits.Value) == 1 && limits.GetChoiceTooltip(limits.Value) == "few", "The saved choice must be found whatever its case");
+            Assert(limits.GetChoiceLabel("Strict") == "Locked" && limits.GetChoiceLabel("gone") == "gone", "Choice labels must map by value and fall back to the raw value");
             Assert(flag.IndexOfChoice(flag.Value) == 0 && flag.GetChoiceTooltip(true) == "is on", "A bool's texts go off, on");
-            Assert(m.Options[4].ChoiceTooltips == null && limits.GetChoiceTooltip("gone") == null, "Texts that don't match the choices must be ignored");
+            Assert(m.Options[4].ChoiceLabels == null && m.Options[4].ChoiceTooltips == null && limits.GetChoiceTooltip("gone") == null, "Texts that don't match the choices must be ignored");
 
             string file = Path.Combine(modsDir, "CareerMod", "mod.json");
             string before = File.ReadAllText(file);
-            CareerStartOptions.Apply(m, new Dictionary<string, object> { { "Limits", "Strict" }, { "Flag", false } });
-            Assert(string.Join(",", calls) == "Limits=Strict,Flag=False", "A mod must hear of unchanged options too: " + string.Join(",", calls));
+            var restartHits = new List<string>();
+            CareerStartOptions.Apply(m, new Dictionary<string, object> { { "Limits", "Strict" }, { "Flag", false }, { "Late", "A" } }, true, restartHits);
+            Assert(string.Join(",", calls) == "Limits=Strict,Flag=False", "Unchanged non-restart options must reach the mod on career start, not unchanged restart options: " + string.Join(",", calls));
+            Assert(restartHits.Count == 0, "Unchanged restart options must not request a restart");
             Assert(File.ReadAllText(file) == before, "Unchanged options must not rewrite the settings file");
 
             calls.Clear();
-            CareerStartOptions.Apply(m, new Dictionary<string, object> { { "Limits", "Open" }, { "Flag", false } });
-            Assert(calls.Count == 2 && calls.Contains("Limits=Open") && calls.Contains("Flag=False"), "Each option must reach the mod once: " + string.Join(",", calls));
-            Assert(File.ReadAllText(file).Contains("\"Limits\": \"Open\""), "The changed option must be saved");
+            restartHits.Clear();
+            CareerStartOptions.Apply(m, new Dictionary<string, object> { { "Limits", "Open" }, { "Flag", false }, { "Late", "B" } }, false, restartHits);
+            Assert(calls.Count == 2 && calls.Contains("Limits=Open") && calls.Contains("Late=B"), "In Mod Options mode only changed options notify: " + string.Join(",", calls));
+            Assert(restartHits.Count == 1 && restartHits[0] == "Restart Rule", "Changed restart option label must be reported");
+            string saved = File.ReadAllText(file);
+            Assert(saved.Contains("\"Limits\": \"Open\"") && saved.Contains("\"Late\": \"B\""), "Changed options must be saved");
         }
 
         private static void TestThrowingCallbackDoesNotStopTheSave(string root)

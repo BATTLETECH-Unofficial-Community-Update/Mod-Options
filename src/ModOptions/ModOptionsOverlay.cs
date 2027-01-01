@@ -32,11 +32,15 @@ namespace ModOptions
         private static ModOptionsOverlay _instance;
 
         private GameObject _root;
+        private Canvas _canvas;
         private GameObject _templateHolder;
         private GameObject _modTabTemplate;
         private GameObject _hbsToggleTemplate;
         private GameObject _hbsScrollbarTemplate;
         private Transform _modListContent;
+        private RectTransform _modListRect;
+        private GameObject _careerOptionsButtonGo;
+        private GameObject _careerOptionsDividerGo;
         private Transform _optionsContent;
         private ScrollRect _optionsScroll;
         private LocalizableText _modHeaderLocText;
@@ -80,6 +84,11 @@ namespace ModOptions
         {
             EnsureInstance();
             if (_instance == null || _instance._root == null) return;
+            if (_instance._canvas != null && (_instance._canvas.renderMode != RenderMode.ScreenSpaceCamera || _instance._canvas.worldCamera == null))
+            {
+                _instance.AttachToUiCameraOrOverlay(_instance._canvas, 40);
+                _instance.ApplyCareerLayer(_instance._root);
+            }
             _instance._root.SetActive(true);
             _instance._root.transform.SetAsLastSibling();
             _instance.RefreshMods();
@@ -93,8 +102,10 @@ namespace ModOptions
 
         private void OnDestroy()
         {
+            CleanupCareerTextures();
             if (_templateHolder != null) Destroy(_templateHolder);
             if (_instance == this) _instance = null;
+            if (_careerPage == this) _careerPage = null;
         }
 
         private static void EnsureInstance()
@@ -230,9 +241,8 @@ namespace ModOptions
             _root = new GameObject("ModOptionsCanvas");
             _root.transform.SetParent(transform, false);
             _root.SetActive(false);
-            var canvas = _root.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 500;
+            _canvas = _root.AddComponent<Canvas>();
+            AttachToUiCameraOrOverlay(_canvas, 40);
             var scaler = _root.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -247,6 +257,11 @@ namespace ModOptions
                 ModEntry.Log("Unable to build HBS settings shell.");
                 Destroy(_root);
                 _root = null;
+                _canvas = null;
+            }
+            else
+            {
+                ApplyCareerLayer(_root);
             }
         }
 
@@ -289,7 +304,7 @@ namespace ModOptions
                 }
 
                 Transform titleTr = topArea.Find("headerTitleText");
-                if (titleTr != null) SetHbsText(titleTr.gameObject, _careerMods != null ? "CAREER OPTIONS" : "MOD OPTIONS");
+                if (titleTr != null) SetHbsText(titleTr.gameObject, "MOD OPTIONS");
 
                 Transform closeBtnTr = FindDeep(topArea, "uixPrfBttn_SIM_backButton");
                 HBSDOTweenButton closeBtn = closeBtnTr != null ? closeBtnTr.GetComponent<HBSDOTweenButton>() : null;
@@ -301,16 +316,9 @@ namespace ModOptions
                 }
 
                 SetChildActive(bottomBar, "resetToDefault_button-NEEDSTOCONTEXTUALLYRESETSELECTEDTODEFAULTS", false);
-                if (_careerMods != null)
-                {
-                    SetupCareerStart(settingsPanel, topArea, leftPanel, rightPanel, bottomBar);
-                }
-                else
-                {
-                    SetupLeftPanel(leftPanel);
-                    SetupRightPanel(rightPanel);
-                    SetupBottomBar(bottomBar);
-                }
+                SetupLeftPanel(leftPanel);
+                SetupRightPanel(rightPanel);
+                SetupBottomBar(bottomBar);
 
                 shell.SetActive(true);
                 return true;
@@ -330,10 +338,52 @@ namespace ModOptions
 
             ExtractModTabTemplate(leftPanel);
 
-            CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f), 18f, 148f, -14f, -52f, out _modListContent);
+            Button careerBtn = CreateConsoleChoice("CareerOptionsEntry", leftPanel, 0f, 0f, 0f, 0f, OnCareerOptionsClicked);
+            SetConsoleSelected(careerBtn, true);
+            SetRect(careerBtn.GetComponent<RectTransform>(), 0f, 1f, 1f, 1f, 18f, -104f, -14f, -52f);
+            TextMeshProUGUI careerLbl = CsLabel("Label", careerBtn.transform, ModStrings.Get("modOptions.careerOptionsButton"), GetConsoleHeadFont(), 19f, CsAmberLit, FontStyles.Bold);
+            careerLbl.alignment = TextAlignmentOptions.MidlineLeft;
+            SetRect(careerLbl.rectTransform, 0f, 0f, 0.72f, 1f, 14f, 0f, 0f, 0f);
+            TextMeshProUGUI careerOpen = CsLabel("Action", careerBtn.transform, ModStrings.Get("modOptions.careerOptionsAction"), GetConsoleTextFont(), 13f, CsAmber, FontStyles.Bold);
+            careerOpen.alignment = TextAlignmentOptions.MidlineRight;
+            SetRect(careerOpen.rectTransform, 0.72f, 0f, 1f, 1f, 0f, 0f, -12f, 0f);
+            _careerOptionsButtonGo = careerBtn.gameObject;
+            _careerOptionsButtonGo.SetActive(false);
+
+            _careerOptionsDividerGo = CreatePanel("CareerOptionsDivider", leftPanel, ColBorder);
+            _careerOptionsDividerGo.GetComponent<Image>().raycastTarget = false;
+            SetRect(_careerOptionsDividerGo.GetComponent<RectTransform>(), 0f, 1f, 1f, 1f, 18f, -112f, -14f, -111f);
+            _careerOptionsDividerGo.SetActive(false);
+
+            ScrollRect modScroll = CreateScrollPanel("ModList", leftPanel, new Color(0f, 0f, 0f, 0.18f), 18f, 148f, -14f, -52f, out _modListContent);
+            _modListRect = modScroll.GetComponent<RectTransform>();
 
             _resetAllButton = CreateButton("ResetAllMods", leftPanel, ResetAllLabel, ColBtnMuted, OnResetAllClicked);
             SetRect(_resetAllButton.GetComponent<RectTransform>(), 0f, 0f, 1f, 0f, 18f, 104f, -14f, 140f);
+        }
+
+        private void OnCareerOptionsClicked()
+        {
+            List<ModOptionsManifest> careerMods = CareerStartOptions.Collect(_manifests);
+            if (careerMods.Count == 0) return;
+
+            string previousModId = _selected != null ? _selected.ModId : null;
+            if (_root != null) _root.SetActive(false);
+            bool opened = OpenCareerStartFromModOptions(
+                careerMods,
+                () => ReturnFromCareerOptions(previousModId, true),
+                () => ReturnFromCareerOptions(previousModId, false));
+            if (!opened && _root != null)
+                _root.SetActive(true);
+        }
+
+        private void ReturnFromCareerOptions(string previousModId, bool applied)
+        {
+            if (_root == null) return;
+            _root.SetActive(true);
+            _root.transform.SetAsLastSibling();
+            RefreshMods(previousModId);
+            if (applied) SetStatus(ModStrings.Get("modOptions.careerOptionsUpdated"), false);
         }
 
         private void ExtractModTabTemplate(Transform leftPanel)
@@ -432,10 +482,16 @@ namespace ModOptions
             SetHbsText(btn.gameObject, label);
         }
 
-        private void RefreshMods()
+        private void RefreshMods(string selectModId = null)
         {
             string modsDir = ModEntry.ModsDir;
             _manifests = ModEntry.ScanMods();
+
+            bool hasCareerOptions = CareerStartOptions.Collect(_manifests).Count > 0;
+            if (_careerOptionsButtonGo != null) _careerOptionsButtonGo.SetActive(hasCareerOptions);
+            if (_careerOptionsDividerGo != null) _careerOptionsDividerGo.SetActive(hasCareerOptions);
+            if (_modListRect != null)
+                _modListRect.offsetMax = new Vector2(_modListRect.offsetMax.x, hasCareerOptions ? -118f : -52f);
 
             _modTabToggles.Clear();
             _modTabButtons.Clear();
@@ -454,7 +510,19 @@ namespace ModOptions
             }
 
             BuildModListButtons();
-            SelectMod(_manifests[0]);
+            ModOptionsManifest target = null;
+            if (!string.IsNullOrEmpty(selectModId))
+            {
+                for (int i = 0; i < _manifests.Count; i++)
+                {
+                    if (string.Equals(_manifests[i].ModId, selectModId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        target = _manifests[i];
+                        break;
+                    }
+                }
+            }
+            SelectMod(target ?? _manifests[0]);
         }
 
         private void BuildModListButtons()
@@ -492,6 +560,7 @@ namespace ModOptions
                     _modTabButtons.Add(btn);
                 }
             }
+            ApplyCareerLayer(_modListContent.gameObject);
         }
 
         private void UpdateModListSelection()
@@ -545,6 +614,7 @@ namespace ModOptions
                 }
                 BuildOptionRow(opt, i);
             }
+            ApplyCareerLayer(_optionsContent.gameObject);
         }
 
         private void BuildOptionRow(OptionDescriptor opt, int index)
@@ -596,7 +666,7 @@ namespace ModOptions
             }
             else if (opt.Type == OptionType.Enum && opt.Choices != null && opt.Choices.Length > 0)
             {
-                string s = Convert.ToString(curVal ?? opt.Choices[0], CultureInfo.InvariantCulture);
+                string s = opt.GetChoiceLabel(curVal ?? opt.Choices[0]);
                 Button cycleBtn = CreateButton("EnumBtn", row.transform, s, ColBtnMuted, null);
                 SetRect(cycleBtn.GetComponent<RectTransform>(), 0.73f, 0.14f, 0.98f, 0.86f);
                 TextMeshProUGUI btnTxt = cycleBtn.GetComponentInChildren<TextMeshProUGUI>();
@@ -606,7 +676,7 @@ namespace ModOptions
                     int idx = Array.FindIndex(opt.Choices, c => string.Equals(c, cur, StringComparison.OrdinalIgnoreCase));
                     string next = opt.Choices[(idx + 1) % opt.Choices.Length];
                     _pendingEdits[opt.Key] = next;
-                    btnTxt.text = next;
+                    btnTxt.text = opt.GetChoiceLabel(next);
                     SetTooltipHint(opt);
                 });
             }

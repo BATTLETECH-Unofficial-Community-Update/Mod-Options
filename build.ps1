@@ -21,6 +21,8 @@ Copy-Item (Join-Path $out 'ModOptions.dll'), (Join-Path $root 'ModOptions\mod.js
 Remove-Item (Join-Path $dist 'build') -Recurse -Force
 $profiles = Join-Path $root 'profiles'
 if (Test-Path $profiles) { Copy-Item $profiles $folder.FullName -Recurse }
+$localization = Join-Path $root 'ModOptions\localization'
+if (Test-Path $localization) { Copy-Item $localization $folder.FullName -Recurse }
 
 $version = (Get-Content (Join-Path $root 'ModOptions\mod.json') -Raw | ConvertFrom-Json).Version
 $zip = Join-Path $dist "ModOptions-$version.zip"

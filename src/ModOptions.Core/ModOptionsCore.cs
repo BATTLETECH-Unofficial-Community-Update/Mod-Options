@@ -13,6 +13,8 @@ namespace ModOptions.Core
 
     public enum OptionType { Bool = 0, Int = 1, Float = 2, String = 3, Enum = 4 }
 
+    public enum CareerStartTab { None = 0, Main = 1, Additional = 2 }
+
     public sealed class OptionDescriptor
     {
         public string Key { get; set; }
@@ -25,10 +27,20 @@ namespace ModOptions.Core
         public bool HasDeclaredDefault { get; set; }
         public object Value { get; set; }
         public string[] Choices { get; set; }
+        /// <summary>Display labels for each choice, in the order of Choices (off, on for a bool), or null.</summary>
+        public string[] ChoiceLabels { get; set; }
         /// <summary>What each choice does, in the order of Choices (off, on for a bool), or null.</summary>
         public string[] ChoiceTooltips { get; set; }
-        /// <summary>The game asks for this option when a career starts. Never set for restart options, numbers and free text.</summary>
-        public bool CareerStart { get; set; }
+        /// <summary>Which tab of the Career Options page this option belongs to (None = not shown on Career Options).</summary>
+        public CareerStartTab CareerStartTab { get; set; }
+        /// <summary>Optional section header used on the Career Options page (falls back to Section).</summary>
+        public string CareerStartSection { get; set; }
+        /// <summary>True when the option appears on either tab of the Career Options page.</summary>
+        public bool CareerStart
+        {
+            get { return CareerStartTab != CareerStartTab.None; }
+            set { CareerStartTab = value ? CareerStartTab.Main : CareerStartTab.None; }
+        }
         public ApplyMode ApplyMode { get; set; }
         public string ReflectType { get; set; }
         public string ReflectMember { get; set; }
@@ -39,6 +51,13 @@ namespace ModOptions.Core
             if (Type == OptionType.Bool) return value is bool ? ((bool)value ? 1 : 0) : -1;
             string s = Convert.ToString(value, CultureInfo.InvariantCulture);
             return Choices == null ? -1 : Array.FindIndex(Choices, c => string.Equals(c, s, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>Display label for a choice value, falling back to the raw value.</summary>
+        public string GetChoiceLabel(object value)
+        {
+            int index = ChoiceLabels == null ? -1 : IndexOfChoice(value);
+            return index >= 0 ? ChoiceLabels[index] : Convert.ToString(value, CultureInfo.InvariantCulture);
         }
 
         /// <summary>What a value does, or null when the author described no choices.</summary>
@@ -64,11 +83,16 @@ namespace ModOptions.Core
         public string SourceKind { get; set; }     // "author", "profile", "auto"
         public string ModVersion { get; set; }     // mod.json "Version"
         public string DefaultsFile { get; set; }   // <Mods>/.modoptions/defaults/<ModId>.json, set by ScanMods
+        /// <summary>Optional intro text shown on the Career Options page when this mod is loaded.</summary>
+        public string CareerStartNote { get; set; }
+        /// <summary>True when ModTek considers this mod enabled (modstate.json Enabled, else mod.json Enabled, default true).</summary>
+        public bool IsModEnabled { get; set; }
 
         public ModOptionsManifest()
         {
             IgnoreKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             Options = new List<OptionDescriptor>();
+            IsModEnabled = true;
         }
 
         public string SettingsFullPath
@@ -542,6 +566,10 @@ namespace ModOptions.Core
 
             JsonObject authorFile = TryParseJsonFile(Path.Combine(modFolder, "modoptions.json"));
             JsonObject inlineAuthor = modJson != null ? modJson.GetObject("ModOptions") : null;
+            JsonObject modState = TryParseJsonFile(Path.Combine(modFolder, "modstate.json"));
+            bool isEnabled = modState != null && modState.TryGetValue("Enabled", out object stateEnabled) && stateEnabled != null
+                ? modState.GetBool("Enabled", true)
+                : (modJson == null || modJson.GetBool("Enabled", true));
 
             var manifest = new ModOptionsManifest
             {
@@ -549,7 +577,8 @@ namespace ModOptions.Core
                 ModName = modId,
                 Description = modJson != null ? modJson.GetString("Description") : null,
                 ModVersion = modJson != null ? modJson.GetString("Version") : null,
-                ModFolder = modFolder
+                ModFolder = modFolder,
+                IsModEnabled = isEnabled
             };
 
             if ((authorFile != null && authorFile.GetBool("ignoreAll")) || (inlineAuthor != null && inlineAuthor.GetBool("ignoreAll")))
@@ -635,6 +664,8 @@ namespace ModOptions.Core
             object rootPath;
             if (obj.TryGetValue("jsonRootPath", out rootPath) && rootPath != null)
                 manifest.JsonRootPath = Convert.ToString(rootPath, CultureInfo.InvariantCulture);
+            string note = obj.GetString("careerStartNote");
+            if (!string.IsNullOrWhiteSpace(note)) manifest.CareerStartNote = note;
         }
 
         private static void CollectIgnoreKeys(JsonObject obj, HashSet<string> target)
@@ -750,10 +781,12 @@ namespace ModOptions.Core
 
                 ApplyMode applyMode = ParseApplyMode(d.GetString("applyMode"));
                 int choiceCount = type == OptionType.Bool ? 2 : (choices != null ? choices.Length : 0);
+                List<object> choiceLabels = d.GetArray("choiceLabels");
                 List<object> choiceTips = d.GetArray("choiceTooltips");
 
                 object defVal;
                 bool hasDefault = d.TryGetValue("default", out defVal) && defVal != null;
+                CareerStartTab careerTab = choiceCount > 0 ? ParseCareerStartTab(d) : CareerStartTab.None;
                 manifest.Options.Add(new OptionDescriptor
                 {
                     Key = key,
@@ -765,14 +798,36 @@ namespace ModOptions.Core
                     HasDeclaredDefault = hasDefault,
                     Value = defVal,
                     Choices = choices,
+                    ChoiceLabels = choiceLabels != null && choiceCount > 0 && choiceLabels.Count == choiceCount
+                        ? choiceLabels.Select(c => Convert.ToString(c, CultureInfo.InvariantCulture)).ToArray() : null,
                     ChoiceTooltips = choiceTips != null && choiceCount > 0 && choiceTips.Count == choiceCount
                         ? choiceTips.Select(c => Convert.ToString(c, CultureInfo.InvariantCulture)).ToArray() : null,
-                    CareerStart = d.GetBool("careerStart") && applyMode != ApplyMode.Restart && choiceCount > 0,
+                    CareerStartTab = careerTab,
+                    CareerStartSection = d.GetString("careerStartSection"),
                     ApplyMode = applyMode,
                     ReflectType = d.GetString("reflectType"),
                     ReflectMember = d.GetString("reflectMember")
                 });
             }
+        }
+
+        private static CareerStartTab ParseCareerStartTab(JsonObject d)
+        {
+            object raw;
+            if (!d.TryGetValue("careerStart", out raw) || raw == null) return CareerStartTab.None;
+            if (raw is bool) return (bool)raw ? CareerStartTab.Main : CareerStartTab.None;
+            string s = Convert.ToString(raw, CultureInfo.InvariantCulture);
+            if (string.IsNullOrWhiteSpace(s)) return CareerStartTab.None;
+            s = s.Trim();
+            if (string.Equals(s, "true", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(s, "main", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(s, "primary", StringComparison.OrdinalIgnoreCase))
+                return CareerStartTab.Main;
+            if (string.Equals(s, "additional", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(s, "extra", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(s, "advanced", StringComparison.OrdinalIgnoreCase))
+                return CareerStartTab.Additional;
+            return CareerStartTab.None;
         }
 
         private static void AutoDiscoverOptions(ModOptionsManifest manifest, JsonObject modJson)

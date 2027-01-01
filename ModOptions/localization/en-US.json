@@ -1,0 +1,32 @@
+{
+  "modOptions": {
+    "careerOptionsButton": "CAREER OPTIONS",
+    "careerOptionsAction": "OPEN >",
+    "careerOptionsUpdated": "Career options updated."
+  },
+  "careerScreen": {
+    "heading": "CAREER OPTIONS",
+    "defaultNote": "Review these options before starting your career. You can change them at any time from MOD OPTIONS in the Escape menu.",
+    "mainTabTitle": "MAIN OPTIONS",
+    "mainTabSubtitle": "Core choices that shape your new career.",
+    "additionalTabTitle": "ADDITIONAL OPTIONS",
+    "additionalTabSubtitle": "High-impact combat, sensor, AI, mission, and campaign rules.",
+    "optionCountOne": "1 option",
+    "optionCountMany": "{count} options",
+    "restoreRecommended": "RESTORE RECOMMENDED",
+    "backToModOptions": "BACK TO MOD OPTIONS",
+    "confirm": "CONFIRM",
+    "apply": "APPLY",
+    "restartBadge": "[RESTART]",
+    "offLabel": "Off",
+    "onLabel": "On",
+    "defaultSection": "General"
+  },
+  "restartPrompt": {
+    "title": "RESTART REQUIRED",
+    "careerStartBody": "You changed options that require a game restart to take effect:\n\n{options}\n\nYour choices have been saved. Once your new career finishes loading, save your game and restart BATTLETECH so these changes apply.",
+    "modOptionsBody": "You changed options that require a game restart to take effect:\n\n{options}\n\nYour choices have been saved. Save your game and restart BATTLETECH so these changes apply.",
+    "continueButton": "CONTINUE",
+    "okButton": "OK"
+  }
+}

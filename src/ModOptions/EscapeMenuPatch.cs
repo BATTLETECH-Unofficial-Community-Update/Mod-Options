@@ -23,6 +23,12 @@ namespace ModOptions
         [HarmonyPatch("HandleEscapeKeypress")]
         private static bool PrefixHandleEscapeKeypress(ref bool __result)
         {
+            if (ModOptionsOverlay.IsCareerStartOpen)
+            {
+                ModOptionsOverlay.HandleCareerEscape();
+                __result = true;
+                return false;
+            }
             if (ModOptionsOverlay.IsOpen)
             {
                 ModOptionsOverlay.Close();

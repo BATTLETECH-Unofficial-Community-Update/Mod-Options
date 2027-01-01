@@ -40,7 +40,7 @@ namespace ModOptions
         }
     }
 
-    /// <summary>The keys go to the career start page while it is open: Enter confirms, and Escape doesn't reach the screens below.</summary>
+    /// <summary>The keys go to the career options page while it is open: Enter confirms, Escape returns to Mod Options or is swallowed at career start.</summary>
     [HarmonyPatch(typeof(UIManager))]
     internal static class CareerStartKeysPatch
     {
@@ -48,7 +48,9 @@ namespace ModOptions
         [HarmonyPatch("HandleEscapeKeypress", new Type[0])]
         private static bool PrefixEscape()
         {
-            return !ModOptionsOverlay.IsCareerStartOpen;
+            if (!ModOptionsOverlay.IsCareerStartOpen) return true;
+            ModOptionsOverlay.HandleCareerEscape();
+            return false;
         }
 
         [HarmonyPrefix]
@@ -56,7 +58,7 @@ namespace ModOptions
         private static bool PrefixEnter()
         {
             if (!ModOptionsOverlay.IsCareerStartOpen) return true;
-            ModOptionsOverlay.ConfirmCareerStart();
+            ModOptionsOverlay.HandleCareerEnter();
             return false;
         }
     }

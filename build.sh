@@ -42,6 +42,7 @@ mkdir -p "$STAGE"
 cp "$OUT/ModOptions.dll" "$ROOT/ModOptions/mod.json" "$ROOT/ModOptions/README.md" "$ROOT/LICENSE" "$STAGE/"
 rm -rf "$DIST/build"
 if [ -d "$ROOT/profiles" ]; then cp -r "$ROOT/profiles" "$STAGE/"; fi
+if [ -d "$ROOT/ModOptions/localization" ]; then cp -r "$ROOT/ModOptions/localization" "$STAGE/"; fi
 
 if command -v python3 >/dev/null 2>&1; then
   VER="$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['Version'])" "$ROOT/ModOptions/mod.json")"
