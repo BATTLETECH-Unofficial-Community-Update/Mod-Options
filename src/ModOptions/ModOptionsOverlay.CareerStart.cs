@@ -967,16 +967,14 @@ namespace ModOptions
 
         internal static void SetConsoleFill(Button button, Color fill)
         {
-            button.colors = new ColorBlock
-            {
-                normalColor = fill,
-                selectedColor = fill,
-                highlightedColor = Color.Lerp(fill, Color.white, 0.08f),
-                pressedColor = Color.Lerp(fill, Color.white, 0.16f),
-                disabledColor = CsRowFill,
-                colorMultiplier = 1f,
-                fadeDuration = 0.08f
-            };
+            ColorBlock cb = button.colors;
+            cb.normalColor = fill;
+            cb.highlightedColor = Color.Lerp(fill, Color.white, 0.08f);
+            cb.pressedColor = Color.Lerp(fill, Color.white, 0.16f);
+            cb.disabledColor = CsRowFill;
+            cb.colorMultiplier = 1f;
+            cb.fadeDuration = 0.08f;
+            button.colors = cb;
         }
 
         internal static ConsoleBorder AddConsoleBorder(Transform parent, Color color, float thickness)
